@@ -12,29 +12,62 @@ import Sidebar from '../../../components/Sidebar.astro';
 // --- [3] 記事固有の情報 ---
 const baseUrl = "https://shigagolf.com"; 
 const articleUrl = `${baseUrl}/articles/short-course-belongings/`; 
-const title = "滋賀でショートコースデビュー！初心者の持ち物リスト｜クラブは買わなくてOK | シガゴル";
-const description = "滋賀県でショートコースデビューを控える初心者向けに、本当に必要な持ち物と服装を厳選。「クラブは買わなくてOK」な理由や、ボールの個数、スパイクレスシューズの汚れ対策などを実体験ベースで解説します。";
-const headline = "滋賀でショートコースデビュー！初心者の持ち物リスト｜クラブは買わなくてOK";
-const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-list.jpeg"; // ★適切なOGP画像に変更してください
+const title = "ショートコースの持ち物リスト完全ガイド｜服装・靴・クラブは何本必要？ | シガゴル";
+const description = "初めてのショートコースに必要な持ち物と服装を厳選！クラブはレンタル可で買わなくてOK（マイクラブならPW・SW・パターの3〜4本で十分）。ボールの個数やスニーカーの汚れ対策、滋賀のショートコース2施設の最新事情も実体験ベースで解説します。";
+const headline = "ショートコースの持ち物リスト完全ガイド｜初心者向け最低限の準備＆クラブは買わなくてOK";
+const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-list.jpeg";
 const pubDate = "2026-08-22";
+const updatedDate = "2026-12-03";
 
-// --- [4] JSON-LD構造化データ ---
-const mainEntity = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
-    "headline": headline,
-    "description": description,
-    "image": [ imageUrl ],
-    "author": { "@type": "Person", "name": "関（シガゴル運営者）", "url": `${baseUrl}/about/` },
-    "publisher": { 
-        "@type": "Organization", 
-        "name": "シガゴル", 
-        "logo": { "@type": "ImageObject", "url": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/logo.png" }
+// --- [4] JSON-LD構造化データ（BlogPosting + FAQPage） ---
+const schemaData = [
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
+        "headline": headline,
+        "description": description,
+        "image": [ imageUrl ],
+        "author": { "@type": "Person", "name": "関（シガゴル運営者）", "url": `${baseUrl}/about/` },
+        "publisher": { 
+            "@type": "Organization", 
+            "name": "シガゴル", 
+            "logo": { "@type": "ImageObject", "url": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/logo.png" }
+        },
+        "datePublished": `${pubDate}T10:00:00+09:00`,
+        "dateModified": `${updatedDate}T10:00:00+09:00`,
     },
-    "datePublished": new Date(pubDate).toISOString(),
-    "dateModified": new Date(pubDate).toISOString(),
-};
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "ショートコースに行くとき、クラブは何本持っていけばいいですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "マイクラブを持参する場合は、ピッチングウェッジ（PW）・サンドウェッジ（SW）・パターに、距離のあるホール用の8番・9番アイアンを加えた3〜5本程度で十分です。クラブを持っていない場合は現地でレンタルできるため、事前に購入する必要はありません。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "ショートコースの靴は普通のスニーカーでも大丈夫ですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "スニーカー可の施設であれば問題ありません。ただし朝露や芝の泥で汚れやすいため、普段履きのスニーカーを汚したくない場合は防水のスパイクレスシューズを用意すると快適です。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "初心者はゴルフボールを何個持っていけばいいですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "初心者の場合は6〜12個程度用意しておくと安心です。池や茂みに入って紛失することが多いため、予備を含めて多めに持参しましょう。"
+                }
+            }
+        ]
+    }
+];
 
 // --- [5] 関連記事リスト（ショートコース専用クラスター） ---
 const experienceReports = [
@@ -42,162 +75,175 @@ const experienceReports = [
     { url: '/articles/adogawa-sc-review/short-course/', title: '【体験談】安曇川ショートコース（グリーンは公園並み!?）', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/adogawa_sc/gallery/001111img.jpg' },
 ];
 const comparisonArticles = [
+    { url: '/articles/short-course-guide/', title: 'ショートコースの回り方・ルール・所要時間ガイド｜マナーや流れを徹底解説', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-guide-ogp.jpeg' },
     { url: '/articles/shiga-short-courses/', title: '【徹底比較】滋賀のショートコースは2ヶ所だけ！安曇川 vs 365長浜', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/01010010002.jpg' },   
-    { url: '/articles/short-course-guide/', title: 'ショートコースの回り方、ルール完全ガイド', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-guide-ogp.jpeg' },
-    { url: '/articles/short-course-belongings/', title: 'ショートコースの持ち物リスト｜クラブは買わなくてOK', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-list.jpeg' },
-   ];
+    { url: '/articles/beginner-guide/', title: 'ゴルフ場のカバン・ラウンドバッグのマナーと中身｜3つの仕分け術', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/biginner-guide.aikyatti.png' },
+];
 ---
 
 <BaseLayout title={title} description={description} pubDate={pubDate} ogImage={imageUrl}>
-    <script slot="head" type="application/ld+json" set:html={JSON.stringify(mainEntity)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(schemaData)} />
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-8 items-stretch my-8">
         
         {/* ▼ 左側のメイン記事エリア ▼ */}
-        <main id="article-view" class="w-full lg:flex-1 bg-white p-4 sm:p-6 md:p-8 rounded-lg shadow-lg text-slate-700 leading-7 md:leading-relaxed text-[15px] md:text-base overflow-hidden">
+        <main id="article-view" class="w-full lg:flex-1 bg-white p-4 sm:p-6 md:p-8 rounded-lg shadow-lg text-slate-700 leading-relaxed overflow-hidden">
             
             <a href="/articles/" class="nav-link back-button mb-6 inline-block text-green-700 font-semibold hover:underline">
                 ‹ お役立ち記事一覧に戻る
             </a>
             
             <header>
-                <h1 class="text-3xl md:text-4xl font-bold text-slate-800">{headline}</h1>
+                <h1 class="text-2xl md:text-4xl font-bold text-slate-800 leading-snug">{headline}</h1>
                 <div class="text-sm text-slate-500 mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <span>公開日：{pubDate}</span>
+                    <span class="flex items-center gap-1 text-slate-600 font-semibold bg-slate-100 px-2 py-1 rounded">
+                        更新日：{updatedDate}
+                    </span>
                 </div>
+                <p class="text-xs text-slate-400 mt-2 mb-0">
+                    ※本記事にはアフィリエイト広告が含まれます。
+                </p>
             </header>
 
-            <article class="prose lg:prose-xl max-w-none mt-8">
-                <!-- 導入文 -->
-                <p>
-                    「いきなり本コースに出る前に、まずはショートコースで練習したい」<br/>
-                    「でも、クラブや服とか全部揃えたら何万円もかかるんじゃ…？」
-                </p>
-                <p>
-                    と悩んでいる初心者の方へ。<strong>結論から言います。クラブセットは買わなくてOKです！</strong>
-                </p>
+            <article class="space-y-4 leading-relaxed text-slate-700 mt-8">
+                {/* 導入文 */}
+                <p>「いきなり本コースに出る前に、まずはショートコースで練習したい」</p>
+                <p>「でも、クラブや服とか全部揃えたら何万円もかかるんじゃ…？」</p>
+                <p>と悩んでいる初心者の方へ。<strong>結論から言います。クラブセットは買わなくてOKです！</strong></p>
 
-                <!-- ★★★ 超簡単まとめ ★★★ -->
-                <div class="my-8 p-5 bg-slate-50 border-l-4 border-slate-400 rounded-r-lg shadow-sm not-prose">
-                    <h3 class="text-lg font-bold text-slate-800 mt-0 mb-3">💡 初めてなら、まずこれだけでOK！</h3>
-                    <ul class="list-disc list-inside space-y-1 text-slate-700 mb-3 font-semibold">
+                {/* 超簡単まとめ */}
+                <div class="my-8 p-4 sm:p-5 bg-slate-50 border-l-4 border-slate-400 rounded-r-xl shadow-sm">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 mt-0 mb-3">💡 初めてなら、まずこれだけでOK！</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-700 mb-4 font-semibold text-sm sm:text-base">
                         <li>ゴルフボール（6〜12個程度）</li>
                         <li>グローブ</li>
                         <li>動きやすい服</li>
                         <li>飲み物</li>
                         <li>タオル</li>
                     </ul>
-                   <p class="text-sm text-slate-600 m-0 leading-relaxed">
-                        滋賀県にある2ヶ所のショートコースは両方ともクラブのレンタルが可能なため、事前に買わなくてOKです。ゴルフシューズも最初はスニーカーで大丈夫です。<br/>
-                        （※滋賀の2施設については、実際に私が何度もスニーカーやスパイクレスで回って確認済みですが、服装・シューズのルールは変更される可能性があります。利用前に各施設へご確認ください。）
-                    </p>
+                    <div class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                        <p>滋賀県にある2ヶ所のショートコースは両方ともクラブのレンタルが可能なため、事前に買わなくてOKです。ゴルフシューズも最初はスニーカーで大丈夫です。</p>
+                        <p class="text-xs text-slate-500">※滋賀の2施設については、実際に私が何度もスニーカーやスパイクレスで回って確認済みですが、服装・シューズのルールは変更される可能性があります。利用前に各施設へご確認ください。</p>
+                    </div>
                 </div>
 
-                <!-- ★★★ ショートコースとは？ ★★★ -->
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* 目次 */}
+                <div class="toc-container bg-slate-50 p-4 sm:p-6 rounded-xl border border-slate-200 my-8">
+                    <h2 class="text-lg sm:text-xl font-bold mb-3 text-slate-800">この記事の目次</h2>
+                    <ul class="space-y-2 list-disc list-inside text-sm md:text-base">
+                        <li><a href="#what-is" class="text-green-700 hover:underline">「ショートコース」は普通のゴルフ場と何が違う？</a></li>
+                        <li><a href="#checklist" class="text-green-700 hover:underline">結論：ショートコースデビューに必要なもの一覧</a></li>
+                        <li><a href="#balls" class="text-green-700 hover:underline">ボールは何個？ロストボールではなく「新品」を勧める理由</a></li>
+                        <li><a href="#useful-items" class="text-green-700 hover:underline">あると「圧倒的に便利」な小物2選（靴・ポーチ）</a></li>
+                        <li><a href="#home-items" class="text-green-700 hover:underline">家にあるものでOK！持っていくべき小物</a></li>
+                        <li><a href="#faq" class="text-green-700 hover:underline">よくある質問（FAQ）</a></li>
+                    </ul>
+                </div>
+
+                {/* ショートコースとは？ */}
+                <h2 id="what-is" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     「ショートコース」は普通のゴルフ場と何が違う？
                 </h2>
-                <p>
-                    ショートコースは、本コースより短い距離で気軽にラウンドできる施設です。<br/>
-                    「ゴルフを始めたばかりだけど、本コースはまだちょっと不安」という人の練習にも向いています。
-                </p>
+                <p>ショートコースは、本コースより短い距離で気軽にラウンドできる施設です。</p>
+                <p>「ゴルフを始めたばかりだけど、本コースはまだちょっと不安」という人の練習にも向いています。</p>
                 <p>
                     ただし、ショートコースだからといって何でも自由というわけではありません。施設によってクラブのレンタル可否、服装、シューズなどのルールが異なるため、初めて行く場合は事前確認がおすすめです。
                 </p>
-
                 <p>
                     滋賀県のショートコースへ実際に何度も足を運んでいる筆者が、無駄な出費を抑えつつ、当日絶対に後悔しない「本当に必要なもの」だけを厳選して解説します。
                 </p>
 
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* 必要なもの一覧 */}
+                <h2 id="checklist" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     結論：ショートコースデビューに必要なもの一覧
                 </h2>
-                <p>
-                    「結局、何を持っていけばいいの？」という疑問に答えるため、必要度別に一覧表にまとめました。
-                </p>
+                <p>「結局、何を持っていけばいいの？」という疑問に答えるため、必要度別に一覧表にまとめました。</p>
 
-                <div class="overflow-x-auto my-6 not-prose">
-                    <table class="w-full text-left border-collapse border border-slate-300">
+                <div class="overflow-x-auto my-6 rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-sm md:text-base">
                         <thead class="bg-slate-100">
                             <tr>
-                                <th class="py-3 px-4 font-semibold border border-slate-300">持ち物</th>
-                                <th class="py-3 px-4 font-semibold border border-slate-300 text-center whitespace-nowrap">必要度</th>
-                                <th class="py-3 px-4 font-semibold border border-slate-300">買う必要・備考</th>
+                                <th class="py-3 px-3 md:px-4 font-semibold border-b border-r border-slate-300 whitespace-nowrap">持ち物</th>
+                                <th class="py-3 px-2.5 md:px-4 font-semibold border-b border-r border-slate-300 text-center whitespace-nowrap">必要度</th>
+                                <th class="py-3 px-3 md:px-4 font-semibold border-b border-slate-300">買う必要・備考</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="divide-y divide-slate-300">
                             <tr class="bg-white">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">クラブセット</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-slate-400">△</td>
-                                <td class="py-3 px-4 border border-slate-300"><strong>レンタル可（買わなくて良し）</strong></td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">クラブセット</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-slate-400">△</td>
+                                <td class="py-3 px-3 md:px-4"><strong>レンタル可（買わなくて良し）</strong>。持参する場合も3〜5本でOK</td>
                             </tr>
                             <tr class="bg-slate-50">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">ゴルフボール</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-red-500 font-bold">◎</td>
-                                <td class="py-3 px-4 border border-slate-300">必須（6〜12個程度。新品がおすすめ）</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">ゴルフボール</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-red-500 font-bold">◎</td>
+                                <td class="py-3 px-3 md:px-4">必須（6〜12個程度。新品がおすすめ）</td>
                             </tr>
                             <tr class="bg-white">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">グローブ</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-red-500 font-bold">◎</td>
-                                <td class="py-3 px-4 border border-slate-300">必須</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">グローブ</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-red-500 font-bold">◎</td>
+                                <td class="py-3 px-3 md:px-4">必須</td>
                             </tr>
                             <tr class="bg-slate-50">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">ゴルフウェア</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-red-500 font-bold">◎</td>
-                                <td class="py-3 px-4 border border-slate-300">動きやすい服でOK。ただし施設の服装ルールを確認</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">ゴルフウェア</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-red-500 font-bold">◎</td>
+                                <td class="py-3 px-3 md:px-4">動きやすい服でOK。ただし施設の服装ルールを確認</td>
                             </tr>
                             <tr class="bg-white">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">飲み物</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-red-500 font-bold">◎</td>
-                                <td class="py-3 px-4 border border-slate-300">必須。現地で買えるが持参がおすすめ</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">飲み物</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-red-500 font-bold">◎</td>
+                                <td class="py-3 px-3 md:px-4">必須。現地で買えるが持参がおすすめ</td>
                             </tr>
                             <tr class="bg-slate-50">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">タオル</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-blue-500 font-bold">○</td>
-                                <td class="py-3 px-4 border border-slate-300">汗拭きやクラブ・ボール拭きにあると便利</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">タオル</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-blue-500 font-bold">○</td>
+                                <td class="py-3 px-3 md:px-4">汗拭きやクラブ・ボール拭きにあると便利</td>
                             </tr>
                             <tr class="bg-white">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">ゴルフシューズ</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-blue-500 font-bold">○</td>
-                                <td class="py-3 px-4 border border-slate-300">施設ルール次第。スニーカー可でも汚れ対策でスパイクレス推奨</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">ゴルフシューズ</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-blue-500 font-bold">○</td>
+                                <td class="py-3 px-3 md:px-4">施設ルール次第。スニーカー可でも汚れ対策でスパイクレス推奨</td>
                             </tr>
                             <tr class="bg-slate-50">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">ボールポーチ</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-blue-500 font-bold">○</td>
-                                <td class="py-3 px-4 border border-slate-300">あると圧倒的に便利</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">ボールポーチ</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-blue-500 font-bold">○</td>
+                                <td class="py-3 px-3 md:px-4">あると圧倒的に便利</td>
                             </tr>
                             <tr class="bg-white">
-                                <td class="py-3 px-4 border border-slate-300 font-semibold">距離計</td>
-                                <td class="py-3 px-4 border border-slate-300 text-center text-slate-400">△</td>
-                                <td class="py-3 px-4 border border-slate-300">最初はなくてもOK。必要性を感じてからで十分</td>
+                                <td class="py-3 px-3 md:px-4 border-r border-slate-300 font-semibold whitespace-nowrap">距離計</td>
+                                <td class="py-3 px-2.5 md:px-4 border-r border-slate-300 text-center text-slate-400">△</td>
+                                <td class="py-3 px-3 md:px-4">最初はなくてもOK。必要性を感じてからで十分</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="my-6 p-5 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg shadow-sm not-prose">
-                    <p class="font-bold text-yellow-800 mb-2">💡 クラブを持っていなくても大丈夫！</p>
-                    <p class="text-sm text-slate-700 m-0 mb-3">
-                        滋賀の2施設では、どちらもクラブのレンタルが可能です。<br/>
-                        <br/>
-                        ・<strong>安曇川スポーツセンター：</strong>ショートコース利用者は無料で一式（ジュニア用含む）レンタル可能！<br/>
-                        ・<strong>365ゴルフクラブながはま：</strong>1本100円、セット（パター・ウェッジ・アイアン等）500円でレンタル可能！<br/>
-                        <br/>
-                        私自身も実際に利用しましたが、どちらも初心者でも手ぶらで気軽に楽しめます。最初から何万円もするクラブを買う必要はありません！
-                    </p>
-                    <p class="text-sm text-slate-700 m-0 border-t border-yellow-200 pt-3">
-                        実際に安曇川と365ながはまを比較すると、料金やコースの雰囲気にも違いがあります。<br/>
-                        <a href="/articles/shiga-short-courses/" class="text-green-700 font-bold hover:underline inline-flex items-center mt-1">
+                <div class="my-6 p-4 sm:p-5 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-xl shadow-sm">
+                    <p class="font-bold text-yellow-800 mb-2.5 text-sm sm:text-base">💡 クラブを持っていなくても大丈夫！（持参する場合の本数目安）</p>
+                    <div class="space-y-3 text-sm md:text-base text-slate-700 leading-relaxed">
+                        <p>滋賀の2施設では、どちらもクラブのレンタルが可能です。</p>
+                        <ul class="list-disc list-inside space-y-1.5 pl-1">
+                            <li><strong>安曇川スポーツセンター：</strong>ショートコース利用者は無料で一式（ジュニア用含む）レンタル可能！</li>
+                            <li><strong>365ゴルフクラブながはま：</strong>1本100円、セット（パター・ウェッジ・アイアン等）500円でレンタル可能！</li>
+                        </ul>
+                        <p>私自身も実際に利用しましたが、どちらも初心者でも手ぶらで気軽に楽しめます。最初から何万円もするクラブを買う必要はありません！</p>
+                        <p class="text-sm text-slate-600">※なお、<strong>自分のクラブを持参する場合も「PW・SW・パター（＋8I・9I）」の計3〜5本だけ</strong>を無料のサブバッグに入れれば十分回れます。</p>
+                    </div>
+                    <div class="text-sm text-slate-700 border-t border-yellow-200 pt-3 mt-4">
+                        <p class="mb-1">実際に安曇川と365ながはまを比較すると、料金やコースの雰囲気にも違いがあります。</p>
+                        <a href="/articles/shiga-short-courses/" class="text-green-700 font-bold hover:underline inline-flex items-center">
                             → 滋賀のショートコース2ヶ所 徹底比較はこちら
                         </a>
-                    </p>
+                    </div>
                 </div>
 
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* ボールの選び方 */}
+                <h2 id="balls" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     【体験談】ボールは何個？私がロストボールではなく「新品」を勧める理由
                 </h2>
+                <p>初心者が一番悩むのが「ボールは何個持っていけばいいの？」という疑問ですよね。</p>
                 <p>
-                    初心者が一番悩むのが「ボールは何個持っていけばいいの？」という疑問ですよね。<br/>
                     初めてなら、まずは<strong>6〜12個程度</strong>用意しておくと安心です。池や茂みに入って見つからないことは初心者ならよくあることです。
                 </p>
                 <p>
@@ -208,159 +254,207 @@ const comparisonArticles = [
                 </p>
 
                 <figure class="my-6">
-                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/oSc3r9aDSWKuKofrzDwZew.jpg" alt="実際に使っている飛衛門のボール" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" />
+                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/oSc3r9aDSWKuKofrzDwZew.jpg" alt="実際に使っている飛衛門のボール" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" loading="lazy" />
                     <figcaption class="text-center text-sm text-slate-500 mt-2">私がいつも持参している新品の飛衛門（とびえもん）</figcaption>
                 </figure>
 
                 <div class="voice-box flex items-start my-6">
-                    <div class="voice-icon mr-4 shrink-0">
-                        <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/author.png" alt="筆者アイコン" class="w-16 h-16 rounded-full" width={64} height={64} format="webp" />
+                    <div class="voice-icon mr-3 sm:mr-4 shrink-0">
+                        <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/author.png" alt="筆者アイコン" class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-slate-200" width={64} height={64} format="webp" loading="lazy" />
                     </div>
-                    <div class="voice-text bg-green-50 border-2 border-green-300 rounded-xl p-4 relative w-full">
-                        <p class="m-0 text-slate-700">
-                            僕はロストボールより<strong>「新品」</strong>をおすすめしています。<br/>
-                            理由は性能差よりも<strong>「このボールを無くしたくない！」という意識が生まれるから</strong>です。<br/>
-                            実際、僕自身は新品ボールを使うようになってから、1打ごとの意識が変わり、プレーが丁寧になったと実感しています。
-                        </p>
+                    <div class="voice-text bg-green-50 border-2 border-green-300 rounded-xl p-4 relative w-full space-y-2 text-sm md:text-base text-slate-700 leading-relaxed">
+                        <p>僕はロストボールより<strong>「新品」</strong>をおすすめしています。</p>
+                        <p>理由は性能差よりも<strong>「このボールを無くしたくない！」という意識が生まれるから</strong>です。</p>
+                        <p>実際、僕自身は新品ボールを使うようになってから、1打ごとの意識が変わり、プレーが丁寧になったと実感しています。</p>
                     </div>
                 </div>
-                <p>
-                    初心者でも使いやすく、価格も抑えやすい新品ボールとして、私は<strong>「飛衛門（とびえもん）」</strong>を愛用しています。<br/>
-                    「まずは新品ボールを使ってみたいけど、高いボールはもったいない」という人には、ちょうどいい選択肢だと思います。
-                </p>
+
+                <p>初心者でも使いやすく、価格も抑えやすい新品ボールとして、私は<strong>「飛衛門（とびえもん）」</strong>を愛用しています。</p>
+                <p>「まずは新品ボールを使ってみたいけど、高いボールはもったいない」という人には、ちょうどいい選択肢だと思います。</p>
                 
                 <div class="my-6 text-center">
-                    <a href="https://a.r10.to/hFxXca" target="_blank" rel="sponsored noopener" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
+                    <a href="https://a.r10.to/hFxXca" target="_blank" rel="sponsored noopener noreferrer" class="inline-block w-full sm:w-auto bg-blue-600 text-white font-bold text-sm sm:text-base py-3.5 px-4 sm:px-8 rounded-xl shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
                         楽天市場で「飛衛門」をチェックする
                     </a>
                 </div>
 
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* 便利な小物2選 */}
+                <h2 id="useful-items" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     あると「圧倒的に便利」な小物2選
                 </h2>
                 <p>
                     絶対ではありませんが、ショートコースを回る上で「買っておいてよかった…」と心から思えるアイテムを紹介します。
                 </p>
 
-                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">
                     ① スパイクレスのゴルフシューズ（スニーカー汚れ対策）
                 </h3>
                 <p>
                     「最初はスニーカーでもOK」とお伝えしましたが、実は私自身は専用のゴルフシューズを使用しています。理由は非常にシンプルで、<strong>「お気に入りのスニーカーがドロドロに汚れるのが嫌だから」</strong>です。
                 </p>
                 <p>
-                    ショートコースは朝露や前日の雨で芝が濡れていることが多く、普通のスニーカーで行くと一発で汚れます。「本格的なスパイクまではちょっと…」という方でも、最近の<strong>「スパイクレスシューズ」</strong>は普段使いできるくらいオシャレでスニーカーに近いデザインが豊富です。
+                    ショートコースは朝露や前日の雨で芝が濡れていることがあり、普通のスニーカーで行くと一発で汚れます。「本格的なスパイクまではちょっと…」という方でも、最近の<strong>「スパイクレスシューズ」</strong>は普段使いできるくらいオシャレでスニーカーに近いデザインが豊富です。
                 </p>
                 <p>
                     実際に、私も汚れるストレスを無くすために、プーマのスパイクレスシューズを新しく買い直して愛用しています！
                 </p>
 
-                <div class="my-6 p-4 border-l-4 border-blue-400 bg-blue-50 rounded-r-lg not-prose">
-                    <p class="font-bold text-blue-800 mb-2">💡 もしゴルフにハマらなくても無駄になりません</p>
-                    <p class="text-sm text-slate-700 m-0 leading-relaxed">
-                        本格的なスパイクと違い、最近のスパイクレスは普通のスニーカーと同じ感覚で履けます。<br/>
-                        もしこの先ゴルフにハマらなくても、<strong>防水仕様の歩きやすい靴として普段使いやアウトドアでそのまま使える</strong>ので、絶対に無駄にはなりません。
-                    </p>
+                <div class="my-6 p-4 sm:p-5 border-l-4 border-blue-400 bg-blue-50 rounded-r-xl">
+                    <p class="font-bold text-blue-800 mb-2 text-sm sm:text-base">💡 もしゴルフにハマらなくても無駄になりません</p>
+                    <div class="space-y-2 text-sm md:text-base text-slate-700 leading-relaxed">
+                        <p>本格的なスパイクと違い、最近のスパイクレスは普通のスニーカーと同じ感覚で履けます。</p>
+                        <p>もしこの先ゴルフにハマらなくても、<strong>防水仕様の歩きやすい靴として普段使いやアウトドアでそのまま使える</strong>ので、絶対に無駄にはなりません。</p>
+                    </div>
                 </div>
 
                 <figure class="my-6">
-                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_2836-2.jpg" alt="実際に買ったプーマ スパイクレスシューズ" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" />
+                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_2836-2.jpg" alt="実際に買ったプーマ スパイクレスシューズ" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" loading="lazy" />
                     <figcaption class="text-center text-sm text-slate-500 mt-2">実際に私が最近買い直したプーマのスパイクレス。防水で普段使いもできそうなデザインです。</figcaption>
                 </figure>
 
                 <div class="my-6 text-center">
-                    <a href="https://a.r10.to/h8TgZq" target="_blank" rel="sponsored noopener" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
-                        楽天市場でプーマのスパイクレスシューズを見る
+                    <a href="https://a.r10.to/h8TgZq" target="_blank" rel="sponsored noopener noreferrer" class="inline-block w-full sm:w-auto bg-blue-600 text-white font-bold text-sm sm:text-base py-3.5 px-4 sm:px-8 rounded-xl shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
+                        楽天市場でプーマのスパイクレスを見る
                     </a>
                 </div>
 
-                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">
                     ② ボールポーチ（腰に下げるタイプ）
                 </h3>
                 <p>
-                    新品ボールを大切に扱うとはいえ、初心者はボールを無くします。すぐ予備を出せるようにと、ポケットにボールを3〜4個入れていると、パンパンでスイングの邪魔になります。<br/>
-                    腰に2個だけぶら下げられるポーチがあると、プレー中のストレスが全く違います。
+                    新品ボールを大切に扱うとはいえ、初心者はボールを無くします。すぐ予備を出せるようにと、ポケットにボールを3〜4個入れていると、パンパンでスイングの邪魔になります。
                 </p>
+                <p>腰に2個だけぶら下げられるポーチがあると、プレー中のストレスが全く違います。</p>
                 
                 <figure class="my-6">
-                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1421.png" alt="愛用しているボールポーチ" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" />
+                    <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1421.png" alt="愛用しているボールポーチ" class="w-full h-auto object-cover rounded-lg border border-slate-200" width={800} height={600} format="webp" loading="lazy" />
                     <figcaption class="text-center text-sm text-slate-500 mt-2">私が愛用しているボールポーチ。腰につけておくと本当にラクです。</figcaption>
                 </figure>
 
                 <div class="my-6 text-center">
-                    <a href="https://a.r10.to/TLhNw6" target="_blank" rel="sponsored noopener" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
+                    <a href="https://a.r10.to/TLhNw6" target="_blank" rel="sponsored noopener noreferrer" class="inline-block w-full sm:w-auto bg-blue-600 text-white font-bold text-sm sm:text-base py-3.5 px-4 sm:px-8 rounded-xl shadow-md hover:bg-blue-700 transition-colors duration-200 no-underline">
                         楽天市場でボールポーチを見る
                     </a>
                 </div>
 
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* 家にあるものでOKな小物 */}
+                <h2 id="home-items" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     家にあるものでOK！持っていくべき小物
                 </h2>
-                <ul class="list-disc list-inside space-y-2">
+                <ul class="list-disc list-inside space-y-2.5 text-sm sm:text-base">
                     <li><strong>虫除けスプレー</strong>：自然の中なので、夏場などは虫対策があると安心です。</li>
                     <li><strong>小さめのトートバッグ</strong>：スマホ、飲み物、タオル、予備ボールを入れて持ち歩く用。専用のラウンドバッグじゃなくてOKです。</li>
                     <li><strong>小銭</strong>：自販機などで使うため。</li>
                     <li><strong>予備のグローブ</strong>：人工芝マットの上にボールを置いたり、泥がついたボールを拭いたりと、想像以上に汚れます。気軽に洗えるタイプを予備で持っておくと便利です。</li>
                 </ul>
 
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b pb-2">
+                {/* よくある質問（FAQ：JSON-LDと完全一致） */}
+                <h2 id="faq" class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
+                    よくある質問（FAQ）
+                </h2>
+                <div class="space-y-3 my-6">
+                    <details open class="group border border-slate-200 rounded-xl bg-white [&_summary::-webkit-details-marker]:hidden shadow-sm overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer p-4 font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm md:text-base select-none">
+                            <div class="flex items-start gap-2.5">
+                                <span class="shrink-0 text-green-600 text-lg font-black leading-snug">Q.</span>
+                                <span class="leading-snug">ショートコースに行くとき、クラブは何本持っていけばいいですか？</span>
+                            </div>
+                            <span class="shrink-0 transition-transform duration-200 group-open:rotate-180 text-slate-400">
+                                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M6 9l6 6 6-6"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="p-4 border-t border-slate-200 bg-slate-50 text-sm md:text-base text-slate-700 leading-relaxed">
+                            <p class="m-0">マイクラブを持参する場合は、<strong>ピッチングウェッジ（PW）・サンドウェッジ（SW）・パター</strong>に、距離のあるホール用の8番・9番アイアンを加えた<strong>3〜5本程度</strong>で十分です。クラブを持っていない場合は現地でレンタルできるため、事前に購入する必要はありません。</p>
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-white [&_summary::-webkit-details-marker]:hidden shadow-sm overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer p-4 font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm md:text-base select-none">
+                            <div class="flex items-start gap-2.5">
+                                <span class="shrink-0 text-green-600 text-lg font-black leading-snug">Q.</span>
+                                <span class="leading-snug">ショートコースの靴は普通のスニーカーでも大丈夫ですか？</span>
+                            </div>
+                            <span class="shrink-0 transition-transform duration-200 group-open:rotate-180 text-slate-400">
+                                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M6 9l6 6 6-6"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="p-4 border-t border-slate-200 bg-slate-50 text-sm md:text-base text-slate-700 leading-relaxed">
+                            <p class="m-0">スニーカー可の施設であれば問題ありません。ただし朝露や芝の泥で汚れやすいため、普段履きのスニーカーを汚したくない場合は防水のスパイクレスシューズを用意すると快適です。</p>
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-white [&_summary::-webkit-details-marker]:hidden shadow-sm overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer p-4 font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm md:text-base select-none">
+                            <div class="flex items-start gap-2.5">
+                                <span class="shrink-0 text-green-600 text-lg font-black leading-snug">Q.</span>
+                                <span class="leading-snug">初心者はゴルフボールを何個持っていけばいいですか？</span>
+                            </div>
+                            <span class="shrink-0 transition-transform duration-200 group-open:rotate-180 text-slate-400">
+                                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M6 9l6 6 6-6"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="p-4 border-t border-slate-200 bg-slate-50 text-sm md:text-base text-slate-700 leading-relaxed">
+                            <p class="m-0">初心者の場合は<strong>6〜12個程度</strong>用意しておくと安心です。池や茂みに入って紛失することが多いため、予備を含めて多めに持参しましょう。</p>
+                        </div>
+                    </details>
+                </div>
+
+                {/* まとめ */}
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 border-b pb-2">
                     まとめ：準備ができたら滋賀のショートコースへ！
                 </h2>
-               <p>
-                    自分に合うかどうかわからないうちから、いきなり高額なクラブセットを揃える必要はありません。まずはレンタルクラブと今日紹介した最低限の持ち物で、ショートコースを体験してみてください。<br/>
+                <p>
+                    自分に合うかどうかわからないうちから、いきなり高額なクラブセットを揃える必要はありません。まずはレンタルクラブと今日紹介した最低限の持ち物で、ショートコースを体験してみてください。
+                </p>
+                <p>
                     何度かショートコースを体験して「もっと続けたい！」と思えたら、その時に初めて自分用のクラブ購入を検討しましょう。
                 </p>
-                <p class="text-sm text-slate-600 mt-2">
+                <p class="text-sm text-slate-600">
                     ※もし「どうしても最初から自分のクラブが欲しい！」という場合でも、いきなり高額な新品フルセットを買うのはNGです。まずは数千円〜1万円台の中古クラブセットから始めるのが絶対におすすめです！
                 </p>
 
-                <!-- ▼▼ 1つの枠内にまとめたCTA ▼▼ -->
-                <div class="not-prose my-12 p-6 md:p-8 bg-green-50 border border-green-200 rounded-lg text-center shadow-sm">
-                    
-                    
-                    <h3 class="text-xl font-bold text-green-800 mb-3">準備ができたら、当日の流れ・ルールを確認！</h3>
-                    <p class="text-green-900 text-sm mb-4">
+                {/* 1つの枠内にまとめたCTA */}
+                <div class="my-10 p-5 sm:p-6 md:p-8 bg-green-50 border border-green-200 rounded-xl text-center shadow-sm">
+                    <h3 class="text-lg sm:text-xl font-bold text-green-800 mb-2.5">準備ができたら、当日の流れ・ルールを確認！</h3>
+                    <p class="text-green-900 text-sm md:text-base mb-5 leading-relaxed">
                         「ゴルフ場に着いたらまずどこに行くの？」初めてのショートコースで迷わないための完全シミュレーションを作成しました！
                     </p>
-                    <a href="/articles/short-course-guide/" class="inline-block bg-white text-green-700 font-bold py-3 px-8 rounded-lg border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 no-underline mb-8">
-                        ショートコースの回り方完全ガイドを読む →
+                    <a href="/articles/short-course-guide/" class="inline-block w-full sm:w-auto bg-white text-green-700 font-bold py-3.5 px-4 sm:px-8 rounded-xl border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 text-sm sm:text-base no-underline mb-8">
+                        回り方・所要時間ガイドを読む →
                     </a>
 
-                    <hr class="border-green-300 mb-8 w-3/4 mx-auto">
+                    <hr class="border-green-300 mb-6 w-3/4 mx-auto" />
 
-                    
-                    <h3 class="text-xl font-bold text-green-800 mb-3">実際に滋賀でショートコースに行くなら？</h3>
-                    <p class="text-green-900 mb-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-green-800 mb-2.5">実際に滋賀でショートコースに行くなら？</h3>
+                    <p class="text-green-900 text-sm md:text-base mb-5 leading-relaxed">
                         滋賀県内で、現在シガゴルが確認している「練習場併設のショートコース」は、<strong>安曇川スポーツセンター</strong>と<strong>365ゴルフクラブながはま</strong>の2ヶ所です。
                     </p>
-                    <a href="/articles/shiga-short-courses/" class="inline-block bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-green-800 transition-colors duration-200 no-underline">
-                        滋賀のショートコース2ヶ所 徹底比較を読む →
+                    <a href="/articles/shiga-short-courses/" class="inline-block w-full sm:w-auto bg-green-700 text-white font-bold py-3.5 px-4 sm:px-8 rounded-xl shadow-md hover:bg-green-800 transition-colors duration-200 text-sm sm:text-base no-underline mb-8">
+                        滋賀のショートコース2ヶ所を徹底比較 →
                     </a>
-                    <hr class="border-green-300 mb-8 w-3/4 mx-auto">
 
-                    
-                    <h3 class="text-lg font-bold text-green-800 mb-3">
+                    <hr class="border-green-300 mb-6 w-3/4 mx-auto" />
+
+                    <h3 class="text-base sm:text-lg font-bold text-green-800 mb-2">
                         気になるコースの詳しい情報を見る
                     </h3>
-                    <p class="text-green-900 text-sm mb-4">
+                    <p class="text-green-900 text-sm mb-5 leading-relaxed">
                         料金・営業時間・設備・アクセスなど、各施設の詳しい情報はこちらから確認できます。
                     </p>
                     <div class="flex flex-col md:flex-row justify-center gap-3">
                         <a href="/ranges/adogawa_sc/" 
-                           class="inline-block bg-white text-green-700 font-bold py-3 px-6 rounded-lg border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 no-underline">
+                           class="inline-block w-full md:w-auto bg-white text-green-700 font-bold py-3.5 px-4 sm:px-6 rounded-xl border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 text-sm sm:text-base no-underline">
                             安曇川スポーツセンターの詳細 →
                         </a>
                         <a href="/ranges/365_nagahama/"
-                           class="inline-block bg-white text-green-700 font-bold py-3 px-6 rounded-lg border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 no-underline">
+                           class="inline-block w-full md:w-auto bg-white text-green-700 font-bold py-3.5 px-4 sm:px-6 rounded-xl border-2 border-green-600 shadow-sm hover:bg-green-100 transition-colors duration-200 text-sm sm:text-base no-underline">
                             365ゴルフクラブながはまの詳細 →
                         </a>
                     </div>
-                    
                 </div>
-            
             </article>
 
-             <div class="not-prose my-12 space-y-12">
+            <div class="my-12 space-y-12">
                 <MySlider articles={comparisonArticles} title="目的別・練習場比較まとめ" />
                 <MySlider articles={experienceReports} title="各施設の体験レポート" />
             </div>
@@ -374,22 +468,26 @@ const comparisonArticles = [
         <Sidebar />
         
     </div>
-</BaseLayout>
 
-<style>
-    .voice-box {
-        display: flex;
-        align-items: flex-start;
-    }
-    .voice-text::before {
-        content: "";
-        position: absolute;
-        top: 20px;
-        left: -12px;
-        width: 0;
-        height: 0;
-        border-style: solid;
-        border-width: 10px 12px 10px 0;
-        border-color: transparent #86efac transparent transparent;
-    }
-</style>
+    <style is:global>
+        html { scroll-behavior: smooth; }
+        section[id], h2[id] { scroll-margin-top: 80px; }
+        #article-view article > h2 { margin-top: 3rem; margin-bottom: 1rem; }
+        #article-view article > h3 { margin-top: 2rem; margin-bottom: 0.75rem; }
+        .voice-box {
+            display: flex;
+            align-items: flex-start;
+        }
+        .voice-text::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: -12px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 12px 10px 0;
+            border-color: transparent #86efac transparent transparent;
+        }
+    </style>
+</BaseLayout>
