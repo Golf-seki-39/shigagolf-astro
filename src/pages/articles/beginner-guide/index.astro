@@ -9,16 +9,16 @@ import AuthorProfile from '../../../components/AuthorProfile.astro';
 import Sidebar from '../../../components/Sidebar.astro'; 
 import GoraCampaignBanner from "../../../components/GoraCampaignBanner.astro";
 
-
 // --- [3] 記事固有の情報 ---
-const title = "【初心者必見】ゴルフのラウンドバッグ中身と服装マナー｜3つのカバン仕分け術";
-const description = "ゴルフ場への「カバン」や「服装」のマナーに悩む初心者必見！ロッカー用とカート用の仕分け術から、NGなカバン、必須の持ち物まで解説。「ゴルフ場に靴がない」という管理人の失敗談や、滋賀特有の気候への対策も。これ一読でデビュー準備は完了！";
+const title = "ゴルフ場のカバン・ラウンドバッグのマナーと中身｜ボストン・服装・持ち物ガイド | シガゴル";
+const description = "ゴルフ場への「カバン（ボストン・トート・リュック）」や「服装」のマナーに悩む初心者必見！ロッカー用とカート用の仕分け術から、ラウンドバッグに何を入れるか、NGなカバンまで解説。「ゴルフ場に靴がない」という管理人の失敗談や、滋賀特有の気候対策もまとめました。";
 const pubDate = "2026-02-12"; 
+const updatedDate = "2026-12-03";
 const category = "初心者ガイド";
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/biginner-guide.aikyatti.png"; 
 
 // --- [4] 記事URL設定 ---
-const baseUrl = "https://shigolf.com";
+const baseUrl = "https://shigagolf.com";
 const articleUrl = `${baseUrl}/articles/beginner-guide/`; 
 const headline = "【失敗談あり】ゴルフデビューで焦らない！初心者のための「3つのバッグ」完全ガイド";
 
@@ -31,492 +31,572 @@ const items = {
   bag: "https://a.r10.to/hFyaFJ"
 };
 ---
-<script slot="head" type="application/ld+json" set:html={JSON.stringify([
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
-        "headline": headline,
-        "description": description,
-        "image": [ imageUrl ],
-        "datePublished": new Date(pubDate).toISOString(),
-        "dateModified": new Date(pubDate).toISOString(),
-        "author": {
-            "@type": "Person",
-            "name": "関＠シガゴル管理人",
-            "url": "https://shigolf.com/about/" 
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "シガゴル",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/logo.png"
-            }
-        }
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "ゴルフ場には何分前に到着すればいいですか？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "通常はスタートの1時間前ですが、滋賀県内（特に東近江〜日野エリア）は秋冬に濃霧が発生しやすいため、1時間20分前の到着を目指すと安心です。"
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "ジャケットは絶対に着用しないとダメですか？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "最近はカジュアルな場所も増えていますが、初心者が判断するのは難しいため、迷ったらジャケット着用を推奨します。これが最も安全で確実なマナーです。"
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "初心者はボールを何球持っていくべきですか？",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "10球〜14球程度を推奨します。滋賀のコースは山岳地帯も多く、OBになりやすいため、予備を含めて多めに用意しましょう。"
-                }
-            }
-        ]
-    }
-])} />
 
 <BaseLayout title={title} description={description} pubDate={pubDate} ogImage={imageUrl}>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify([
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
+            "headline": headline,
+            "description": description,
+            "image": [ imageUrl ],
+            "datePublished": `${pubDate}T10:00:00+09:00`,
+            "dateModified": `${updatedDate}T10:00:00+09:00`,
+            "author": {
+                "@type": "Person",
+                "name": "関＠シガゴル管理人",
+                "url": "https://shigagolf.com/about/" 
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "シガゴル",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/logo.png"
+                }
+            }
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+               {
+                    "@type": "Question",
+                    "name": "ゴルフ場には何分前に到着すればいいですか？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "ゴルフ場の規定（チェックイン締切）は「スタート30分前まで」としていることがありますが、着替えやパター練習、同伴者への挨拶を考えると、マナー・常識としては1時間前到着がベストです。さらに滋賀県内（特に東近江〜日野エリア）は秋冬に濃霧が発生しやすいため、1時間20分前を目指すと安心です。"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "ジャケットは絶対に着用しないとダメですか？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "最近はカジュアルな場所も増えていますが、初心者が判断するのは難しいため、迷ったらジャケット着用を推奨します。これが最も安全で確実なマナーです。"
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "初心者はボールを何球持っていくべきですか？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "10球〜14球程度を推奨します。滋賀のコースは山岳地帯も多く、OBになりやすいため、予備を含めて多めに用意しましょう。"
+                    }
+                }
+            ]
+        }
+    ])} />
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-8 items-stretch my-8">
 
-        
-
         {/* ▼ 左側のメイン記事エリア ▼ */}
-
-        <main id="article-view" class="w-full lg:flex-1 bg-white p-6 md:p-8 rounded-lg shadow-lg text-slate-700 leading-relaxed overflow-hidden">
-
-            
+        <main id="article-view" class="w-full lg:flex-1 bg-white p-4 sm:p-6 md:p-8 rounded-lg shadow-lg text-slate-700 leading-relaxed overflow-hidden">
 
             <a href="/articles/" class="nav-link back-button mb-6 inline-block text-green-700 font-semibold hover:underline">
-
                 ‹ お役立ち記事一覧に戻る
-
             </a>
-            
-            <header>
-                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 leading-tight">{headline}</h1>
-                <p class="text-sm text-slate-500 mt-2">公開日：{pubDate}</p>
-            </header>
 
-            {/* --- 導入：この記事のメリット --- */}
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 my-6 text-sm md:text-base">
-                <p class="font-bold text-slate-700 mb-2">🔰 この記事を読めば解決する不安</p>
-                <ul class="list-disc list-inside space-y-1 text-slate-600">
-                    <li>当日焦らない3つのバッグの正しい仕分け術</li>
-                    <li>恥をかかないための「ゴルフ場の服装マナー」</li>
-                    <li>滋賀県特有の「風・霧・雪」へのリアルな対策</li>
-                    <li>周りに迷惑をかけないためのスマートな準備</li>
-                </ul>
-            </div>
-
-            <div class="not-prose bg-green-50 p-4 my-6 rounded-lg border-l-4 border-green-500">
-                <p class="font-bold text-green-800 m-0">練習場の次は、いよいよコース！</p>
-                <p class="text-slate-700 mt-2 text-sm">
-                    普段は練習場レビューを中心に発信している「シガゴル」ですが、今回は特別編。<br>
-                    練習場で腕を磨き、いよいよコースデビューを控えているあなたへ。<br/><strong>「練習場に通ってきた人が、はじめてコースに出る時につまずきやすいポイント」</strong>を、僕の失敗談を交えてまとめました。
-                </p>
-            </div>
-
-            {/* --- 冒頭：持ち物チェックリスト --- */}
-            <div class="summary-box bg-slate-100 p-6 rounded-lg border-2 border-slate-300 my-8 not-prose">
-                 <h2 class="text-xl font-bold mb-4 text-slate-800 flex items-center">
-                    <span class="bg-slate-800 text-white text-xs px-2 py-1 rounded mr-2">スクショ推奨</span>
-                    デビュー当日の<br class="md:hidden" />持ち物リスト
-                 </h2>
-                 <div class="space-y-4">
-                    <div>
-                        <h3 class="font-bold text-green-700 border-b border-green-200 mb-2">👜 ボストンバッグ (ロッカーへ)</h3>
-                        <ul class="list-none space-y-1 text-sm md:text-base pl-2">
-                            <li>□ <strong>ゴルフシューズ (※最重要)</strong></li>
-                            <li>□ 着替え一式 (帰りの服・下着・靴下)</li>
-                            <li>□ 温度調整用のベスト・アウター</li>
-                            <li>□ お風呂セット・化粧水など</li>
-                            <li>□ ラウンドバッグ (※ここに入れて運ぶ)</li>
-                        </ul>
+            <article class="space-y-4 leading-relaxed text-slate-700">
+                <header>
+                    <h1 class="text-2xl md:text-4xl font-bold text-slate-800 leading-snug">{headline}</h1>
+                    <div class="text-sm text-slate-500 mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span>公開日：{pubDate}</span>
+                        <span class="flex items-center gap-1 text-slate-600 font-semibold bg-slate-100 px-2 py-1 rounded">
+                            更新日：{updatedDate}
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="font-bold text-green-700 border-b border-green-200 mb-2">⛳ ラウンドバッグ (カートへ)</h3>
-                        <ul class="list-none space-y-1 text-sm md:text-base pl-2">
-                            <li>□ ボール (10〜14球)</li>
-                            <li>□ ティー (ロング・ショート)</li>
-                            <li>□ グローブ</li>
-                            <li>□ マーカー・グリーンフォーク</li>
-                            <li>□ <strong>スコアカウンター (予備含む)</strong></li>
-                            <li>□ 飲み物・タオル</li>
-                        </ul>
+                    <p class="text-xs text-slate-400 mt-2 mb-0">
+                        ※本記事にはアフィリエイト広告が含まれます。
+                    </p>
+                </header>
+
+                {/* --- 導入：この記事のメリット --- */}
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200 my-6 text-sm md:text-base">
+                    <p class="font-bold text-slate-700 mb-2">🔰 この記事を読めば解決する不安</p>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-600">
+                        <li>当日焦らない3つのバッグの正しい仕分け術</li>
+                        <li>恥をかかないための「カバン・服装マナー」</li>
+                        <li>滋賀県特有の「風・霧・雪」へのリアルな対策</li>
+                        <li>周りに迷惑をかけないためのスマートな準備</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 p-4 sm:p-5 my-6 rounded-lg border-l-4 border-green-500">
+                    <p class="font-bold text-green-800 mb-2">練習場の次は、いよいよコース！</p>
+                    <div class="space-y-2.5 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>普段は練習場レビューを中心に発信している「シガゴル」ですが、今回は特別編。</p>
+                        <p>練習場で腕を磨き、いよいよコースデビューを控えているあなたへ。</p>
+                        <p><strong>「練習場に通ってきた人が、はじめてコースに出る時につまずきやすいポイント」</strong>を、僕の失敗談を交えてまとめました。</p>
                     </div>
-                     <div>
-                        <h3 class="font-bold text-green-700 border-b border-green-200 mb-2">🚗 その他 (車・キャディバ)</h3>
-                        <ul class="list-none space-y-1 text-sm md:text-base pl-2">
-                            <li>□ <strong>ジャケット (入場時の着用)</strong></li>
-                            <li>□ レインウェア (天気関係なく常備)</li>
-                            <li>□ 予備のボール・グローブ</li>
-                        </ul>
-                    </div>
-                 </div>
-            </div>
+                </div>
 
-            <div class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
-                <h2 class="text-xl font-bold mb-4 text-slate-800">この記事の目次</h2>
-                <ul class="space-y-2 list-disc list-inside">
-                    <li><a href="#fail-story" class="text-green-700 hover:underline">私の「冷や汗」失敗談を聞いてください</a></li>
-                    <li><a href="#dress-code" class="text-green-700 hover:underline">悩み解決：そもそも、どんな服でゴルフ場に行けばいいの？</a></li>
-                    <li><a href="#bag-boston" class="text-green-700 hover:underline">バッグ①：ロッカーに持ち込む「ボストンバッグ」</a></li>
-                    <li><a href="#bag-round" class="text-green-700 hover:underline">バッグ②：カートに載せる「ラウンドバッグ」</a></li>
-                    <li><a href="#bag-caddie" class="text-green-700 hover:underline">バッグ③：ゴルフカートに固定された「キャディバッグ」</a></li>
-                    <li><a href="#shiga-aruaru" class="text-green-700 hover:underline">【滋賀ゴルファーあるある】天気と交通の注意点</a></li>
-                </ul>
-            </div>
-
-            {/* --- 失敗談パート --- */}
-            <h2 id="fail-story" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                私の「冷や汗」失敗談を聞いてください
-            </h2>
-            <p>はじめてのゴルフ場。楽しみと緊張で迎えた当日、僕はロッカールームで呆然としました。<br/>
-            <strong>「あ……靴がない」</strong></p>
-            <p>練習場に行くときは、いつもキャディバッグの側面ポケットにシューズを入れていました。<br/>
-            その感覚のままゴルフ場に行き、受付を済ませてロッカーへ。<br/>「さあ着替えよう」と思った瞬間、足元には革靴しかないことに気づいたのです。</p>
-            <p>ゴルフ場では到着するとすぐにポーターさん（係の人）がキャディバッグを回収し、カートに積み込んでくれます。</p>
-            <p>慌ててカート置き場に行くと、僕のバッグはすでにカートに積まれ、転倒防止のベルトでガチガチに固定されていました……。</p>
-
-            <figure class="my-6">
-                <Image 
-                    src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/phonto-removebg-preview.png" 
-                    alt="キャディバッグの側面ポケットにシューズを入れて焦った体験談" 
-                    class="w-full h-auto object-cover rounded-lg border border-slate-200" 
-                    width={1200} height={800} format="webp" quality={80}
-                />
-                <figcaption class="text-center text-sm text-slate-500 mt-2">この赤丸のポケット。ベルトを外さないと取り出せませんが、初心者が勝手に触っていいのか分からず、めちゃくちゃ焦りました。</figcaption>
-            </figure>
-
-            <p class="font-bold text-lg bg-yellow-50 p-4 rounded text-center">
-                教訓：ゴルフシューズは<br class="md:hidden" />キャディバッグに入れず、<br class="md:hidden"/>「ボストンバッグ（手荷物）」<br class="md:hidden" />に入れておくべし！
-            </p>
-
-            {/* --- 服装パート --- */}
-            <h2 id="dress-code" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                悩み解決：そもそも、どんな服でゴルフ場に行けばいいの？
-            </h2>
-            <p>「ネットで調べたらブルゾンはダメって書いてたけど、ブルゾンってなに？」と相談を受けることがあります。</p>
-            <p>結論から言うと、着ていく服装は、<br class="md:hidden" /><strong>「迷ったらジャケットを着ていく」</strong>。<br class="md:hidden" />これが間違いありません。</p>
-
-            <figure class="my-6">
-                <Image 
-                    src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/photo1コーデ.png" 
-                    alt="30代・40代男性のゴルフ場入場服装マナー。ジャケットとスラックスの組み合わせ例" 
-                    class="w-full md:w-2/3 mx-auto h-auto object-cover rounded-lg border border-slate-200" 
-                    width={800} height={1000} format="webp" quality={80}
-                />
-                <figcaption class="text-center text-sm text-slate-500 mt-2">僕の入場スタイルです。ジャケット＋スラックスなら、どんな名門コースでも安心です。</figcaption>
-            </figure>
-
-            <p>初心者が「ここはOKかな？」と悩む時間はもったいないですよね。同伴者に恥をかかせないためにも、<strong>「ジャケット着用」</strong>で行けば安全です。足元は革靴か、綺麗なスニーカーで行きましょう。</p>
-            <p>ちなみに私のジャケットの下はそのままプレーできるポロシャツです。着替え時間を短縮できますし、忘れ物防止にもなりますよ！</p>
-
-            {/* --- ボストンバッグ --- */}
-            <h2 id="bag-boston" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                バッグ①：ロッカーに持ち込む「ボストンバッグ」
-            </h2>
-            <p>ここには「お風呂に入る時まで使うもの」と「着替え」を入れます。僕の失敗談の通り、<strong>靴はここにいれます！</strong></p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-                <figure>
-                    <Image 
-                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1414-removebg-preview.png" 
-                        alt="ボストンバッグの靴収納ポケット" 
-                        class="w-full h-auto object-cover rounded-lg border border-slate-200" 
-                        width={600} height={600} format="webp" quality={80}
-                    />
-                    <figcaption class="text-center text-sm text-slate-500 mt-2">靴は取り出しやすい横のファスナー収納に。</figcaption>
-                </figure>
-                <figure>
-                    <Image 
-                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1415-removebg-preview.png" 
-                        alt="ボストンバッグの中身の展開" 
-                        class="w-full h-auto object-cover rounded-lg border border-slate-200" 
-                        width={600} height={600} format="webp" quality={80}
-                    />
-                    <figcaption class="text-center text-sm text-slate-500 mt-2">着替え一式とお風呂セット。ラウンドバッグもこの中です。</figcaption>
-                </figure>
-            </div>
-
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                <h4 class="font-bold text-slate-800 mb-2">✅ ボストンバッグの中身リスト</h4>
-                <ul class="list-disc list-inside space-y-1 text-slate-700">
-                    <li><strong>ゴルフシューズ</strong>（必須！）</li>
-                    <li><strong>キャップ・グローブ</strong></li>
-                    <li><strong>着替え一式</strong>（下着、帰りのポロシャツ、靴下）</li>
-                    <li><strong>温度調整用の服</strong>（ベストなど）</li>
-                    <li><strong>お風呂セット</strong>（化粧水などのエチケット用品）</li>
-                    <li><strong>フェイスタオル</strong></li>
-                    <li><strong>ラウンドバッグ</strong>（次項で解説）</li>
-                </ul>
-            </div>
-
-            <div class="text-center mt-6">
-                <a href={items.bag} target="_blank" rel="noopener noreferrer" class="inline-block bg-orange-500 text-white font-bold py-3 px-6 rounded-full shadow hover:bg-orange-600 transition">
-                    楽天で「ゴルフ用ボストンバッグ」<br class="md:hidden" />を探す 🔍
-                </a>
-            </div>
-
-            {/* --- ラウンドバッグ --- */}
-            <h2 id="bag-round" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                バッグ②：カートに載せる<br class="md:hidden" />「ラウンドバッグ」
-            </h2>
-            <p>カートのカゴに乗せて、常に手元に置いておくバッグです。ここがプレー中の「快適さ」の生命線です。</p>
-
-             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-                <figure>
-                    <Image 
-                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1416.png" 
-                        alt="ラウンドバッグ外観" 
-                        class="w-full h-auto object-cover rounded-lg border border-slate-200" 
-                        width={600} height={600} format="webp" quality={80}
-                    />
-                </figure>
-                <figure>
-                    <Image 
-                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1419.png" 
-                        alt="ラウンドバッグの中身詳細" 
-                        class="w-full h-auto object-cover rounded-lg border border-slate-200" 
-                        width={600} height={600} format="webp" quality={80}
-                    />
-                </figure>
-            </div>
-
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-8">
-                <h4 class="font-bold text-slate-800 mb-2">✅ ラウンドバッグの中身リスト</h4>
-                <ul class="list-disc list-inside space-y-1 text-slate-700">
-                    <li><strong>ボール</strong>（10球〜14球 ※初心者は多めに！）</li>
-                    <li><strong>ティー</strong>（ロング・ショート）</li>
-                    <li><strong>グリーンフォーク・マーカー</strong></li>
-                    <li><strong>スコアカウンター</strong>（予備含む）</li>
-                    <li><strong>ボールポーチ</strong>（腰に下げる用）</li>
-                    <li><strong>飲み物・タオル</strong></li>
-                </ul>
-            </div>
-
-            {/* ▼▼▼ ここから追加：「ラウンドバッグ マナー」の検索意図網羅と収益化導線 ▼▼▼ */}
-            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">意外と知らない？ラウンドバッグのマナーと選び方</h3>
-            <p>
-                中身の準備ができたら、ラウンドバッグ（カートバッグ）特有のマナーと、失敗しない選び方についても知っておきましょう。
-            </p>
-            
-            <div class="bg-red-50 p-5 rounded-lg border-l-4 border-red-500 my-4 not-prose">
-                <h4 class="font-bold text-red-800 mt-0 mb-2">⚠️ 初心者がやりがちなNGマナー</h4>
-                <ul class="list-disc list-inside text-sm text-slate-700 m-0 p-0 space-y-2">
-                    <li><strong>グリーン上に持ち込むのは絶対NG：</strong> パターを打つグリーン（芝が一番短いエリア）はゴルフ場で最もデリケートな場所です。バッグは必ずカートに置いておくか、グリーンの外に置きましょう。</li>
-                    <li><strong>口が開いたままのバッグは「カラス」の餌食に：</strong> 滋賀のゴルフ場に限らず、カートに置いた軽食や小物を狙うカラスが驚くほどたくさんいます。中身を荒らされないためにも、ラウンドバッグは<strong>必ず「ファスナー（チャック）で完全に口が閉まるタイプ」</strong>を選ぶのが鉄則です！</li>
-                </ul>
-            </div>
-
-            <div class="text-center my-6">
-                {/* ※以下のhrefをご自身の楽天アフィリエイトリンク（保冷機能・ファスナー付きラウンドバッグの検索結果など）に差し替えてください */}
-                <a href="https://a.r10.to/hg3LEU" target="_blank" rel="noopener sponsored" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base py-3 px-6 rounded-full shadow transition-transform transform hover:scale-105">
-                    👉 マナーも安心！楽天で「ファスナー（蓋）付き」のラウンドバッグを探す ＞
-                </a>
-            </div>
-            {/* ▲▲▲ ここまで追加 ▲▲▲ */}
-
-            <h3 class="text-xl font-bold text-slate-800 mb-3">シガゴル的「三種の神器」</h3>
-            
-            <div class="space-y-8">
-                {/* アイテム1: ボール */}
-                <div class="flex flex-col md:flex-row gap-6 items-center">
-                    <div class="w-full md:w-1/2">
-                         <Image 
-                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/oSc3r9aDSWKuKofrzDwZew.jpg" 
-                            alt="飛右衛門の新品ゴルフボール" 
-                            class="w-full h-auto object-cover rounded-lg" 
-                            width={600} height={400} format="webp" quality={80}
-                        />
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <h4 class="font-bold text-lg mb-2">① 新品ボール（飛右衛門）</h4>
-                        <p class="text-sm mb-4 leading-relaxed">
-                            初心者はロストボールを選びがちですが、僕は断然<strong>「安めの新品」</strong>を推奨します。<br/>
-                            ロストボールだと、池や林に入れた時に「ま、安物だし」と諦めがついてプレーが雑になりがちなんですよね。<br/>
-                            <strong>あえて新品を使うことで「1球を大事に打つ」という意識が芽生え、結果的にコースでの上達スピードが10倍変わります。</strong>愛用の「飛右衛門」は新品でもお財布に優しく、コスパ最強です！
-                        </p>
-                       <div class="text-center mt-4">
-                            <a href={items.balls} target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white text-sm font-bold py-2 px-4 rounded shadow hover:bg-green-700 transition">
-                                楽天でコスパ最強の新品ボールをチェックする
-                            </a>
+                {/* --- 冒頭：持ち物チェックリスト --- */}
+                <div class="summary-box bg-slate-100 p-4 sm:p-6 rounded-lg border-2 border-slate-300 my-8">
+                    <h2 class="text-lg sm:text-xl font-bold mb-4 text-slate-800 flex items-center gap-2">
+                        <span class="shrink-0 whitespace-nowrap bg-slate-800 text-white text-xs px-2.5 py-1 rounded">スクショ推奨</span>
+                        <span class="leading-snug">デビュー当日の<br class="sm:hidden" />持ち物リスト</span>
+                    </h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-bold text-green-700 border-b border-green-200 pb-1 mb-2">👜 ボストンバッグ (ロッカーへ)</h3>
+                            <ul class="list-none space-y-1.5 text-sm md:text-base pl-1">
+                                <li>□ <strong>ゴルフシューズ (※最重要)</strong></li>
+                                <li>□ 着替え一式 (帰りの服・下着・靴下)</li>
+                                <li>□ 温度調整用のベスト・アウター</li>
+                                <li>□ お風呂セット・化粧水など</li>
+                                <li>□ ラウンドバッグ (※ここに入れて運ぶ)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-green-700 border-b border-green-200 pb-1 mb-2">⛳ ラウンドバッグ (カートへ)</h3>
+                            <ul class="list-none space-y-1.5 text-sm md:text-base pl-1">
+                                <li>□ ボール (10〜14球)</li>
+                                <li>□ ティー (ロング・ショート)</li>
+                                <li>□ グローブ</li>
+                                <li>□ マーカー・グリーンフォーク</li>
+                                <li>□ <strong>スコアカウンター (予備含む)</strong></li>
+                                <li>□ 飲み物・タオル</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-green-700 border-b border-green-200 pb-1 mb-2">🚗 その他 (車・キャディバ)</h3>
+                            <ul class="list-none space-y-1.5 text-sm md:text-base pl-1">
+                                <li>□ <strong>ジャケット (入場時の着用)</strong></li>
+                                <li>□ レインウェア (天気関係なく常備)</li>
+                                <li>□ 予備のボール・グローブ</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
 
-                {/* アイテム2: ポーチ */}
-                <div class="flex flex-col md:flex-row-reverse gap-6 items-center border-t border-slate-200 pt-8">
-                     <div class="w-full md:w-1/2">
+                {/* --- 目次 --- */}
+                <div class="toc-container bg-slate-50 p-4 sm:p-6 rounded-lg border border-slate-200 my-8">
+                    <h2 class="text-lg sm:text-xl font-bold mb-3 text-slate-800">この記事の目次</h2>
+                    <ul class="space-y-2 list-disc list-inside text-sm md:text-base">
+                        <li><a href="#fail-story" class="text-green-700 hover:underline">私の「冷や汗」失敗談を聞いてください</a></li>
+                        <li><a href="#dress-code" class="text-green-700 hover:underline">悩み解決：そもそも、どんな服でゴルフ場に行けばいいの？</a></li>
+                        <li><a href="#bag-boston" class="text-green-700 hover:underline">バッグ①：ロッカーに持ち込む「ボストンバッグ」</a></li>
+                        <li><a href="#bag-round" class="text-green-700 hover:underline">バッグ②：カートに載せる「ラウンドバッグ」</a></li>
+                        <li><a href="#bag-caddie" class="text-green-700 hover:underline">バッグ③：ゴルフカートに固定された「キャディバッグ」</a></li>
+                        <li><a href="#shiga-aruaru" class="text-green-700 hover:underline">【滋賀ゴルファーあるある】天気と交通の注意点</a></li>
+                        <li><a href="#faq" class="text-green-700 hover:underline">よくある質問（FAQ）</a></li>
+                    </ul>
+                </div>
+
+                {/* --- 失敗談パート --- */}
+                <h2 id="fail-story" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    私の「冷や汗」失敗談を聞いてください
+                </h2>
+                <p>はじめてのゴルフ場。楽しみと緊張で迎えた当日、僕はロッカールームで呆然としました。</p>
+                <p><strong>「あ……靴がない」</strong></p>
+                <p>練習場に行くときは、いつもキャディバッグの側面ポケットにシューズを入れていました。</p>
+                <p>その感覚のままゴルフ場に行き、受付を済ませてロッカーへ。「さあ着替えよう」と思った瞬間、足元には革靴しかないことに気づいたのです。</p>
+                <p>ゴルフ場では到着するとすぐにポーターさん（係の人）がキャディバッグを回収し、カートに積み込んでくれます。</p>
+                <p>慌ててカート置き場に行くと、僕のバッグはすでにカートに積まれ、転倒防止のベルトでガチガチに固定されていました……。</p>
+
+                <figure class="my-6">
+                    <Image 
+                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/phonto-removebg-preview.png" 
+                        alt="キャディバッグの側面ポケットにシューズを入れて焦った体験談" 
+                        class="w-full h-auto object-cover rounded-lg border border-slate-200" 
+                        width={1200} height={800} format="webp" quality={80}
+                    />
+                    <figcaption class="text-center text-sm text-slate-500 mt-2">この赤丸のポケット。ベルトを外さないと取り出せませんが、初心者が勝手に触っていいのか分からず、めちゃくちゃ焦りました。</figcaption>
+                </figure>
+
+                <p class="font-bold text-base sm:text-lg bg-yellow-50 border border-yellow-200 p-4 rounded-lg text-center leading-relaxed">
+                    教訓：ゴルフシューズは<br class="sm:hidden" />キャディバッグに入れず、<br class="sm:hidden" />「ボストンバッグ（手荷物）」<br class="sm:hidden" />に入れておくべし！
+                </p>
+
+                {/* --- 服装パート --- */}
+                <h2 id="dress-code" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    悩み解決：そもそも、どんな服でゴルフ場に行けばいいの？
+                </h2>
+                <p>「ネットで調べたらブルゾンはダメって書いてたけど、ブルゾンってなに？」と相談を受けることがあります。</p>
+                <p>結論から言うと、着ていく服装は<strong>「迷ったらジャケットを着ていく」</strong>。これが間違いありません。</p>
+
+                <figure class="my-6">
+                    <Image 
+                        src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/image-archive-01.webp" 
+                        alt="30代・40代男性のゴルフ場入場服装マナー。ジャケットとスラックスの組み合わせ例" 
+                        class="w-full md:w-2/3 mx-auto h-auto object-contain rounded-lg border border-slate-200" 
+                        width={800} height={1000} format="webp" quality={80}
+                    />
+                    <figcaption class="text-center text-sm text-slate-500 mt-2">僕の入場スタイルです。ジャケット＋スラックスなら、どんな名門コースでも安心です。</figcaption>
+                </figure>
+
+                <p>初心者が「ここはOKかな？」と悩む時間はもったいないですよね。同伴者に恥をかかせないためにも、<strong>「ジャケット着用」</strong>で行けば安全です。足元は革靴か、綺麗なスニーカーで行きましょう。</p>
+                <p>ちなみに私のジャケットの下はそのままプレーできるポロシャツです。着替え時間を短縮できますし、忘れ物防止にもなりますよ！</p>
+
+                {/* --- ボストンバッグ --- */}
+                <h2 id="bag-boston" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    バッグ①：ロッカーに持ち込む「ボストンバッグ」
+                </h2>
+                <p>ここには「お風呂に入る時まで使うもの」と「着替え」を入れます。僕の失敗談の通り、<strong>靴はここに入れます！</strong></p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                    <figure>
                         <Image 
-                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1421.png" 
-                            alt="カラビナタイプのゴルフ用ボールポーチ" 
-                            class="w-full h-auto object-cover rounded-lg" 
-                            width={600} height={400} format="webp" quality={80}
+                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1414-removebg-preview.png" 
+                            alt="ボストンバッグの靴収納ポケット" 
+                            class="w-full h-auto object-cover rounded-lg border border-slate-200" 
+                            width={600} height={600} format="webp" quality={80}
                         />
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <h4 class="font-bold text-lg mb-2">② ボールポーチ（カラビナタイプ）</h4>
-                        <p class="text-sm mb-4 leading-relaxed">
-                            ポケットがパンパンだと動きにくいのでポーチは必須。ただ、ベルトに通すタイプは準備に時間がかかります。僕は<strong>「カラビナでフックに引っ掛けるタイプ」</strong>を激推しします！<br/>
-                            理由は2つ。<br class="md:hidden" />まず<strong>装着が秒で終わる</strong>こと。そしてカラビナの「遊び」のおかげで<strong>ポーチが自由に動くので、ボールが格段に取り出しやすく、しまいやすい</strong>んです。<br class="md:hidden" />この機動力、一度使うと戻れません。
-                        </p>
-                       <div class="text-center mt-4">
-                            <a href={items.pouch} target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white text-sm font-bold py-2 px-4 rounded shadow hover:bg-green-700 transition">
-                                楽天で装着1秒「カラビナ付きポーチ」を探す
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                 {/* アイテム3: カウンター */}
-                <div class="flex flex-col md:flex-row gap-6 items-center border-t border-slate-200 pt-8">
-                    <div class="w-full md:w-1/2">
-                         <Image 
-                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1420.png" 
-                            alt="打数管理に必須のスコアカウンター" 
-                            class="w-full h-auto object-cover rounded-lg" 
-                            width={600} height={400} format="webp" quality={80}
+                        <figcaption class="text-center text-sm text-slate-500 mt-2">靴は取り出しやすい横のファスナー収納に。</figcaption>
+                    </figure>
+                    <figure>
+                        <Image 
+                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1415-removebg-preview.png" 
+                            alt="ボストンバッグの中身の展開" 
+                            class="w-full h-auto object-cover rounded-lg border border-slate-200" 
+                            width={600} height={600} format="webp" quality={80}
                         />
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <h4 class="font-bold text-lg mb-2">③ スコアカウンター（予備も！）</h4>
-                        <p class="text-sm mb-4">初心者のうちは打数を数えるだけでパニックになります。カウンターは必須！安物でいいので、紛失や故障に備えて<strong>「予備」</strong>をラウンドバッグに入れておくのがシガゴル流の安心術です。</p>
-                       <div class="text-center mt-4">
-                            <a href={items.counter} target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white text-sm font-bold py-2 px-4 rounded shadow hover:bg-green-700 transition">
-                                楽天で「スコアカウンター」を探す
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {/* --- キャディバッグ --- */}
-            <h2 id="bag-caddie" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                バッグ③：ゴルフカートに固定された「キャディバッグ」
-            </h2>
-            <p>ここは「クラブの倉庫」です。プレー中は開けにくいポケットもあるので、緊急用や予備を入れます。</p>
-            <ul class="list-disc list-inside space-y-2 prose mb-6">
-                <li><strong>レインウェア</strong>（天気に関わらず常備）</li>
-                <li><strong>「予備の予備」ボール</strong>（精神安定剤として10球ほど）</li>
-                <li><strong>予備のグローブ</strong></li>
-            </ul>
-
-          {/* --- 滋賀あるある（気候・交通） --- */}
-            <h2 id="shiga-aruaru" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                【滋賀ゴルファーあるある】<br class="md:hidden" />天気と交通の注意点
-            </h2>
-            <p>最後に、滋賀県内のゴルフ場に行くなら知っておきたい「ローカル情報」をシェアします。<br/>
-            滋賀は「琵琶湖からの風」や「山間部の気候」で、街中とは状況が全く違います！</p>
-
-            <div class="space-y-6 my-6">
-                <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
-                    <h3 class="font-bold text-blue-800 text-lg mb-1">🍃 「琵琶湖の風」をナメたらあかん</h3>
-                    <p class="text-slate-700 text-sm">
-                        湖西や湖東エリアは、琵琶湖からの風（比叡おろし等）が強く吹き抜けます。<br/>
-                        街中はポカポカ陽気でも、ゴルフ場は強風で体感温度が極寒…なんてことも日常茶飯事。<br/>
-                        <strong>「春・秋でも風を通さない上着（出来ればスイングの邪魔にならないベスト）を1枚準備しておく」</strong>のが滋賀ゴルファーの鉄則です。
-                    </p>
+                        <figcaption class="text-center text-sm text-slate-500 mt-2">着替え一式とお風呂セット。ラウンドバッグもこの中です。</figcaption>
+                    </figure>
                 </div>
 
-                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-gray-500">
-                    <h3 class="font-bold text-gray-800 text-lg mb-1">🌫️ 「朝霧」で到着が遅れる！？</h3>
-                    <p class="text-slate-700 text-sm">
-                        滋賀の盆地（特に東近江～日野エリアなど）は、秋から冬にかけて濃い霧が発生しやすいです。<br/>
-                        視界が悪く、運転スピードが出せないことも。<br/>
-                        ギリギリに出発すると、到着してからバタバタして「バッグの積み下ろし」で焦ることになります。<strong>「霧が出るかも」と想定して、20分早めに出発</strong>しましょう。
-                    </p>
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">✅ ボストンバッグの中身リスト</h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-700 text-sm md:text-base">
+                        <li><strong>ゴルフシューズ</strong>（必須！）</li>
+                        <li><strong>キャップ・グローブ</strong></li>
+                        <li><strong>着替え一式</strong>（下着、帰りのポロシャツ、靴下）</li>
+                        <li><strong>温度調整用の服</strong>（ベストなど）</li>
+                        <li><strong>お風呂セット</strong>（化粧水などのエチケット用品）</li>
+                        <li><strong>フェイスタオル</strong></li>
+                        <li><strong>ラウンドバッグ</strong>（次項で解説）</li>
+                    </ul>
                 </div>
 
-                <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-600">
-                    <h3 class="font-bold text-red-800 text-lg mb-1">❄️ 冬は「スタッドレス」が義務</h3>
-                    <p class="text-slate-700 text-sm">
-                        これは絶対に守ってください。<br/>
-                        滋賀のゴルフ場は山の上にあります。自宅周辺に雪がなくても、ゴルフ場のゲート前は凍結していることがあります。<br/>
-                        冬（12月〜3月）に滋賀でゴルフをするなら、<strong>ノーマルタイヤは命取り</strong>です。
-                    </p>
-                </div>
-            </div>
-
-            {/* --- 迷惑をかけないか不安な方へ --- */}
-            <div class="bg-slate-800 text-white p-6 rounded-lg my-12">
-                <h3 class="text-xl font-bold mb-3 text-white">「周りに迷惑をかけないか<br class="md:hidden" />不安…」というあなたへ</h3>
-                <p class="text-sm leading-relaxed">
-                    「プレーが遅くて怒られないかな？」と不安ですよね。でも大丈夫。今回紹介した「バッグの仕分け」ができているだけで、準備は完璧。走ってボールを探し、サッとカウンターで打数を数える。その姿勢だけで、同伴者からは「マナーのいい初心者さんだ」と歓迎されますよ！
-                </p>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">流行：充電式カイロ</h3>
-            <p>最近のコンペで人気ですが、僕はあまり使いません。なぜなら、<strong>人のボールを探して走り回っているから常に暑いんです！（笑）</strong></p>
-            <div class="mt-4">
-                <a href={items.warmer} target="_blank" rel="noopener noreferrer" class="text-green-700 font-bold hover:underline">
-                    → 楽天で「充電式カイロ」を見てみる
-                </a>
-            </div>
-
-            <div class="bg-green-50 border border-green-200 p-6 rounded-lg my-12 text-center">
-                <h3 class="text-xl font-bold text-green-800 mb-3">準備ができたら、まずはショートコースへ！</h3>
-                <p class="text-slate-700 text-sm mb-4">
-                    「いきなり本コースは不安…」という方は、服装やマナーが比較的緩やかなショートコースでの肩慣らしが絶対におすすめです。<br>
-                    滋賀県内で初心者でも回りやすいショートコースを厳選しました！
-                </p>
-                <a href="/articles/shiga-short-courses/" class="inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow hover:bg-green-700 transition-colors duration-200">
-                    ⛳ 滋賀のおすすめショートコース一覧を見る
-                </a>
-            </div>
-
-            <hr class="my-12 border-slate-200" />
-
-            <h2 class="text-2xl font-bold text-slate-800 mb-4">まとめ：準備ができたら、いざコースへ！</h2>
-            <p class="font-bold text-xl text-center my-8 text-slate-800">
-                「練習場で100球打つより、<br/>コースに出る方が10倍上達します」
-            </p>
-            <p>僕の失敗談を参考に、最高の日を楽しんできてくださいね！</p>
-            
-            {/* --- 楽天GORA --- */}
-            <div class="not-prose my-12 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <h3 class="text-xl font-bold text-yellow-800 mb-3 text-center">練習の成果をコースで試そう！</h3>
-                <p class="text-yellow-900 text-center">お得なプランが豊富な「楽天GORA」で滋賀のコースを探してみませんか？</p>
-                <div class="mt-4 flex justify-center">
-                    <a href="https://a.r10.to/hPRKtq" target="_blank" rel="sponsored noopener" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-red-700 transition-colors duration-200 text-base no-underline text-center">
-                        楽天GORAで<br class="md:hidden" />滋賀県のコースを探す
+                <div class="text-center my-6">
+                    <a href={items.bag} target="_blank" rel="noopener noreferrer sponsored" class="inline-block w-full sm:w-auto bg-orange-500 text-white font-bold text-sm md:text-base py-3.5 px-6 rounded-xl shadow hover:bg-orange-600 transition no-underline">
+                        楽天で「ゴルフ用ボストンバッグ」を探す 🔍
                     </a>
                 </div>
-                            <GoraCampaignBanner />
 
+                {/* --- ラウンドバッグ --- */}
+                <h2 id="bag-round" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    バッグ②：カートに載せる<br class="sm:hidden" />「ラウンドバッグ」
+                </h2>
+                <p>カートのカゴに乗せて、常に手元に置いておくバッグです。ここがプレー中の「快適さ」の生命線です。</p>
 
-            </div>
-           
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                    <figure>
+                        <Image 
+                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1416.png" 
+                            alt="ラウンドバッグ外観" 
+                            class="w-full h-auto object-cover rounded-lg border border-slate-200" 
+                            width={600} height={600} format="webp" quality={80}
+                        />
+                    </figure>
+                    <figure>
+                        <Image 
+                            src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1419.png" 
+                            alt="ラウンドバッグの中身詳細" 
+                            class="w-full h-auto object-cover rounded-lg border border-slate-200" 
+                            width={600} height={600} format="webp" quality={80}
+                        />
+                    </figure>
+                </div>
 
-            {/* --- 関連記事への回遊リンク（ここが重要！） --- */}
-            <div class="not-prose my-12 text-center space-y-4">
-                <p class="font-bold text-slate-700">👇 他のシガゴル記事も読んでみる</p>
-                <a href="/articles/" class="inline-block border-2 border-green-700 text-green-700 font-bold py-3 px-12 rounded-lg hover:bg-green-50 transition-colors duration-200 text-base no-underline">
-                    お役立ち記事一覧へ戻る
-                </a>
-            </div>
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200 mb-6">
+                    <h4 class="font-bold text-slate-800 mb-2">✅ ラウンドバッグの中身リスト</h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-700 text-sm md:text-base">
+                        <li><strong>ボール</strong>（10球〜14球 ※初心者は多めに！）</li>
+                        <li><strong>ティー</strong>（ロング・ショート）</li>
+                        <li><strong>グリーンフォーク・マーカー</strong></li>
+                        <li><strong>スコアカウンター</strong>（予備含む）</li>
+                        <li><strong>ボールポーチ</strong>（腰に下げる用）</li>
+                        <li><strong>飲み物・タオル</strong></li>
+                    </ul>
+                </div>
 
-            <ShareButtons articleUrl={articleUrl} headline={headline} />
-            <AuthorProfile />
-            
-        </article>
-        </main> {/* ← メイン記事エリアを閉じる */}
+                {/* ▼▼▼ 「ラウンドバッグ・カバン マナー」の検索意図網羅と収益化導線 ▼▼▼ */}
+                <h3 class="text-xl font-bold text-slate-800">意外と知らない？カバン・ラウンドバッグのマナーと選び方</h3>
+                <p>
+                    「ゴルフ場のカバンってなんでもいいの？」「トートバッグやリュックで行っても大丈夫？」と迷う方も多いですが、基本ルールはとてもシンプルです。
+                </p>
+
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200 my-4">
+                    <h4 class="font-bold text-slate-800 mt-0 mb-2 text-sm md:text-base">💡 カバンの種類別マナー早見表</h4>
+                    <ul class="list-disc list-inside text-sm md:text-base text-slate-700 m-0 p-0 space-y-2.5 leading-relaxed">
+                        <li><strong>大きめトートバッグ・スーツケース（ロッカー用）：</strong> 清潔感があればOK。ただし<strong>リュックや紙袋・ビニール袋</strong>はカジュアルすぎるため、特に名門や接待コースでは避けるのが無難です。</li>
+                        <li><strong>普段使いのミニトート・保冷バッグ（カート用）：</strong> 機能さえ満たせば専用品でなくてもOK。ショルダーバッグを使う場合も、プレー中は肩から外してカートに載せます。</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-red-50 p-4 sm:p-5 rounded-lg border-l-4 border-red-500 my-4">
+                    <h4 class="font-bold text-red-800 mt-0 mb-2 text-sm md:text-base">⚠️ 初心者がやりがちなNGマナー</h4>
+                    <ul class="list-disc list-inside text-sm md:text-base text-slate-700 m-0 p-0 space-y-2.5 leading-relaxed">
+                        <li><strong>グリーン上に持ち込むのは絶対NG：</strong> パターを打つグリーン（芝が一番短いエリア）はゴルフ場で最もデリケートな場所です。バッグは必ずカートに置いておくか、グリーンの外に置きましょう。</li>
+                        <li><strong>口が開いたままのバッグは「カラス」の餌食に：</strong> 滋賀のゴルフ場に限らず、カートに置いた軽食や小物を狙うカラスが驚くほどたくさんいます。中身を荒らされないためにも、ラウンドバッグは<strong>必ず「ファスナー（チャック）で完全に口が閉まるタイプ」</strong>を選ぶのが鉄則です！</li>
+                    </ul>
+                </div>
+
+                <div class="text-center my-6">
+                    <a href="https://a.r10.to/hg3LEU" target="_blank" rel="noopener noreferrer sponsored" class="inline-block w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base py-3.5 px-5 rounded-xl shadow transition no-underline">
+                        楽天で「ファスナー付き」ラウンドバッグを探す →
+                    </a>
+                </div>
+                {/* ▲▲▲ ここまで ▲▲▲ */}
+
+                <h3 class="text-xl font-bold text-slate-800">シガゴル的「三種の神器」</h3>
+                
+                <div class="space-y-8">
+                    {/* アイテム1: ボール */}
+                    <div class="flex flex-col md:flex-row gap-5 items-center">
+                        <div class="w-full md:w-1/2">
+                            <Image 
+                                src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/oSc3r9aDSWKuKofrzDwZew.jpg" 
+                                alt="飛衛門の新品ゴルフボール" 
+                                class="w-full h-auto object-cover rounded-lg" 
+                                width={600} height={400} format="webp" quality={80}
+                            />
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <h4 class="font-bold text-lg text-slate-800">① 新品ボール（飛衛門）</h4>
+                            <div class="space-y-2.5 text-sm md:text-base text-slate-700 leading-relaxed">
+                                <p>初心者はロストボールを選びがちですが、僕は断然<strong>「安めの新品」</strong>を推奨します。</p>
+                                <p>ロストボールだと、池や林に入れた時に「ま、安物だし」と諦めがついてプレーが雑になりがちなんですよね。</p>
+                                <p><strong>あえて新品を使うことで「1球を大事に打つ」という意識が芽生え、結果的にコースでの上達スピードが10倍変わります。</strong>愛用の「飛衛門」は新品でもお財布に優しく、コスパ最強です！</p>
+                            </div>
+                            <div class="text-center pt-2">
+                                <a href={items.balls} target="_blank" rel="noopener noreferrer sponsored" class="inline-block w-full sm:w-auto bg-green-600 text-white text-sm font-bold py-3 px-5 rounded-xl shadow hover:bg-green-700 transition no-underline">
+                                    楽天でコスパ最強の新品ボールを見る
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* アイテム2: ポーチ */}
+                    <div class="flex flex-col md:flex-row-reverse gap-5 items-center border-t border-slate-200 pt-8">
+                        <div class="w-full md:w-1/2">
+                            <Image 
+                                src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1421.png" 
+                                alt="カラビナタイプのゴルフ用ボールポーチ" 
+                                class="w-full h-auto object-cover rounded-lg" 
+                                width={600} height={400} format="webp" quality={80}
+                            />
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <h4 class="font-bold text-lg text-slate-800">② ボールポーチ（カラビナタイプ）</h4>
+                            <div class="space-y-2.5 text-sm md:text-base text-slate-700 leading-relaxed">
+                                <p>ポケットがパンパンだと動きにくいのでポーチは必須。ただ、ベルトに通すタイプは準備に時間がかかります。僕は<strong>「カラビナでフックに引っ掛けるタイプ」</strong>を激推しします！</p>
+                                <p>理由は2つ。まず<strong>装着が秒で終わる</strong>こと。</p>
+                                <p>そしてカラビナの「遊び」のおかげで<strong>ポーチが自由に動くので、ボールが格段に取り出しやすく、しまいやすい</strong>んです。この機動力、一度使うと戻れません。</p>
+                            </div>
+                            <div class="text-center pt-2">
+                                <a href={items.pouch} target="_blank" rel="noopener noreferrer sponsored" class="inline-block w-full sm:w-auto bg-green-600 text-white text-sm font-bold py-3 px-5 rounded-xl shadow hover:bg-green-700 transition no-underline">
+                                    楽天で「カラビナ付きポーチ」を探す
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* アイテム3: カウンター */}
+                    <div class="flex flex-col md:flex-row gap-5 items-center border-t border-slate-200 pt-8">
+                        <div class="w-full md:w-1/2">
+                            <Image 
+                                src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/IMG_1420.png" 
+                                alt="打数管理に必須のスコアカウンター" 
+                                class="w-full h-auto object-cover rounded-lg" 
+                                width={600} height={400} format="webp" quality={80}
+                            />
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <h4 class="font-bold text-lg text-slate-800">③ スコアカウンター（予備も！）</h4>
+                            <div class="space-y-2.5 text-sm md:text-base text-slate-700 leading-relaxed">
+                                <p>初心者のうちは打数を数えるだけでパニックになります。カウンターは必須！</p>
+                                <p>安物でいいので、紛失や故障に備えて<strong>「予備」</strong>をラウンドバッグに入れておくのがシガゴル流の安心術です。</p>
+                            </div>
+                            <div class="text-center pt-2">
+                                <a href={items.counter} target="_blank" rel="noopener noreferrer sponsored" class="inline-block w-full sm:w-auto bg-green-600 text-white text-sm font-bold py-3 px-5 rounded-xl shadow hover:bg-green-700 transition no-underline">
+                                    楽天で「スコアカウンター」を探す
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* --- キャディバッグ --- */}
+                <h2 id="bag-caddie" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    バッグ③：ゴルフカートに固定された「キャディバッグ」
+                </h2>
+                <p>ここは「クラブの倉庫」です。プレー中は開けにくいポケットもあるので、緊急用や予備を入れます。</p>
+                <ul class="list-disc list-inside space-y-2 mb-6">
+                    <li><strong>レインウェア</strong>（天気に関わらず常備）</li>
+                    <li><strong>「予備の予備」ボール</strong>（精神安定剤として10球ほど）</li>
+                    <li><strong>予備のグローブ</strong></li>
+                </ul>
+
+                {/* --- 滋賀あるある（気候・交通） --- */}
+                <h2 id="shiga-aruaru" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    【滋賀ゴルファーあるある】<br class="sm:hidden" />天気と交通の注意点
+                </h2>
+                <p>最後に、滋賀県内のゴルフ場に行くなら知っておきたい「ローカル情報」をシェアします。</p>
+                <p>滋賀は「琵琶湖からの風」や「山間部の気候」で、街中とは状況が全く違います！</p>
+
+                <div class="space-y-5 my-6">
+                    <div class="bg-blue-50 p-4 sm:p-5 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-blue-800 text-base sm:text-lg mb-2">🍃 「琵琶湖の風」をナメたらあかん</h3>
+                        <div class="space-y-2 text-slate-700 text-sm md:text-base leading-relaxed">
+                            <p>湖西や湖東エリアは、琵琶湖からの風（比叡おろし等）が強く吹き抜けます。</p>
+                            <p>街中はポカポカ陽気でも、ゴルフ場は強風で体感温度が極寒…なんてことも日常茶飯事。</p>
+                            <p><strong>「春・秋でも風を通さない上着（できればスイングの邪魔にならないベスト）を1枚準備しておく」</strong>のが滋賀ゴルファーの鉄則です。</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 sm:p-5 rounded-lg border-l-4 border-gray-500">
+                        <h3 class="font-bold text-gray-800 text-base sm:text-lg mb-2">🌫️ 「朝霧」で到着が遅れる！？</h3>
+                        <div class="space-y-2 text-slate-700 text-sm md:text-base leading-relaxed">
+                            <p>滋賀の盆地（特に東近江〜日野エリアなど）は、秋から冬にかけて濃い霧が発生しやすいです。</p>
+                            <p>視界が悪く、運転スピードが出せないことも。</p>
+                            <p>ギリギリに出発すると、到着してからバタバタして「バッグの積み下ろし」で焦ることになります。<strong>「霧が出るかも」と想定して、20分早めに出発</strong>しましょう。</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 p-4 sm:p-5 rounded-lg border-l-4 border-red-600">
+                        <h3 class="font-bold text-red-800 text-base sm:text-lg mb-2">❄️ 冬は「スタッドレス」が義務</h3>
+                        <div class="space-y-2 text-slate-700 text-sm md:text-base leading-relaxed">
+                            <p>これは絶対に守ってください。</p>
+                            <p>滋賀のゴルフ場は山の上にあります。自宅周辺に雪がなくても、ゴルフ場のゲート前は凍結していることがあります。</p>
+                            <p>冬（12月〜3月）に滋賀でゴルフをするなら、<strong>ノーマルタイヤは命取り</strong>です。</p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* --- 迷惑をかけないか不安な方へ --- */}
+                <div class="bg-slate-800 text-white p-5 sm:p-6 rounded-xl my-10">
+                    <h3 class="text-lg sm:text-xl font-bold mb-3 text-white leading-snug">「周りに迷惑をかけないか<br class="sm:hidden" />不安…」というあなたへ</h3>
+                    <div class="space-y-2.5 text-sm md:text-base leading-relaxed text-slate-100">
+                        <p>「プレーが遅くて怒られないかな？」と不安ですよね。でも大丈夫。今回紹介した「バッグの仕分け」ができているだけで、準備は完璧です。</p>
+                        <p>走ってボールを探し、サッとカウンターで打数を数える。その姿勢だけで、同伴者からは「マナーのいい初心者さんだ」と歓迎されますよ！</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-800">流行：充電式カイロ</h3>
+                <p>最近のコンペで人気ですが、僕はあまり使いません。なぜなら、<strong>人のボールを探して走り回っているから常に暑いんです！（笑）</strong></p>
+                <div class="mt-3">
+                    <a href={items.warmer} target="_blank" rel="noopener noreferrer sponsored" class="text-green-700 font-bold hover:underline">
+                        → 楽天で「充電式カイロ」を見てみる
+                    </a>
+                </div>
+
+                {/* --- よくある質問（FAQ：JSON-LDと完全一致） --- */}
+                <h2 id="faq" class="text-2xl md:text-3xl font-bold text-slate-800">
+                    よくある質問（FAQ）
+                </h2>
+                <div class="space-y-3 my-6">
+                   <details open class="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 p-4 md:p-5 cursor-pointer list-none font-bold text-slate-800 text-sm md:text-base select-none">
+                            <span class="flex items-start gap-2.5">
+                                <span class="shrink-0 bg-emerald-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mt-0.5">Q</span>
+                                <span>ゴルフ場には何分前に到着すればいいですか？</span>
+                            </span>
+                            <span class="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
+                        </summary>
+                        <div class="px-4 pb-4 md:px-5 md:pb-5 text-sm md:text-base text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                            ゴルフ場の規定（チェックイン締切）は「スタート30分前まで」としていることがありますが、着替えやパター練習、同伴者への挨拶を考えると、<strong>マナー・常識としては1時間前到着がベスト</strong>です。さらに滋賀県内（特に東近江〜日野エリア）は秋冬に濃霧が発生しやすいため、1時間20分前を目指すと安心です。
+                        </div>
+                    </details>
+
+                    <details class="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 p-4 md:p-5 cursor-pointer list-none font-bold text-slate-800 text-sm md:text-base select-none">
+                            <span class="flex items-start gap-2.5">
+                                <span class="shrink-0 bg-emerald-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mt-0.5">Q</span>
+                                <span>ジャケットは絶対に着用しないとダメですか？</span>
+                            </span>
+                            <span class="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
+                        </summary>
+                        <div class="px-4 pb-4 md:px-5 md:pb-5 text-sm md:text-base text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                            最近はカジュアルな場所も増えていますが、初心者が判断するのは難しいため、迷ったらジャケット着用を推奨します。これが最も安全で確実なマナーです。
+                        </div>
+                    </details>
+
+                    <details class="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                        <summary class="flex items-center justify-between gap-3 p-4 md:p-5 cursor-pointer list-none font-bold text-slate-800 text-sm md:text-base select-none">
+                            <span class="flex items-start gap-2.5">
+                                <span class="shrink-0 bg-emerald-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mt-0.5">Q</span>
+                                <span>初心者はボールを何球持っていくべきですか？</span>
+                            </span>
+                            <span class="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
+                        </summary>
+                        <div class="px-4 pb-4 md:px-5 md:pb-5 text-sm md:text-base text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                            10球〜14球程度を推奨します。滋賀のコースは山岳地帯も多く、OBになりやすいため、予備を含めて多めに用意しましょう。
+                        </div>
+                    </details>
+                </div>
+
+                {/* --- ショートコース導線 --- */}
+                <div class="bg-green-50 border border-green-200 p-5 sm:p-6 rounded-xl my-10 text-center">
+                    <h3 class="text-lg sm:text-xl font-bold text-green-800 mb-3">準備ができたら、まずはショートコースへ！</h3>
+                    <div class="space-y-2 text-slate-700 text-sm md:text-base mb-5 leading-relaxed">
+                        <p>「いきなり本コースは不安…」という方は、服装やマナーが比較的緩やかなショートコースでの肩慣らしが絶対におすすめです。</p>
+                        <p>滋賀県内で初心者でも回りやすいショートコースを厳選しました！</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="/articles/shiga-short-courses/" class="inline-block w-full sm:w-auto bg-green-600 text-white font-bold py-3.5 px-5 rounded-xl shadow hover:bg-green-700 transition-colors duration-200 text-sm md:text-base no-underline">
+                            ⛳ 滋賀のおすすめショートコース比較
+                        </a>
+                        <a href="/articles/short-course-guide/" class="inline-block w-full sm:w-auto bg-white text-green-800 border-2 border-green-600 font-bold py-3.5 px-5 rounded-xl hover:bg-green-100 transition-colors duration-200 text-sm md:text-base no-underline">
+                            ショートコースの回り方・ルールを見る
+                        </a>
+                    </div>
+                </div>
+
+                <hr class="my-10 border-slate-200" />
+
+                <h2 class="text-2xl font-bold text-slate-800">まとめ：準備ができたら、いざコースへ！</h2>
+                <p class="font-bold text-lg sm:text-xl text-center my-6 text-slate-800 leading-relaxed">
+                    「練習場で100球打つより、<br/>コースに出る方が10倍上達します」
+                </p>
+                <p>僕の失敗談を参考に、最高の日を楽しんできてくださいね！</p>
+                
+                {/* --- 楽天GORA & ゴルフ場一覧導線 --- */}
+                <div class="my-10 p-5 sm:p-6 bg-amber-50/80 border-2 border-amber-300 rounded-xl">
+                    <h3 class="text-lg sm:text-xl font-bold text-amber-900 mb-2 text-center">練習の成果をコースで試そう！</h3>
+                    <p class="text-sm md:text-base text-slate-700 text-center mb-5">
+                        お得なプランが豊富な「楽天GORA」で滋賀のコースを探してみませんか？
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="https://a.r10.to/hPRKtq" target="_blank" rel="sponsored noopener noreferrer" class="flex-1 bg-amber-600 text-white font-bold py-3.5 px-5 rounded-xl shadow hover:bg-amber-700 transition-colors duration-200 text-sm md:text-base no-underline text-center">
+                            楽天GORAで滋賀県のコースを探す
+                        </a>
+                        <a href="/courses/" class="flex-1 bg-white text-slate-800 border-2 border-slate-300 font-bold py-3.5 px-5 rounded-xl hover:bg-slate-50 transition-colors duration-200 text-sm md:text-base no-underline text-center">
+                            滋賀の全ゴルフ場一覧・口コミを見る →
+                        </a>
+                    </div>
+                    <p class="text-xs text-slate-600 text-center mt-4 mb-2">
+                        💡 楽天GORAを初めて使う方は、予約前に<a href="/articles/rakuten-gora-point-guide/" class="text-amber-800 font-bold underline hover:text-amber-900">最大19,000pt還元の裏ワザ</a>もチェック！
+                    </p>
+                    <GoraCampaignBanner />
+                </div>
+
+                {/* --- 関連記事への回遊リンク --- */}
+                <div class="my-10 text-center space-y-4">
+                    <p class="font-bold text-slate-700">👇 他のシガゴル記事も読んでみる</p>
+                    <a href="/articles/" class="inline-block border-2 border-green-700 text-green-700 font-bold py-3 px-8 sm:px-12 rounded-xl hover:bg-green-50 transition-colors duration-200 text-sm sm:text-base no-underline">
+                        お役立ち記事一覧へ戻る
+                    </a>
+                </div>
+
+                <ShareButtons articleUrl={articleUrl} headline={headline} />
+                <AuthorProfile />
+                
+            </article>
+        </main>
 
         {/* ▼ 右側のサイドバーを呼び出す ▼ */}
         <Sidebar />
         
     </div>
-    </div>
+
+    <style is:global>
+      html { scroll-behavior: smooth; }
+      section[id], h2[id] { scroll-margin-top: 80px; }
+      #article-view article > h2 { margin-top: 3rem; margin-bottom: 1rem; }
+      #article-view article > h3 { margin-top: 2rem; margin-bottom: 0.75rem; }
+    </style>
 </BaseLayout>
