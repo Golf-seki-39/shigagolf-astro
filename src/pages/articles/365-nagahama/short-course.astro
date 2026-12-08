@@ -14,14 +14,14 @@ import AuthorProfile from '../../../components/AuthorProfile.astro';
 // --- [3] この記事固有の情報 ---
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/365_nagahama/gallery/IMG_6583.jpeg";
 
-const title = "365ゴルフクラブながはまのショートコース｜料金・予約・一人ラウンド・攻略法を実体験レビュー | シガゴル";
-const description = "滋賀県長浜市の「365ゴルフクラブ」ショートコース体験記。予約不要で当日一人利用もOK！1,780円〜の「練習1時間＋9H」セット料金や、18H・27Hの追加費用、池越えホールの攻略法、必要な持ち物まで徹底解説します。";
+const title = "【長浜ショートコース】365ゴルフクラブながはま｜料金1,280円〜・予約不要・一人OKを徹底解説 | シガゴル";
+const description = "滋賀県長浜市の「365ゴルフクラブながはま（長浜365）」ショートコース体験記。予約不要で当日一人利用もOK！9H 1,280円〜・練習1時間＋9Hセット1,780円〜の料金表、18H・27Hの追加費用、池越えホールの攻略法まで実体験ベースで解説します。";
 const category = "体験談";
 const pubDate = "2025-11-14"; 
 const pubDateISO = "2025-11-14T17:00:00+09:00"; 
-const updatedDate = "2026-09-24"; 
-const updatedDateISO = "2026-09-24T17:00:00+09:00";
-const rangeId = "365_nagahama"; 
+const updatedDate = "2026-12-08"; 
+const updatedDateISO = "2026-12-08T17:00:00+09:00";
+const rangeId = "365_nagahama";
 
 // --- [4] シェアボタン用の変数を定義 ---
 const baseUrl = "https://shigagolf.com"; 
@@ -66,30 +66,31 @@ const priceData = {
 };
 ---
 
-<script slot="head" type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": title,
-    "image": [imageUrl],
-    "datePublished": pubDateISO,
-    "dateModified": updatedDateISO,
-    "author": [{
-        "@type": "Person",
-        "name": "関＠シガゴル管理人",
-        "url": `${baseUrl}/`
-    }],
-    "publisher": {
-        "@type": "Organization",
-        "name": "シガゴル",
-        "logo": {
-            "@type": "ImageObject",
-            "url": `${baseUrl}/logo.png`
-        }
-    },
-    "description": description
-})} />
 
-<BaseLayout title={title} description={description} pubDate={pubDate} updatedDate={updatedDate} ogImage={imageUrl}>
+ <BaseLayout title={title} description={description} pubDate={pubDate} updatedDate={updatedDate} ogImage={imageUrl}>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
+        "headline": headline,
+        "image": [imageUrl],
+        "datePublished": pubDateISO,
+        "dateModified": updatedDateISO,
+        "author": [{
+            "@type": "Person",
+            "name": "関＠シガゴル管理人",
+            "url": `${baseUrl}/about/`
+        }],
+        "publisher": {
+            "@type": "Organization",
+            "name": "シガゴル",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/logo.png"
+            }
+        },
+        "description": description
+    })} />
     
      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-8 items-stretch my-8">
 
@@ -102,6 +103,16 @@ const priceData = {
             <style is:global>
               html { scroll-behavior: smooth; }
               section[id], h2[id] { scroll-margin-top: 80px; }
+              /* スマホでも読みやすい行間・段落余白 */
+#article-view > p {
+  line-height: 1.9;
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+}
+#article-view > ul > li,
+#article-view > ol > li {
+  line-height: 1.85;
+}
                .table-wrapper { overflow-x: auto; }
                .min-w-table-pc { min-width: 600px; }
                .table-wrapper th:first-child, .table-wrapper td:first-child { position: -webkit-sticky; position: sticky; left: 0; z-index: 10; }
@@ -125,21 +136,39 @@ const priceData = {
                 </div>
             </header>
 
-            <div class="summary-box bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
-                 <h2 class="text-xl font-bold mb-4 text-slate-800 border-b border-slate-300 pb-2">
+           <div class="summary-box bg-slate-50 p-5 sm:p-6 rounded-lg border border-slate-200 my-8 not-prose">
+                 <h2 class="text-lg sm:text-xl font-bold mb-4 text-slate-800 border-b border-slate-300 pb-2 leading-snug">
                     一目でわかる！365ゴルフクラブながはま ショートコース概要
                  </h2>
-                 <ul class="space-y-3 text-slate-700">
-                    <li class="flex items-start"><span class="mr-2">📍</span> <strong>場所:</strong> 滋賀県長浜市（練習場併設）</li>
-                    <li class="flex items-start"><span class="mr-2">💰</span> <strong>料金:</strong> 9H 1,280円〜 / 練習1h＋9Hセット 1,780円〜</li>
-                    <li class="flex items-start"><span class="mr-2">📅</span> <strong>予約:</strong> <strong>予約不要（当日受付のみ）</strong></li>
-                    <li class="flex items-start"><span class="mr-2">👤</span> <strong>一人利用:</strong> <strong>OK</strong>（一人で利用する人も多いです）</li>
-                    <li class="flex items-start"><span class="mr-2">🌙</span> <strong>ナイター:</strong> 公式案内では夜21:30頃まで利用可能</li>
-                    <li class="flex items-start"><span class="mr-2">⛳️</span> <strong>コース:</strong> 全9ホール（人工芝グリーン・池越えあり）</li>
+                 <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">📍</span>
+                        <div><strong>場所：</strong>滋賀県長浜市（練習場併設）</div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">💰</span>
+                        <div><strong>料金：</strong>9H 1,280円〜 / 練習1h＋9Hセット 1,780円〜</div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">📅</span>
+                        <div><strong>予約：</strong><strong>予約不要（当日受付のみ）</strong></div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">👤</span>
+                        <div><strong>一人利用：</strong><strong>OK</strong>（一人で利用する人も多いです）</div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">🌙</span>
+                        <div><strong>ナイター：</strong>公式案内では夜21:30頃まで利用可能</div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0">⛳️</span>
+                        <div><strong>コース：</strong>全9ホール（人工芝グリーン・池越えあり）</div>
+                    </li>
                  </ul>
             </div>
 
-            <p>先日公開した<a href="/articles/365-nagahama/range/" class="text-green-700 hover:underline">練習場編の記事</a>で、僕はここを“完璧なホーム”と呼びました。<br class="md:hidden" />その最大の理由こそが、この<strong>「本格9Hショートコース」</strong>の存在です。</p>
+            <p>先日公開した<a href="/articles/365-nagahama/range/" class="text-green-700 hover:underline">365ゴルフクラブながはま練習場編の記事</a>で、僕はここを“完璧なホーム”と呼びました。<br class="md:hidden" />その最大の理由こそが、この<strong>「本格9Hショートコース」</strong>の存在です。</p>
             <p>この記事では、気になる料金プラン（18Hや27H回ったらいくらになるか）、予約や一人利用の実態、そして初心者が注意すべきホールの攻略法まで徹底的に解説します。</p>
             
             <figure class="my-6">
@@ -168,13 +197,35 @@ const priceData = {
                 </ul>
             </div>
 
-            <h2 id="price" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b-2 border-green-600 pb-2">
-                ① 365ゴルフクラブながはま ショートコースの料金表
+            <h2 id="price" class="scroll-mt-24 text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b-2 border-green-600 pb-2 leading-snug">
+                <span class="inline-block">① 365ゴルフクラブながはま</span>
+                <span class="inline-block">ショートコースの料金表</span>
             </h2>
             
-            <p class="text-lg font-bold text-slate-800 bg-yellow-50 p-4 rounded-lg border border-yellow-200 mb-6">
-                ビジターなら、ショートコース9Hのみは平日1,280円、練習1時間＋9Hなら1,780円。さらに9H追加するごとに平日500円で、18Hなら2,280円、27Hなら2,780円です。
-            </p>
+            <div class="not-prose bg-amber-50 p-4 sm:p-5 rounded-xl border border-amber-300 mb-6 shadow-sm">
+                <p class="text-xs sm:text-sm font-bold text-amber-900 mb-3">
+                    💡 ビジター（平日）の料金目安
+                </p>
+                <ul class="space-y-2 text-sm sm:text-base text-slate-800">
+                    <li class="flex items-baseline justify-between border-b border-amber-200/70 pb-1.5">
+                        <span>ショートコースのみ（9H）</span>
+                        <strong class="text-base sm:text-lg text-slate-900">1,280円</strong>
+                    </li>
+                    <li class="flex items-baseline justify-between border-b border-amber-200/70 pb-1.5">
+                        <span>練習1時間＋9Hセット</span>
+                        <strong class="text-base sm:text-lg text-green-700">1,780円</strong>
+                    </li>
+                    <li class="pt-0.5">
+                        <div class="flex items-baseline justify-between">
+                            <span>追加 9Hごと</span>
+                            <strong class="text-base sm:text-lg text-slate-900">＋500円</strong>
+                        </div>
+                        <span class="block text-xs text-slate-600 mt-1">
+                            ※セットなら 18H：2,280円 ／ 27H：2,780円
+                        </span>
+                    </li>
+                </ul>
+            </div>
 
             <p>結論から言うと、<strong>「1時間打ち放題＋ショートコース9H」のセットプランが圧倒的にお得</strong>です。<br/>僕もこのセットを利用し、時間の許す限り「ハーフ追加（9H）」をして楽しむことが多いです。</p>
 
@@ -193,131 +244,68 @@ const priceData = {
                 <figcaption class="text-center text-sm text-slate-500 mt-2">最強のセットプラン。※プリカなくてもOK。現金キャッシュレス対応</figcaption>
             </figure>
             
-            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">【早見表】9H・18H・27H 回った場合の料金目安</h3>
-            <p>「結局、半日ガッツリ回ったらいくらになるの？」という疑問にお答えするため、ビジター（平日）とメンバーでシミュレーションしてみました。</p>
-
-            <div class="table-wrapper my-6 not-prose">
-                <table class="w-full text-left border-collapse responsive-table min-w-table-pc">
-                    <thead class="bg-slate-100 border-t-2 border-slate-300">
-                        <tr>
-                            <th class="py-3 px-4 font-semibold border-b">プラン</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">9H</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">18H (追加1回)</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">27H (追加2回)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="border-b border-slate-200 bg-white">
-                            <th class="py-3 px-4 font-semibold">ビジター平日 (ショートのみ)</th>
-                            <td class="py-3 px-4 text-center">1,280円</td>
-                            <td class="py-3 px-4 text-center">1,780円</td>
-                            <td class="py-3 px-4 text-center">2,280円</td>
-                        </tr>
-                        <tr class="border-b border-slate-200 bg-slate-50">
-                            <th class="py-3 px-4 font-semibold text-green-700">★ビジター平日 (練習1h＋)</th>
-                            <td class="py-3 px-4 text-center font-bold text-green-700">1,780円</td>
-                            <td class="py-3 px-4 text-center font-bold text-green-700">2,280円</td>
-                            <td class="py-3 px-4 text-center font-bold text-green-700">2,780円</td>
-                        </tr>
-                        <tr class="border-b border-slate-200 bg-white">
-                            <th class="py-3 px-4 font-semibold">メンバー (練習1h＋)</th>
-                            <td class="py-3 px-4 text-center">1,480円</td>
-                            <td class="py-3 px-4 text-center">1,780円</td>
-                            <td class="py-3 px-4 text-center">2,080円</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="text-sm text-slate-500 mt-2">※追加ハーフ料金：ビジター500円 / メンバー300円。<br/>※混雑状況により追加ラウンドの受付が制限される場合があります。詳細はフロントでご確認ください。</p>
-            </div>
-
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">基本料金プラン一覧</h3>
+            <p class="text-sm text-slate-600 mb-4">
+                9Hを回ったあと、さらに追加で9Hずつ回ることも可能です（混雑時は制限される場合があります）。
+            </p>
+
+            {/* ① 練習1時間＋9Hセット */}
+            <div class="not-prose my-6 overflow-hidden rounded-xl border border-green-300 shadow-sm">
+                <div class="bg-green-700 text-white px-4 py-2.5 font-bold text-sm sm:text-base">
+                    ★ 練習1時間＋9H セット（おすすめ）
+                </div>
+                <table class="w-full text-left border-collapse text-sm sm:text-base bg-white">
+                    <thead class="bg-green-50 text-green-950 border-b border-green-200">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">区分</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-right">セット料金</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-right">追加9H</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        {priceData.setPlan.map((plan) => (
+                            <tr>
+                                <td class="py-3 px-3 sm:px-4 font-medium text-slate-800">{plan.type}</td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-green-700 whitespace-nowrap">{plan.price.toLocaleString()}円</td>
+                                <td class="py-3 px-3 sm:px-4 text-right text-slate-700 whitespace-nowrap">＋{plan.add.toLocaleString()}円</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* ② ショートコースのみ */}
+            <div class="not-prose my-6 overflow-hidden rounded-xl border border-slate-300 shadow-sm">
+                <div class="bg-slate-800 text-white px-4 py-2.5 font-bold text-sm sm:text-base">
+                    ショートコースのみ（9H）
+                </div>
+                <table class="w-full text-left border-collapse text-sm sm:text-base bg-white">
+                    <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">区分</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-right">基本9H</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-right">追加9H</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        {priceData.soloPlan.map((plan) => (
+                            <tr>
+                                <td class="py-3 px-3 sm:px-4 font-medium text-slate-800">{plan.type}</td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-slate-900 whitespace-nowrap">{plan.price.toLocaleString()}円</td>
+                                <td class="py-3 px-3 sm:px-4 text-right text-slate-700 whitespace-nowrap">＋{plan.add.toLocaleString()}円</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
             
-            <h4 class="text-lg font-bold text-slate-800 mt-6 mb-2">練習1時間＋9H セット</h4>
-            <div class="table-wrapper my-4 not-prose hidden md:block">
-                <table class="w-full text-left border-collapse responsive-table min-w-table-pc">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th class="py-3 px-4 font-semibold border-b">対象</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">セット料金 (練習1h+9H)</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">追加 9Hごと</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {priceData.setPlan.map((plan, index) => (
-                             <tr class={`border-b border-slate-200 ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}>
-                                <th class="py-3 px-4 font-semibold">{plan.type}</th>
-                                <td data-label="セット料金" class="py-3 px-4 text-center"><strong>{plan.price.toLocaleString()}円</strong></td>
-                                <td data-label="追加9H" class="py-3 px-4 text-center"><strong>{plan.add.toLocaleString()}円</strong></td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="my-4 space-y-4 md:hidden not-prose">
-                {priceData.setPlan.map(plan => (
-                    <div class="border border-slate-200 rounded-lg overflow-hidden shadow-sm">
-                        <h4 class="text-lg font-bold p-3 bg-slate-50">{plan.type}</h4>
-                        <div class="p-4 space-y-3">
-                            <div class="flex justify-between items-baseline">
-                                <span class="text-slate-600 text-sm">セット料金 (練習1h+9H)</span>
-                                <strong class="text-xl text-green-700">{plan.price.toLocaleString()}円</strong>
-                            </div>
-                            <div class="flex justify-between items-baseline border-t border-slate-200 pt-3">
-                                <span class="text-slate-600 text-sm">追加 9Hごと</span>
-                                <strong class="text-xl text-green-700">{plan.add.toLocaleString()}円</strong>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-            <h4 class="text-lg font-bold text-slate-800 mt-8 mb-2">ショートコースのみ (9H)</h4>
-            <div class="table-wrapper my-4 not-prose hidden md:block">
-                <table class="w-full text-left border-collapse responsive-table min-w-table-pc">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th class="py-3 px-4 font-semibold border-b">対象</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">基本料金 (9H)</th>
-                            <th class="py-3 px-4 font-semibold border-b text-center">追加 9Hごと</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {priceData.soloPlan.map((plan, index) => (
-                            <tr class={`border-b border-slate-200 ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}>
-                                <th class="py-3 px-4 font-semibold">{plan.type}</th>
-                                <td data-label="基本料金" class="py-3 px-4 text-center"><strong>{plan.price.toLocaleString()}円</strong></td>
-                                <td data-label="追加9H" class="py-3 px-4 text-center"><strong>{plan.add.toLocaleString()}円</strong></td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="my-4 space-y-4 md:hidden not-prose">
-                {priceData.soloPlan.map(plan => (
-                    <div class="border border-slate-200 rounded-lg overflow-hidden shadow-sm">
-                        <h4 class="text-lg font-bold p-3 bg-slate-50">{plan.type}</h4>
-                        <div class="p-4 space-y-3">
-                            <div class="flex justify-between items-baseline">
-                                <span class="text-slate-600 text-sm">基本料金 (9H)</span>
-                                <strong class="text-xl text-green-700">{plan.price.toLocaleString()}円</strong>
-                            </div>
-                            <div class="flex justify-between items-baseline border-t border-slate-200 pt-3">
-                                <span class="text-slate-600 text-sm">追加 9Hごと</span>
-                                <strong class="text-xl text-green-700">{plan.add.toLocaleString()}円</strong>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
             <h2 id="reservation-solo" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b-2 border-green-600 pb-2">
                 ② 予約は必要？一人ラウンドはできる？
             </h2>
             
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">ショートコースは「完全予約不要」</h3>
-            <p>365ゴルフクラブながはまのショートコースは、<strong>事前の予約は一切不要</strong>です。<br/>当日、練習場のフロントに行き、「ショートコース回りたいです」と伝えて申し込み用紙に名前を書くだけで受付完了です。思い立ったその日にふらっと行ける手軽さが最大の魅力です。</p>
+            <p>365ゴルフクラブながはまのショートコースは、<strong>事前の予約は一切不要</strong>です。</p>
+            <p>当日、練習場のフロントに行き、「ショートコース回りたいです」と伝えて申し込み用紙に名前を書くだけで受付完了です。思い立ったその日にふらっと行ける手軽さが最大の魅力です。</p>
 
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">一人ラウンド（1人利用）もOK！</h3>
             <p>「ショートコースに一人で行っても大丈夫かな…？」と不安な方、安心してください。<strong>ここは一人ラウンドしやすい環境です。</strong></p>
@@ -340,7 +328,8 @@ const priceData = {
                 ③ 365ゴルフクラブながはまの攻略法｜初心者が注意したい3ホール
             </h2>
 
-            <p>「どうせ練習場併設のコースでしょ」と侮ってはいけません。グリーンの状態は手入れされた人工芝（ベント風）で、<strong>公式案内では9.5フィート。実際にプレーした僕の体感では、数字ほど速くは感じませんでした</strong>（※特に5番ホールは速いので注意）。傾斜もしっかりあり実践的です。</p>
+            <p>「どうせ練習場併設のコースでしょ」と侮ってはいけません。グリーンの状態は手入れされた人工芝（ベント風）で、<strong>公式案内では9.5フィート。</strong></p>
+            <p>実際にプレーした僕の体感では、数字ほど速くは感じませんでした（※特に5番ホールは速いので注意）。傾斜もしっかりあり実践的です。</p>
             <p>ここでは、初心者がスコアを崩しやすい戦略的な3つのホールを解説します。</p>
 
             <figure class="my-6">
@@ -387,7 +376,8 @@ const priceData = {
                         height={900}
                         decoding="async"
                     />
-                    <p>スタートホールからいきなりの池越えでメンタルが試されます。距離は短いので、力まずリラックスしてクラブを振り抜くことだけを意識しましょう。</p>
+                    <p>スタートホールからいきなりの池越えでメンタルが試されます。</p>
+                    <p>距離は短いので、力まずリラックスしてクラブを振り抜くことだけを意識しましょう。</p>
                 </div>
                 
                 <div>
@@ -403,19 +393,30 @@ const priceData = {
                         height={900}
                         decoding="async"
                     />
-                    <p>池を越えればすぐグリーンですが、問題はグリーンが「2段」になっていること。池が怖い人は、ピンポイントで距離を合わせるより、<strong>「グリーンちょいオーバー」を狙うのが安牌（安全策）</strong>です。グリーン奥は傾斜を登ってフェンスなので助かります。ただし、オーバーしすぎると強烈な左足下がりのアプローチが残ります。</p>
+                    <p>池を越えればすぐグリーンですが、問題はグリーンが「2段」になっていること。</p>
+                    <p>池が怖い人は、ピンポイントで距離を合わせるより、<strong>「グリーンちょいオーバー」を狙うのが安牌（安全策）</strong>です。</p>
+                    
+                    <p>
+                        グリーン奥は傾斜を登ってフェンスなので助かります。ただし、オーバーしすぎると強烈な左足下がりのアプローチが残ります。
+                    </p>
                 </div>
 
                 <div>
                     <h4 class="text-xl font-bold text-green-800 mb-2 border-l-4 border-green-600 pl-3">4番ホール：奥に外すのは絶対にダメ</h4>
-                    <p>グリーンをオーバーすると、強い傾斜でボールがこぼれ落ちます。場所によっては旗すら見えなくなるため、ここは<strong>「絶対に手前から攻める」</strong>のが鉄則です。</p>
+                    <p>グリーンをオーバーすると、強い傾斜でボールがこぼれ落ちます。</p>
+                    <p>
+                        場所によっては旗すら見えなくなるため、ここは<strong>「絶対に手前から攻める」</strong>のが鉄則です。
+                    </p>
                 </div>
             </div>
 
             <h2 id="belongings" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4 border-b-2 border-green-600 pb-2">
                 ④ 初めて行く人へ｜服装・持ち物・回り方について
             </h2>
-            <p>ショートコースは本コース（18ホール）ほど厳格なドレスコードはありません。動きやすい服装が基本です。靴については、施設側もスニーカーでのプレーをOKとしてくれています。僕はいつも運動靴でプレーしています。</p>
+            <p>ショートコースは本コース（18ホール）ほど厳格なドレスコードはありません。動きやすい服装が基本です。</p>
+            <p>
+                靴については、施設側もスニーカーでのプレーをOKとしてくれています。僕はいつも運動靴でプレーしています。
+            </p>
             <ul class="list-disc list-inside space-y-2 mt-4 mb-6">
                 <li><strong>必要なクラブ:</strong> ショートコースなので、ウェッジ・パターを中心に数本でも楽しめます。初めてなら普段使っているクラブを必要な範囲で持っていけばOKです。</li>
                 <li><strong>ボール・ティー:</strong> 練習用ではなく、コース用ボール（ロストボールで十分）を数個持参しましょう。</li>
@@ -439,7 +440,10 @@ const priceData = {
             </h2>
             
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">ナイター完備で21:30までプレー可能</h3>
-            <p>365ながはまのショートコースにはナイター設備があり、<strong>公式案内では夜21:30頃まで利用可能とされています。</strong>仕事帰りに「打ちっぱなし＋ハーフ」なんていう、夢のようなゴルフライフも実現できます。</p>
+            <p>365ながはまのショートコースにはナイター設備があり、<strong>公式案内では夜21:30頃まで利用可能とされています。</strong></p>
+            <p>
+                仕事帰りに「打ちっぱなし＋ハーフ」なんていう、夢のようなゴルフライフも実現できます。
+            </p>
             
             <div class="not-prose bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4">
                 <h4 class="text-lg font-bold text-blue-800 mt-0 mb-2">【僕の正直レビュー】</h4>
