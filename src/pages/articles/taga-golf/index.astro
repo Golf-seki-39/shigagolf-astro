@@ -13,12 +13,12 @@ import HikoneHubBanner from '../../../components/HikoneHubBanner.astro';
 import Sidebar from '../../../components/Sidebar.astro'; 
 
 // --- [3] この記事固有の情報 ---
-const title = "【料金・口コミ】多賀ゴルフ練習場を体験レビュー！トラックマン無料の穴場 | シガゴル";
-const description = "滋賀県多賀町の「多賀ゴルフ練習場」を徹底レビュー！1球あたりの料金表や打ち放題（レディースデー）、無料で使えるトラックマンの対象打席から併設ゴルフパートナーでの試打まで、地元ゴルファーが写真付きで口コミ・評判をまとめました。";
+const title = "多賀ゴルフ練習場の料金・口コミ｜トラックマン無料＆試打し放題を徹底レビュー | シガゴル";
+const description = "滋賀県多賀町の「多賀ゴルフ練習場」の料金表・口コミを徹底レビュー！1球7.7円〜の単価打ちや平日打ち放題（月水レディース500円）、無料で使えるトラックマンの対象打席、併設ゴルフパートナーでの試打まで料金計算機付きで解説します。";
 const category = "体験談";
 const pubDate = "2026-04-23"; 
 const pubDateISO = "2026-04-23T14:00:00+09:00"; 
-const updatedDate = "2026-06-24"; // 更新した場合は "2026-05-01" のように日付を入れる
+const updatedDate = "2026-12-08";
 const updatedDateISO = updatedDate ? `${updatedDate}T17:00:00+09:00` : pubDateISO;
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/taga_gr/gallery/aikyatti-taga.png";
 const rangeId = "taga_gr";
@@ -28,8 +28,8 @@ const parentHub = {
 };
 
 // --- [4] シェアボタン用の変数を定義 ---
-const baseUrl = "https://shigolf.com";
-const articleUrl = `${baseUrl}/articles/review/taga-golf/`; 
+const baseUrl = "https://shigagolf.com";
+const articleUrl = `${baseUrl}/articles/taga-golf/`; 
 const headline = "【滋賀】トラックマン無料＆試打し放題！多賀ゴルフ練習場リアルレビュー【料金計算機付】";
 
 // --- [5] Firebaseから練習場データを取得 ---
@@ -58,7 +58,6 @@ if (docSnap.exists()) {
 
 // --- [4] 関連記事リストの定義 ---
 const experienceReports = [
-    { url: '/articles/taga-golf/', title: '多賀ゴルフ練習場 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/taga_gr/gallery/aikyatti-taga.png' },
     { url: '/articles/review/365hikone/', title: '365ゴルフクラブ 彦根 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/365_hikone/gallery/0000img.jpg' },
     { url: '/articles/ksp-hikone-review/', title: 'KSP彦根 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/ksp_hikone/gallery/000000img.png' },
 ];
@@ -142,6 +141,15 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
             <style is:global>
               html { scroll-behavior: smooth; }
               section[id], h2[id] { scroll-margin-top: 80px; }
+              /* スマホでも読みやすい行間・段落余白 */
+              #article-view article > p {
+                line-height: 1.9;
+                margin-top: 0;
+                margin-bottom: 1.4rem;
+              }
+              #article-view article > ul > li {
+                line-height: 1.85;
+              }
               .table-wrapper { overflow-x: auto; }
               .min-w-table-pc { min-width: 600px; }
               .responsive-table th:first-child, .responsive-table td:first-child { position: -webkit-sticky; position: sticky; left: 0; z-index: 10; }
@@ -166,6 +174,9 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
                 <p class="text-sm text-slate-500 mt-2">
                     公開日：{pubDate}
                     {updatedDate && <span class="ml-2">（更新日：{updatedDate}）</span>}
+                </p>
+                <p class="text-xs text-slate-400 mt-1 mb-0">
+                    ※本記事にはアフィリエイト広告が含まれます。
                 </p>
             </header>
 
@@ -239,6 +250,7 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
                     <li><a href="#merit2" class="text-green-700 hover:underline">メリット② ゴルフパートナー併設！試打は「単価打ち」一択</a></li>
                     <li><a href="#merit3" class="text-green-700 hover:underline">メリット③ 実測値の距離看板と圧倒的な初心者サポート</a></li>
                     <li><a href="#demerit" class="text-green-700 hover:underline">忖度なし！訪れる前に知っておくべき3つの「注意点」</a></li>
+                    <li><a href="#reputation" class="text-green-700 hover:underline">実際の口コミ・評判はどう？</a></li>
                     <li><a href="#facilities" class="text-green-700 hover:underline">初心者必見！設備事情まとめ</a></li>
                     <li><a href="#info" class="text-green-700 hover:underline">基本情報まとめ・営業時間・アクセス</a></li>
                 </ul>
@@ -656,7 +668,7 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
                 <p class="font-bold text-emerald-900 text-base md:text-lg mb-2 mt-0">⛳️ トラックマンで飛距離を測ったら、いよいよ本コースへ！</p>
                 <p class="text-sm text-slate-700 mb-4 leading-relaxed">
                     多賀ゴルフのトラックマンで「自分の各番手の飛距離」が正確に分かれば、もうコースデビューの準備は万端です！自分の飛距離が分かっているだけで、本番のスコアは劇的に良くなります。<br>
-                    滋賀県内には初心者でも回りやすく、フェアウェイが広いゴルフ場がたくさんあります。秋のベストシーズンは予約が埋まりやすいので、まずは空き状況をチェックしてみましょう。
+                    滋賀県内には初心者でも回りやすく、フェアウェイが広いゴルフ場がたくさんあります。人気の日程は予約が埋まりやすいので、まずは空き状況をチェックしてみましょう。
                 </p>
                 
                 <a href="https://a.r10.to/hPRKtq" target="_blank" rel="noopener sponsored" class="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-700 hover:shadow-md transition-all duration-200 text-sm md:text-base">
