@@ -13,7 +13,7 @@ import GoraCampaignBanner from "../../../components/GoraCampaignBanner.astro";
 import Sidebar from '../../../components/Sidebar.astro'; 
 
 // --- [3] 記事の基本情報 ---
-const baseUrl = "https://shigolf.com";
+const baseUrl = "https://shigagolf.com";
 const articleUrl = `${baseUrl}/articles/shiga-short-courses/`; 
 const title = "【滋賀のショートコース】2ヶ所を徹底比較！平日3000円で回り放題 vs 1280円〜の本格派 | シガゴル";
 const description = "滋賀県の練習場併設ショートコースは「安曇川」と「365長浜」の2ヶ所のみ。「一日中回り放題（平日3,000円/土日祝3,500円）」の安曇川か、「1,280円〜でナイター・一人利用OK」の長浜か。料金、グリーンの質、練習目的別の「正解」を断言します。";
@@ -179,6 +179,15 @@ const gmapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY;
             <style is:global>
               html { scroll-behavior: smooth; }
               section[id], h2[id] { scroll-margin-top: 80px; }
+              /* スマホでも読みやすい行間・段落余白 */
+#article-view article > p {
+  line-height: 1.9;
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+}
+#article-view article > ul > li {
+  line-height: 1.85;
+}
               .cta-icon { width: 1.2em; height: 1.2em; margin-right: 0.5em; vertical-align: text-bottom; }
 
               /* --- 共有いただいた成功例のレスポンシブテーブルスタイル --- */
@@ -225,6 +234,9 @@ const gmapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY;
             </svg>
             更新日：{updateDateStr}
         </span>
+        <p class="text-xs text-slate-400 mt-2 mb-0">
+    ※本記事にはアフィリエイト広告が含まれます。
+</p>
     </div>
 </header>
 
@@ -271,28 +283,54 @@ const gmapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY;
     </p>
 </div>
 
-           <div class="summary-box bg-green-50 p-6 rounded-lg border border-green-200 my-8 not-prose">
-                 <h2 class="text-xl font-bold mb-4 text-green-800 break-keep">
-                    先に結論：「どっちへ行くべき？」
-                 </h2>
-                 <p class="text-slate-700">どちらも最高の施設ですが、目的によって選ぶべき場所が真逆です。</p>
-                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow hover:shadow-md transition-shadow">
-                        <h3 class="text-lg font-bold text-slate-800 mt-0 mb-2">① 本気で「上達」したいなら</h3>
-                        <a href="#365-nagahama" class="text-2xl font-bold text-green-700 mb-2 block hover:underline decoration-green-700 underline-offset-4">
-                            365 ながはま ▾
-                        </a>
-                        <p class="text-sm text-slate-600 m-0">本格的なグリーンとバンカーがあり、「一人二役」練習に最適。<br class="md:hidden" />練習場もトップトレーサー完備で、「上達の黄金サイクル」が回せます。</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow hover:shadow-md transition-shadow">
-                        <h3 class="text-lg font-bold text-slate-800 mt-0 mb-2">② 「家族で楽しむ・回り放題」なら</h3>
-                        <a href="#adogawa-sc" class="text-2xl font-bold text-green-700 mb-2 block hover:underline decoration-green-700 underline-offset-4">
-                            安曇川スポーツセンター ▾
-                        </a>
-                        <p class="text-sm text-slate-600 m-0">グリーンは「公園並み」ですが、平日3,000円（土日祝3,500円）で回り放題。<br class="md:hidden" />家族連れのアクティビティや、コスパ重視で「ゴルフを楽しむ」ならこちら。<strong>併設の300Y練習場（別料金）</strong>も圧巻です。</p>
-                    </div>
-                 </div>
-            </div>
+        <div class="summary-box bg-green-50 p-4 sm:p-6 rounded-xl border border-green-200 my-8 not-prose">
+    <h2 class="text-lg sm:text-xl font-bold mb-2 text-green-900 mt-0">
+        先に結論：「どっちへ行くべき？」
+    </h2>
+    <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+        どちらも良い施設ですが、目的によって選ぶべき場所が真逆です。
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* ① 365ながはま */}
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-green-200 shadow-sm flex flex-col">
+            <span class="inline-block self-start text-xs font-bold bg-green-100 text-green-800 px-2.5 py-1 rounded-full mb-2">
+                ① 本気で「上達」したいなら
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-green-700 mt-0 mb-2">
+                365 ながはま
+            </h3>
+            <p class="text-sm text-slate-600 m-0 mb-4 leading-relaxed flex-1">
+                本格的なグリーンとバンカーがあり、「一人二役」練習に最適。併設の練習場もトップトレーサー完備で、上達のサイクルが回せます。
+            </p>
+            <a
+                href="#365-nagahama"
+                class="block w-full text-center text-sm font-bold bg-green-50 hover:bg-green-100 text-green-800 border border-green-200 py-2.5 rounded-lg transition no-underline"
+            >
+                365 ながはまの詳細を見る ↓
+            </a>
+        </div>
+
+        {/* ② 安曇川スポーツセンター */}
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-green-200 shadow-sm flex flex-col">
+            <span class="inline-block self-start text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full mb-2">
+                ② 家族で楽しむ・回り放題なら
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-green-700 mt-0 mb-2">
+                安曇川スポーツセンター
+            </h3>
+            <p class="text-sm text-slate-600 m-0 mb-4 leading-relaxed flex-1">
+                グリーンは公園並みですが、平日3,000円（土日祝3,500円）で回り放題。家族連れやコスパ重視で楽しみたい方に最適で、<strong>300Y練習場（別料金）</strong>も圧巻です。
+            </p>
+            <a
+                href="#adogawa-sc"
+                class="block w-full text-center text-sm font-bold bg-green-50 hover:bg-green-100 text-green-800 border border-green-200 py-2.5 rounded-lg transition no-underline"
+            >
+                安曇川の詳細を見る ↓
+            </a>
+        </div>
+    </div>
+</div>
 
             <div class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
                 <h2 class="text-xl font-bold mb-4 text-slate-800">この記事の目次</h2>
@@ -561,19 +599,81 @@ const gmapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY;
             <br/>ぜひ、あなたの目的に合わせて、最高の“特訓の場”を選んでみてください。</p>
             
             
-            <div class="not-prose my-12 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <h3 class="text-xl font-bold text-yellow-800 mb-3 text-center">練習の成果をコースで試そう！</h3>
-                <p class="text-yellow-900 text-center">
-                    ショートコースで磨いたスキルを、次は本番のゴルフコースで試してみませんか？<br/>滋賀県内のゴルフ場を探すなら、お得なプランが豊富な「楽天GORA」が便利！
+            {/* ▼ 収益導線①：行く前の準備（物販・回り方へ送客） ▼ */}
+            <div class="not-prose my-10 p-5 md:p-6 bg-green-50 border-2 border-green-200 rounded-xl shadow-sm">
+                <p class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1 text-center">
+                    BEFORE YOU GO
                 </p>
-               <div class="mt-4 flex justify-center">
-    <a href="https://a.r10.to/hPRKtq" target="_blank" rel="sponsored noopener" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-red-700 transition-colors duration-200 text-base no-underline" data-ga-event="click_gora" data-ga-label="ショートコース比較記事_GORAバナー">
-        楽天GORAで<br class="md:hidden" />滋賀県のコースを探す
-    </a>
-</div>
+                <h3 class="text-lg md:text-xl font-bold text-green-900 mb-2 text-center mt-0">
+                    🎒 行く前にチェック！<br/>持ち物＆当日の回り方
+                </h3>
+                <p class="text-sm text-slate-700 text-center mb-4">
+                    「クラブは買わなくてOK？」<br/>「何時間くらいかかる？」など、<br/>初ショートコースの疑問をまとめています。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="/articles/short-course-belongings/" class="flex-1 bg-white hover:bg-green-100 text-green-800 border-2 border-green-600 font-bold py-3 px-5 rounded-lg text-center text-sm md:text-base transition no-underline">
+                        持ち物リスト（靴・ボール）を見る →
+                    </a>
+                    <a href="/articles/short-course-guide/" class="flex-1 bg-white hover:bg-green-100 text-green-800 border-2 border-green-600 font-bold py-3 px-5 rounded-lg text-center text-sm md:text-base transition no-underline">
+                        回り方・所要時間ガイドを見る →
+                    </a>
+                </div>
             </div>
 
-            <GoraCampaignBanner />
+            {/* ▼ 収益導線②：本コースデビュー（楽天GORA ＋ 体験記 ＋ ポイント術） ▼ */}
+            <div class="not-prose my-10 p-5 md:p-8 bg-amber-50/80 border-2 border-amber-300 rounded-xl text-center shadow-sm">
+                <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">
+                    NEXT STEP
+                </p>
+                <h3 class="text-lg md:text-2xl font-bold text-amber-950 mb-2 mt-0">
+                    ⛳ 練習の成果を<br/>「滋賀の本コース」で試そう！
+                </h3>
+                <p class="text-sm md:text-base text-slate-700 mb-5 leading-relaxed">
+                    ショートコースで芝の感覚を掴んだら、<br/>次は本コースデビュー！<br/>
+                    滋賀県内には初心者でも回りやすいフラットなコースが揃っています。
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3 mb-5">
+                    <a
+                        href="https://a.r10.to/hPRKtq"
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                        class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-sm md:text-base no-underline"
+                        data-ga-event="click_gora"
+                        data-ga-label="ショートコース比較記事_GORAバナー"
+                    >
+                        楽天GORAで滋賀のコースを探す
+                    </a>
+                    <a
+                        href="/courses/"
+                        class="flex-1 bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-300 font-bold py-3.5 px-6 rounded-xl transition text-sm md:text-base no-underline"
+                    >
+                        滋賀の全ゴルフ場一覧を見る
+                    </a>
+                </div>
+
+                {/* 初心者向け本コース体験記＆ポイント術へのサブ導線 */}
+                <div class="pt-4 border-t border-amber-200/80">
+                    <p class="text-xs font-bold text-slate-600 mb-2.5">
+                        💡 初心者におすすめの滋賀コース体験記 ＆ お得な予約術
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <a href="/articles/lakeside-golfcourse/" class="inline-flex items-center bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition no-underline">
+                            琵琶湖レークサイドGC体験記<br/>（4,000円台〜）
+                        </a>
+                        <a href="/articles/ryuo-gc-review/" class="inline-flex items-center bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition no-underline">
+                            竜王ゴルフコース（PGM)体験記
+                        </a>
+                        <a href="/articles/rakuten-gora-point-guide/" class="inline-flex items-center bg-white hover:bg-amber-100 text-amber-900 border border-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition no-underline">
+                            楽天GORA初回3,000〜19,000pt獲得術
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <GoraCampaignBanner />
+                </div>
+            </div>
 
             <div class="not-prose my-12 space-y-12">
                 <!-- 初心者向けスライダー -->
@@ -691,7 +791,6 @@ const gmapsApiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY;
         {/* ▼ 右側のサイドバーを呼び出す ▼ */}
         <Sidebar />
         
-    </div>
     </div>
 
     <script>
