@@ -19,20 +19,15 @@ const description = "滋賀県高島市「安曇川スポーツセンター」�
 const category = "体験談";
 const pubDate = "2025-10-09";
 const pubDateISO = "2025-10-09T18:00:00+09:00";
-const updatedDate = "2026-08-20";
+const updatedDate = "2026-12-11";
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/adogawa_sc/gallery/001111img.jpg";
 const rangeId = "adogawa_sc";
 const docPath = `artifacts/${import.meta.env.PUBLIC_FIREBASE_APP_ID}/public/data/practice_ranges/${rangeId}`;
 
 // --- [4] シェアボタン用の変数を定義 ---
-const baseUrl = "https://shigolf.com";
+const baseUrl = "https://shigagolf.com";
 const articleUrl = `${baseUrl}/articles/adogawa-sc-review/short-course/`;
-const headlineLines = [
-    "【安曇川スポーツセンター】",
-    "ショートコース平日3000円で回り放題！", // ★「平日」を追記
-    "ジュニア500円・手ぶらOK",
-];
-const headline = headlineLines.join("");
+const headline = "【安曇川スポーツセンター】ショートコース平日3000円で回り放題！ジュニア500円・手ぶらOK";
 
 // --- [5] Firebaseから施設データを取得 ---
 const docRef = doc(db, docPath);
@@ -44,22 +39,13 @@ if (docSnap.exists()) {
     console.error(`Error: No document found for rangeId: ${rangeId}`);
 }
 
-// --- [6] 全ての記事で共通して使う「関連記事リスト」を定義 ---
-const experienceReports = [
-    { url: '/articles/azuchi-review/', title: '安土ゴルフクラブ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/azuchi_gc/gallery/0000image0000.png' },
-    { url: '/articles/sakura-gc-review/', title: 'さくらゴルフ倶楽部 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/00000ai.png' },
-    { url: '/articles/garege-park-review/', title: 'がれーじぱーく東近江 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/garage_park/gallery/00000ai.jpg' },
-　　 { url: '/articles/review/greenpia-oh/', title: 'グリーンピア近江八幡ゴルフ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/greenpia_oh/gallery/シガゴル (14).jpg' },
-    { url: '/articles/review/riverside-jumbo/', title: 'リバーサイドジャンボゴルフ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/riverside_jumbo/gallery/シガゴル (15).jpg' },
-];
-const comparisonArticles = [
-    { url: '/articles/comparison/omi-priceRank/', title: '【料金で徹底比較】近江八幡・東近江の安い練習場5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (2).jpg' },
-    { url: '/articles/omi-higashiomi-approach/', title: '【アプローチ＆バンカー練習場】近江八幡・東近江5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/approach.jpg' },
-    { url: '/articles/comparison/omi-putting/', title: '【パター練習場が充実】近江八幡・東近江エリア5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル.jpg' },
-    { url: '/articles/comparison/omi-lesson/', title: '【レッスン比較】近江八幡・東近江の初心者向け4選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (12).jpg' },
-    { url: '/articles/comparison/higashiomi-guide/', title: '【2025年最新】東近江市のゴルフ練習場まとめ｜全3施設を料金・設備で徹底比較', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (14).jpg' },
-    { url: '/articles/comparison/o-mihachiman-guide/', title: '【2025年最新】近江八幡市のゴルフ練習場まとめ｜全3施設を料金・設備で徹底比較', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (14)のコピー.jpg' },
-    { url: '/articles/comparison/omi-higashiomi-comparison/', title: '【総合比較】近江八幡・東近江エリアのゴルフ練習場4選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/ナイスミス (9).png' },
+// --- [6] 関連記事リスト（ショートコース・安曇川関連に最適化） ---
+const relatedArticles = [
+    { url: '/articles/shiga-short-courses/', title: '【徹底比較】滋賀のショートコースは2ヶ所だけ！安曇川 vs 365長浜', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/01010010002.jpg' },
+    { url: '/articles/365-nagahama/short-course/', title: '【体験談】365ながはま ショートコース徹底攻略法', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/0000aishort.jpg' },
+    { url: '/articles/short-course-belongings/', title: 'ショートコースの持ち物リスト｜クラブは買わなくてOK', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-list.jpeg' },
+    { url: '/articles/short-course-guide/', title: 'ショートコースの回り方・ルール・所要時間ガイド', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-guide-ogp.jpeg' },
+    { url: '/articles/adogawa-sc-review/range/', title: '安曇川スポーツセンター 練習場体験レポート（300Y）', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/adogawa_sc/gallery/000000img.jpg' },
 ];
 ---
 
@@ -87,7 +73,7 @@ const comparisonArticles = [
         "author": {
             "@type": "Person",
             "name": "関（せき）",
-            "url": "https://shigolf.com/about/",
+            "url": "https://shigagolf.com/about/",
             "image": "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/author.png",
             "sameAs": [
                 "https://x.com/Golf_Seki39",
@@ -105,7 +91,7 @@ const comparisonArticles = [
             }
         },
         "datePublished": pubDateISO,
-        "dateModified": pubDateISO
+        "dateModified": "2026-12-11T10:00:00+09:00"
     },
     {
         "@context": "https://schema.org",
@@ -115,7 +101,7 @@ const comparisonArticles = [
             "name": rangeData?.name_short_course || `${rangeData?.name} ショートコース`,
             "image": imageUrl,
             "telephone": rangeData?.phone,
-            "priceRange": "500円〜3,000円",
+            "priceRange": "500円〜3,500円",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": rangeData?.address,
@@ -166,13 +152,20 @@ const comparisonArticles = [
                         </span>
                     )}
                 </div>
+                <p class="text-xs text-slate-400 mt-1 mb-0">
+                    ※本記事にはアフィリエイト広告が含まれます。
+                </p>
             </header>
 
         <article
             class="prose lg:prose-xl max-w-none text-slate-700 leading-relaxed mt-6"
         >
             <p>
-                うだるような暑さが続いていた、お盆の最中のことでした。滋賀県高島市にある安曇川スポーツセンターのショートコースを家族で体験してきました。「たまには家族サービスも兼ねて、ゴルフでも行こうか」そう思い立った私は、そのショートコースの門を叩きました。
+                うだるような暑さが続いていた、お盆の最中のことでした。滋賀県高島市にある安曇川スポーツセンターのショートコースを家族で体験してきました。
+            </p>
+
+            <p>
+                「たまには家族サービスも兼ねて、ゴルフでも行こうか」そう思い立った私は、そのショートコースの門を叩きました。
             </p>
             <figure class="my-6">
                 <Image
@@ -190,46 +183,68 @@ const comparisonArticles = [
                 本格的なゴルフ場よりもずっと安価で、ラウンド気分が味わえます。しかも、今回はメディア掲載の取材も兼ねており、事前にTikTok経由で連絡を取り合った支配人からも快い返事をいただいていました。
             </p>
             <p>
-                快晴の空の下、家族の笑い声を聞きながら、私の心は躍っていました。「今日は楽しむぞ！」そんな期待に満ちた一日は、しかし、最初のホールのグリーンに立った瞬間、予想だにしなかった方向へと舵を切ることになります。
+                快晴の空の下、家族の笑い声を聞きながら、私の心は躍っていました。
             </p>
-            <div class="not-prose bg-green-50 p-4 my-6 rounded-lg border border-l-4 border-green-500">
-
-                <div class="my-8 p-5 bg-red-50 border-l-4 border-red-500 rounded-r-lg shadow-sm not-prose">
-    <p class="font-bold text-red-800 mb-2 flex items-center text-lg">
-        <span class="text-2xl mr-2">📢</span>【2026年8月 最新情報】土日祝の料金・営業時間が改定！
+            <p>
+                「今日は楽しむぞ！」そんな期待に満ちた一日は、しかし、最初のホールのグリーンに立った瞬間、予想だにしなかった方向へと舵を切ることになります。
+            </p>
+          <div class="my-6 p-4 sm:p-5 bg-red-50 border-l-4 border-red-500 rounded-r-lg shadow-sm not-prose">
+    <p class="font-bold text-red-800 mb-2 flex items-start gap-2 text-sm sm:text-base leading-snug">
+        <span class="text-lg shrink-0">📢</span>
+        <span>【最新料金】土日祝のプレー料金が改定されています</span>
     </p>
-    <p class="text-sm text-slate-700 m-0 leading-relaxed">
-        2026年8月8日より、<strong>土日祝のプレー料金が3,500円に改定（＋500円）</strong>されました。（平日3,000円、ジュニア500円は据え置きです）。<br>
-        また、期間限定で<strong>土日祝は早朝6時から営業</strong>しています。本記事内の表記はすべて最新価格に更新済みです！
+    <p class="text-xs sm:text-sm text-slate-700 m-0 leading-relaxed">
+        2026年8月8日より、<strong>土日祝のプレー料金が3,500円に改定（＋500円）</strong>されました（平日3,000円、ジュニア500円は据え置き）。<br>
+        ※季節によって土日祝の早朝営業が実施される場合があるため、最新の営業時間は利用前に施設へご確認ください。
     </p>
 </div>
 
-  <p class="text-slate-700 m-0">
-    この記事は、滋賀に2つしかない「ショートコース」の1つです。<br>
-    <a href="/articles/shiga-short-courses/" class="text-green-700 font-bold hover:underline">
-      → 2つの施設の「料金・特徴 徹底比較」はこちら
-    </a>
-  </p>
+<div class="not-prose bg-green-50 p-4 my-6 rounded-lg border border-l-4 border-green-500">
+    <p class="text-slate-700 m-0 text-sm md:text-base">
+        この記事は、滋賀に2つしかない「ショートコース」の1つです。<br>
+        <a href="/articles/shiga-short-courses/" class="text-green-700 font-bold hover:underline">
+            → 2つの施設の「料金・特徴 徹底比較」はこちら
+        </a>
+    </p>
 </div>
-            <div
-                class="summary-box bg-green-50 p-6 rounded-lg border border-green-200 my-8 not-prose"
-            >
-                <h2 class="text-xl font-bold mb-4 text-green-800">
-                    安曇川SC ショートコースの要点
+            <div class="summary-box bg-green-50/80 p-5 sm:p-6 rounded-xl border border-green-200 my-8 not-prose shadow-sm">
+                <h2 class="flex items-start sm:items-center gap-2 text-base sm:text-xl font-bold mb-4 text-green-900 border-b border-green-200 pb-2.5 leading-snug">
+                    <span class="shrink-0">⛳️</span>
+                    <span>
+                        <span class="inline-block">安曇川SC</span>
+                        <span class="inline-block">ショートコースの要点</span>
+                    </span>
                 </h2>
-                <ul class="space-y-2 list-disc list-inside">
-                    <li><strong>料金:</strong> 一般 平日3,000円（土日祝3,500円） / ジュニア 500円</li>
-                    <li>
-                        <strong>特徴:</strong> 1日回り放題、アプローチ練習に最適
+                <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed m-0 p-0 list-none">
+                    <li class="flex items-start gap-2.5">
+                        <span class="shrink-0">💰</span>
+                        <div>
+                            <strong class="text-slate-900">料金（1日回り放題）：</strong><br class="sm:hidden" />
+                            一般 平日<strong>3,000円</strong>（土日祝 <strong>3,500円</strong>）／ジュニア <strong>500円</strong>
+                        </div>
                     </li>
-                    <li>
-                        <strong>グリーン:</strong> 状態は「公園並み」でパット練習には不向き
+                    <li class="flex items-start gap-2.5">
+                        <span class="shrink-0">🎯</span>
+                        <div>
+                            <strong class="text-slate-900">おすすめ用途：</strong>
+                            アプローチの反復練習・家族でのレジャー利用に最適
+                        </div>
                     </li>
-                    <li>
-                        <strong>その他:</strong> 家族連れに最高、レンタルクラブ無料
+                    <li class="flex items-start gap-2.5">
+                        <span class="shrink-0">⚠️</span>
+                        <div>
+                            <strong class="text-slate-900">注意点（グリーン）：</strong>
+                            芝の状態は公園並みで凹凸があるため、パット練習には不向き
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="shrink-0">🏌️</span>
+                        <div>
+                            <strong class="text-slate-900">設備・サービス：</strong>
+                            レンタルクラブ無料（手ぶらOK）・レストラン併設
+                        </div>
                     </li>
                 </ul>
-                <p class="mt-4 text-sm">※詳細は本文で解説しています</p>
             </div>
             <div
                 class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose"
@@ -256,7 +271,7 @@ const comparisonArticles = [
                         <a
                             href="#section-3"
                             class="text-green-700 hover:underline"
-                            >スコアを忘れて“練習モード”へシフト</a
+                            >スコアを忘れて“練習モード”へ</a
                         >
                     </li>
                     <li>
@@ -389,12 +404,22 @@ const comparisonArticles = [
                     quality={80}
                 />
             </figure>
+            <h2 id="section-3" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
+    スコアを忘れて“練習モード”へ
+</h2>
             <p>
                 このコース最大の魅力は「一日回り放題」であること。そして、お盆にも関わらず、そこまで混雑していません。他のお客さんの邪魔にならない限り、反復練習が許される暗黙の了解がここにはあったのです。
             </p>
             <p>
 
     ちなみに、この日私が使っていたボールは、圧倒的な飛距離とコスパで人気の<a href="https://a.r10.to/hF6MrT" target="_blank" rel="sponsored noopener"><strong>「飛衛門（とびえもん）」</strong></a>でした。ただ、このグリーンのように繊細なタッチが求められる場面では、スピン性能が高いボールを試してみるのも、面白い練習になったかもしれませんね。</p>
+            
+    <div class="my-6 p-4 bg-slate-50 border-l-4 border-green-600 rounded-r-lg text-sm sm:text-base text-slate-700 leading-relaxed not-prose">
+    <p class="font-bold text-slate-800 mb-1">💡 安曇川ショートコースを楽しむコツ</p>
+    <p class="m-0">
+        パットのスコアは割り切って、<strong>「30〜80ヤードのアプローチ実戦練習場」</strong>として使うと満足度が一気に上がります。ロストしても惜しくないコスパ重視のボール（<a href="https://a.r10.to/hF6MrT" target="_blank" rel="sponsored noopener noreferrer" class="font-bold text-green-700 hover:underline">飛衛門</a>など）を多めに持っていくのがおすすめです。
+    </p>
+</div>
             <p>
                 私は残りのラウンドを、全てアプローチ練習に切り替えました。特にハマっているロブショットを、ラフから、フェアウェイから、様々なライから納得いくまで打ち続ける。打ちっぱなしでは決して味わえない、リアルな芝からの実践練習です。スコアを気にしないゴルフが、こんなに楽しいなんて。
             </p>
@@ -425,7 +450,10 @@ const comparisonArticles = [
                 私が練習に没頭している間、妻は涼しいクラブハウスで読書をしながらリラックス。子どもたちは、支配人から見える1番ホールを使い、「お客さんが来たらどいてね」というお許しのもと、何時間もゴルフを楽しんでいました。
             </p>
             <p>
-    午前中はコースで遊び、昼は併設のレストランで食事をし、午後はまたコースに戻る。父親は本気の練習ができ、子どもたちは大自然の中で思い切り遊べます。レンタルクラブも無料だから、手ぶらで来ても大丈夫。<strong>平日なら一般（3,000円）とジュニア2人（500円×2）で合計4,000円。土日祝に行っても4,500円で一日中遊べます。</strong>これは最高の休日の過ごし方ではないでしょうか。
+    午前中はコースで遊び、昼は併設のレストランで食事をし、午後はまたコースに戻る。父親は本気の練習ができ、子どもたちは大自然の中で思い切り遊べます。レンタルクラブも無料だから、手ぶらで来ても大丈夫。<strong>
+    </p>
+    <p>
+    平日なら一般（3,000円）とジュニア2人（500円×2）で合計4,000円。土日祝に行っても4,500円で一日中遊べます。</strong>これは最高の休日の過ごし方ではないでしょうか。
 </p>
             <div
                 class="not-prose my-6 p-4 bg-gray-100 border border-gray-200 rounded-lg text-center"
@@ -452,16 +480,30 @@ const comparisonArticles = [
                     >様々なライからアプローチをとことん練習し、時には家族と笑い合い、一日中ゴルフというスポーツそのものを満喫する場所</strong
                 >です。その価値が分かった時、3,000円は驚くほど安い投資に変わるでしょう。
             </p>
-<div class="not-prose my-12 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
-    <h3 class="text-xl font-bold text-yellow-800 mb-3 text-center">
-        磨いたアプローチを本コースで試そう！
+<div class="not-prose my-12 p-5 sm:p-6 bg-yellow-50 border border-yellow-200 rounded-xl shadow-sm">
+    <h3 class="text-lg sm:text-xl font-bold text-yellow-900 mb-3 text-center whitespace-normal leading-snug">
+        <span class="inline-block">磨いたアプローチを</span><span class="inline-block">本コースで試そう！</span>
     </h3>
-    <p class="text-yellow-900 text-center">
-        安曇川のショートコースで見つけた課題や自信を、次は「本物のグリーン」で試してみませんか？<a href="https://a.r10.to/hPRKtq" target="_blank" rel="sponsored noopener" class="font-bold text-red-600 hover:underline"><strong><br/>【楽天GORA】</strong></a>なら、滋賀県内であなたの実力を試せるコースがきっと見つかります。
+    <p class="text-sm sm:text-base text-yellow-900/90 text-center leading-relaxed mb-5">
+        安曇川のショートコースで見つけた課題や自信を、次は「本物のグリーン」で試してみませんか？<br class="hidden sm:inline" />
+        楽天GORAなら、滋賀県内であなたの実力を試せるコースがきっと見つかります。
     </p>
-    <div class="mt-4 flex justify-center">
-        <a href="https://a.r10.to/hPRKtq" target="_blank" rel="sponsored noopener" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-red-700 transition-colors duration-200 text-base no-underline">
-            楽天GORAで滋賀県のコースを探す
+    <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <a
+            href="https://a.r10.to/hPRKtq"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="inline-flex items-center justify-center text-center bg-red-600 text-white font-bold py-3.5 px-4 rounded-lg shadow-md hover:bg-red-700 transition-colors duration-200 text-sm sm:text-base no-underline"
+            data-ga-event="click_gora"
+            data-ga-label="安曇川ショートコース_GORAバナー"
+        >
+            楽天GORAで滋賀のコースを探す
+        </a>
+        <a
+            href="/articles/rakuten-gora-point-guide/"
+            class="inline-flex items-center justify-center text-center bg-white text-amber-900 border-2 border-amber-400 font-bold py-3 px-4 rounded-lg shadow-sm hover:bg-amber-100 transition-colors duration-200 text-sm sm:text-base no-underline"
+        >
+            初回3,000〜19,000pt獲得術 →
         </a>
     </div>
 </div>
@@ -469,9 +511,7 @@ const comparisonArticles = [
                 class="not-prose my-12 p-6 bg-green-50 border border-green-200 rounded-lg"
             >
                 <h3 class="text-xl font-bold text-green-800 mb-3">
-                    あわせて読みたい：安曇川スポーツセンター<br
-                        class="md:hidden"
-                    />練習場レビュー
+                    あわせて読みたい：安曇川スポーツセンター練習場
                 </h3>
                 <p class="text-green-900">
                     同じ敷地内にある、ネットのない300ヤードの打ちっぱなし練習場のレビュー記事も公開しています。ドライバーを思いっきり振りたい方は、こちらの記事もぜひご覧ください。
@@ -491,7 +531,7 @@ const comparisonArticles = [
                 {
                     category === "体験談" && (
                         <MySlider
-                            articles={comparisonArticles}
+                            articles={relatedArticles}
                             title="あわせて読みたい「比較記事」"
                         />
                     )
@@ -702,15 +742,36 @@ const comparisonArticles = [
         <Sidebar />
         
     </div>
-    </div>
 
-    <style>
+    <style is:global>
+        html { scroll-behavior: smooth; }
+        section[id], h2[id] { scroll-margin-top: 80px; }
+
+        /* スマホでも読みやすい行間・段落余白 */
+        #article-view article > p {
+            line-height: 1.9;
+            margin-top: 0;
+            margin-bottom: 1.4rem;
+            font-size: 1rem;
+        }
+        #article-view article > h2 {
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+        #article-view article > h3 {
+            line-height: 1.5;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
         .map-container {
             position: relative;
             width: 100%;
             overflow: hidden;
-            /* アスペクト比を維持するためのpadding-top */
-            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            padding-top: 56.25%;
         }
         .map-container iframe {
             position: absolute;
@@ -721,45 +782,61 @@ const comparisonArticles = [
             border: 0;
         }
         .scroll-mt-24 {
-            scroll-margin-top: 6rem; /* 96px */
+            scroll-margin-top: 6rem;
         }
 
-        .prose h2,
-        .prose h3 {
-            word-break: keep-all;
-        }
         @media (min-width: 768px) {
             .br-mobile {
                 display: none;
             }
         }
+
+        /* 吹き出し（スマホでも横幅を確保） */
         .voice-box {
             display: flex;
             align-items: flex-start;
-            margin-top: 2em;
-            margin-bottom: 2em;
+            margin-top: 1.75rem;
+            margin-bottom: 1.75rem;
         }
         .voice-icon {
-            margin-right: 15px;
+            margin-right: 12px;
             flex-shrink: 0;
+        }
+        .voice-icon img {
+            width: 48px;
+            height: 48px;
+        }
+        @media (min-width: 640px) {
+            .voice-icon {
+                margin-right: 15px;
+            }
+            .voice-icon img {
+                width: 64px;
+                height: 64px;
+            }
         }
         .voice-text {
             position: relative;
             background-color: #f0fdf4;
             border: 2px solid #86efac;
             border-radius: 10px;
-            padding: 15px;
+            padding: 12px 14px;
             width: 100%;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+        .voice-text p:last-child {
+            margin-bottom: 0;
         }
         .voice-text::before {
             content: "";
             position: absolute;
-            top: 15px;
+            top: 14px;
             left: -10px;
             width: 0;
             height: 0;
             border-style: solid;
-            border-width: 10px 10px 10px 0;
+            border-width: 8px 10px 8px 0;
             border-color: transparent #86efac transparent transparent;
         }
     </style>
