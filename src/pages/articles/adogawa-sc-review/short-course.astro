@@ -14,8 +14,8 @@ import Sidebar from '../../../components/Sidebar.astro';
 
 
 // --- [3] この記事固有の情報 ---
-const title = "【安曇川スポーツセンター】ショートコース平日3000円で回り放題！ジュニア500円・手ぶらOK | シガゴル";
-const description = "滋賀県高島市「安曇川スポーツセンター」のショートコース体験記。一日回り放題で平日3,000円（土日祝3,500円）、ジュニア500円という破格の料金や、無料レンタルクラブ情報を紹介。「グリーンは公園並み」というリアルな実態も含め、アプローチ練習や家族利用での活用法をレビューします。";
+const title = "【滋賀】安曇川スポーツセンターのショートコース料金・体験記｜平日3,000円・土日祝3,500円で回り放題 | シガゴル";
+const description = "滋賀県高島市「安曇川スポーツセンター」ショートコースの最新料金（平日3,000円・土日祝3,500円・ジュニア500円で1日回り放題）と実体験レビュー！予約不要・1人利用や服装の目安、無料レンタルクラブ、グリーン状態まで本音で解説します。";
 const category = "体験談";
 const pubDate = "2025-10-09";
 const pubDateISO = "2025-10-09T18:00:00+09:00";
@@ -93,7 +93,7 @@ const relatedArticles = [
         "datePublished": pubDateISO,
         "dateModified": "2026-12-11T10:00:00+09:00"
     },
-    {
+   {
         "@context": "https://schema.org",
         "@type": "Review",
         "itemReviewed": {
@@ -118,6 +118,28 @@ const relatedArticles = [
             "worstRating": "1"
         },
         "author": { "@type": "Person", "name": "関（せき）" }
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "安曇川スポーツセンターのショートコースの料金はいくらですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "1日回り放題で、一般は平日3,000円・土日祝3,500円（2026年8月改定）、ジュニアは500円です。レンタルクラブも無料で利用できます。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "予約なしや1人でも回れますか？服装の決まりはありますか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "事前予約なしで受付順での利用が可能で、1人での練習利用もできます。厳格なドレスコードはなく、動きやすい服装と運動靴またはゴルフシューズでプレーできます。"
+                }
+            }
+        ]
     }
 ])} />
 
@@ -281,6 +303,7 @@ const relatedArticles = [
                             >家族で一日中楽しめるショートコース</a
                         >
                     </li>
+                    <li><a href="#section-price" class="text-green-700 hover:underline">安曇川ショートコースの料金・予約・服装まとめ</a></li>
                     <li>
                         <a
                             href="#info-summary"
@@ -455,6 +478,51 @@ const relatedArticles = [
 <p>
     <strong>平日なら一般（3,000円）とジュニア2人（500円×2）で合計4,000円。土日祝に行っても4,500円で一日中遊べます。</strong>これは最高の休日の過ごし方ではないでしょうか。
 </p>
+
+<h2
+                id="section-price"
+                class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4"
+            >
+                安曇川ショートコースの料金・予約・服装まとめ
+            </h2>
+            <p>
+                これから行く方向けに、1日回り放題の最新料金と利用ルール（予約・1人利用・服装）をまとめました。
+            </p>
+            <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse text-sm sm:text-base bg-white">
+                    <thead class="bg-slate-100 border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4 font-bold text-slate-800">区分</th>
+                            <th class="py-3 px-4 font-bold text-slate-800">1日回り放題料金</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <th class="py-3 px-4 bg-slate-50 font-semibold">一般（平日）</th>
+                            <td class="py-3 px-4 font-bold text-green-700">3,000円</td>
+                        </tr>
+                        <tr>
+                            <th class="py-3 px-4 bg-slate-50 font-semibold">一般（土日祝）</th>
+                            <td class="py-3 px-4 font-bold text-green-700">3,500円<span class="text-xs font-normal text-slate-500 ml-1">（※2026年8月改定）</span></td>
+                        </tr>
+                        <tr>
+                            <th class="py-3 px-4 bg-slate-50 font-semibold">ジュニア</th>
+                            <td class="py-3 px-4 font-bold text-green-700">500円</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base leading-relaxed">
+                <li>
+                    <strong>予約・1人利用：</strong> 基本的に事前予約不要・1人での練習利用もOKです。初めて行く前に知っておきたいマナーや手順は<a href="/articles/short-course-guide/" class="text-green-700 font-bold hover:underline">ショートコースの回り方・ルール・所要時間ガイド</a>で詳しく解説しています。
+                </li>
+                <li>
+                    <strong>服装・持ち物の目安：</strong> 本コースのような厳しいドレスコードはなく、動きやすいカジュアルな服装と運動靴で回れます。事前に用意すべきアイテムは<a href="/articles/short-course-belongings/" class="text-green-700 font-bold hover:underline">ショートコースの持ち物リスト</a>をチェックしてみてください。
+                </li>
+                <li>
+                    <strong>レンタル：</strong> 大人用・子ども用ともにレンタルクラブ無料（ボール・ティーは持参または受付で購入）。
+                </li>
+            </ul>
             <div
                 class="not-prose my-6 p-4 bg-gray-100 border border-gray-200 rounded-lg text-center"
             >
