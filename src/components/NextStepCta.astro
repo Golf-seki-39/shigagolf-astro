@@ -13,17 +13,17 @@ type CtaPosition =
   | "記事末";
 
 interface Props {
+  articleType: ArticleType;   // 集計漏れ・表記ゆれ防止のため必須
   rangeName?: string;         // 例: "石山ゴルフ練習場" や "安曇川ショートコース"
   actionText?: string;        // 例: "しっかり練習したら" / "アプローチを磨いたら"
-  articleType?: ArticleType;  // 決まった選択肢から選ぶ（集計分散を防止）
-  ctaPosition?: CtaPosition;  // 設置位置も型定義で統一（デフォルト: "記事末"）
+  ctaPosition?: CtaPosition;  // デフォルト: "記事末"
   headingText?: string;       // 将来用：見出しを変えたい時だけ指定
 }
 
 const {
+  articleType,
   rangeName,
   actionText,
-  articleType,
   ctaPosition = "記事末",
   headingText,
 } = Astro.props;
@@ -32,7 +32,6 @@ const leadText = rangeName
   ? `${rangeName}で${actionText ?? "しっかり練習したら"}、次は実際の芝の上で試してみませんか？`
   : `${actionText ?? "打ちっぱなしで感覚を掴んだら"}、次は実際の芝の上で試してみませんか？`;
 
-// 共通のベースラベル（例: 次のステップCTA_練習場レビュー_石山ゴルフ練習場_記事末）
 const baseLabel = [
   "次のステップCTA",
   articleType,
@@ -64,7 +63,7 @@ const baseLabel = [
         </p>
     </div>
 
-    {/* メインボタン：楽天GORA ＋ ゴルフ場一覧（両方計測） */}
+    {/* メインボタン：楽天GORA ＋ ゴルフ場一覧 */}
     <div class="flex flex-col sm:flex-row gap-3 mb-5">
         <a
             href="https://a.r10.to/hPRKtq"
@@ -86,7 +85,7 @@ const baseLabel = [
         </a>
     </div>
 
-    {/* サブ導線：ポイント術・ショートコース・服装持ち物（全リンク計測） */}
+    {/* サブ導線：ポイント術・ショートコース・服装持ち物 */}
     <div class="pt-4 border-t border-amber-200/80">
         <p class="text-xs font-bold text-slate-600 text-center mb-3 mt-0">
             💡 予約前・デビュー前にチェックしておきたい人気記事
@@ -125,41 +124,45 @@ const baseLabel = [
 
 <script>
     function initCtaImpressionObserver() {
-        const ctaElements = document.querySelectorAll('.next-step-cta-observer');
+        const ctaElements = document.querySelectorAll(
+            '.next-step-cta-observer:not([data-cta-observer-initialized="true"])'
+        );
+
         if (!ctaElements.length || !('IntersectionObserver' in window)) return;
 
         const observer = new IntersectionObserver(
             (entries, obs) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target as HTMLElement;
+                    if (!entry.isIntersecting) return;
 
-                        // 二重計測防止フラグの確認
-                        if (el.dataset.ctaImpressionSent === 'true') {
-                            obs.unobserve(el);
-                            return;
-                        }
+                    const el = entry.target as HTMLElement;
 
-                        const label = el.dataset.ctaLabel || '次のステップCTA_未設定';
-
-                        // BaseLayout.astro のクリック計測と同じ 'page_label' で送信
-                        if (typeof (window as any).gtag === 'function') {
-                            (window as any).gtag('event', 'cta_impression', {
-                                page_label: label,
-                                page_location: window.location.pathname,
-                                non_interaction: true,
-                            });
-
-                            el.dataset.ctaImpressionSent = 'true';
-                            obs.unobserve(el);
-                        }
+                    if (el.dataset.ctaImpressionSent === 'true') {
+                        obs.unobserve(el);
+                        return;
                     }
+
+                    if (typeof (window as any).gtag !== 'function') return;
+
+                    const label = el.dataset.ctaLabel || '次のステップCTA_未設定';
+
+                    (window as any).gtag('event', 'cta_impression', {
+                        cta_label: label,
+                        cta_page_path: window.location.pathname,
+                        non_interaction: true,
+                    });
+
+                    el.dataset.ctaImpressionSent = 'true';
+                    obs.unobserve(el);
                 });
             },
             { threshold: 0.1 }
         );
 
-        ctaElements.forEach((el) => observer.observe(el));
+        ctaElements.forEach((el) => {
+            el.setAttribute('data-cta-observer-initialized', 'true');
+            observer.observe(el);
+        });
     }
 
     initCtaImpressionObserver();
