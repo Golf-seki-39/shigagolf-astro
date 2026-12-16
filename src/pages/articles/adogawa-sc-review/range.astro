@@ -141,6 +141,18 @@ const comparisonArticles = [
               .table-wrapper thead th:first-child { background-color: #f1f5f9; }
               .table-wrapper tbody tr.bg-white td:first-child { background-color: #ffffff; }
               .table-wrapper tbody tr.bg-slate-50 td:first-child { background-color: #f8fafc; }
+
+              /* スマホで文字が詰まって見えるのを防ぐ段落余白 */
+#article-view > p {
+    line-height: 1.9;
+    margin-top: 0;
+    margin-bottom: 1.35rem;
+}
+#article-view > h2 {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.45;
+}
             
               @media (max-width: 767px) and (orientation: portrait) {
                 #article-view .responsive-table { min-width: 100% !important; }
@@ -390,9 +402,14 @@ const comparisonArticles = [
             <p>写真のように、打席マットは場所によってかなり使い込まれています。弾道測定器などもなく、昔ながらのシンプルな練習環境です。この「味」を楽しめるかどうかは、好みが分かれるポイントでしょう。</p>
 
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">② 芝の上から打てるアプローチ練習場はない</h3>
-            <p>もちろん、各打席のマットの上からアプローチショットの練習は可能です。しかし、フェアウェイやラフ、様々な傾斜といった、より実践的な状況を想定したアプローチ練習がしたい場合は、隣接するショートコースを利用する必要があります。
-            そのショートコースについても、<a href="https://shigagolf.com/articles/adogawa-sc-review/short-course/" class="text-green-700 hover:underline">実際にラウンドした体験談を別の記事で詳しく紹介しています。</a></p>
+            <p>もちろん、各打席のマットの上からアプローチショットの練習は可能です。しかし、フェアウェイやラフ、様々な傾斜といった、より実践的な状況を想定したアプローチ練習がしたい場合は、隣接するショートコースを利用する必要があります。</p>
 
+            <div class="not-prose my-6 p-4 sm:p-5 bg-green-50 border border-green-200 rounded-lg">
+                <p class="text-xs font-bold text-green-700 mb-1">⛳ 併設ショートコースの体験レビュー</p>
+                <a href="/articles/adogawa-sc-review/short-course/" class="text-base sm:text-lg font-bold text-slate-800 hover:text-green-700 hover:underline block">
+                    → 【安曇川スポーツセンター】ショートコース平日3000円で回り放題！グリーン状態や体験記はこちら
+                </a>
+            </div>
             <h2 id="section-3" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">【関の深掘り】安曇川を120%使いこなす3つの視点</h2>
 
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">視点①：「2円デー」との向き合い方</h3>
@@ -415,7 +432,7 @@ const comparisonArticles = [
 
             <h2 id="section-5" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">結論：どんなゴルファーにおすすめできるか？</h2>
             <p>安曇川スポーツセンターは、「ネットのない広大な練習場で、とにかくドライバーを打ち込みたい」というゴルファーにとって、最高の環境であることは間違いありません。</p>
-            <p>一方で、施設の古さや、<a href="https://shigagolf.com/articles/adogawa-sc-review/short-course/" class="text-green-700 hover:underline">より実践的なアプローチ練習をしたい場合はショートコースの利用が前提となる点</a>など、明確なウィークポイントも存在します。</p>
+            <p>一方で、施設の古さや、より実践的なアプローチ練習をしたい場合は隣接する<a href="/articles/adogawa-sc-review/short-course/" class="text-green-700 font-bold hover:underline">安曇川ショートコース（料金・体験レビュー記事）</a>の利用が前提となる点など、明確なウィークポイントも存在します。</p>
             <p>私の個人的な話をすれば、自宅から車で2時間と遠いこと、そしてコラムで触れた出来事もあり、頻繁に通うことはないでしょう。 しかし、「今日はドライバーをとことん練習したい」と思い立った日には、あの開放感が恋しくなり、有力な選択肢の一つとして頭に浮かぶ。</p>
             <p>安曇川スポーツセンターは、そんな不思議な魅力を持った打ちっぱなしです。</p>
             <p class="font-bold">きっと、次にドライバーが暴れた日、私はまたこの場所を思い出すでしょう。</p>
