@@ -1,5 +1,5 @@
 ---
-// 記事タイプの表記ゆれを防ぐ型定義
+// 記事タイプと設置位置の表記ゆれを防ぐ型定義
 type ArticleType =
   | "練習場レビュー"
   | "ショートコース"
@@ -7,11 +7,16 @@ type ArticleType =
   | "ゴルフ場レビュー"
   | "初心者ガイド";
 
+type CtaPosition =
+  | "記事冒頭"
+  | "記事中盤"
+  | "記事末";
+
 interface Props {
   rangeName?: string;         // 例: "石山ゴルフ練習場" や "安曇川ショートコース"
   actionText?: string;        // 例: "しっかり練習したら" / "アプローチを磨いたら"
   articleType?: ArticleType;  // 決まった選択肢から選ぶ（集計分散を防止）
-  ctaPosition?: string;       // 例: "記事中盤" / "記事末"
+  ctaPosition?: CtaPosition;  // 設置位置も型定義で統一（デフォルト: "記事末"）
   headingText?: string;       // 将来用：見出しを変えたい時だけ指定
 }
 
@@ -119,7 +124,6 @@ const baseLabel = [
 </aside>
 
 <script>
-    // CTAが実際に画面内に表示された（50%以上見えた）回数をGA4に1回だけ送信
     function initCtaImpressionObserver() {
         const ctaElements = document.querySelectorAll('.next-step-cta-observer');
         if (!ctaElements.length || !('IntersectionObserver' in window)) return;
@@ -129,16 +133,30 @@ const baseLabel = [
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         const el = entry.target as HTMLElement;
+
+                        // 二重計測防止フラグの確認
+                        if (el.dataset.ctaImpressionSent === 'true') {
+                            obs.unobserve(el);
+                            return;
+                        }
+
                         const label = el.dataset.ctaLabel || '次のステップCTA_未設定';
 
-                       if (typeof window.gtag === 'function') {
-    window.gtag('event', 'cta_impression', {
-        'page_label': label,
-        'page_location': window.location.pathname,
-        'non_interaction': true,
-    });
-}
-            { threshold: 0.5 }
+                        // BaseLayout.astro のクリック計測と同じ 'page_label' で送信
+                        if (typeof (window as any).gtag === 'function') {
+                            (window as any).gtag('event', 'cta_impression', {
+                                page_label: label,
+                                page_location: window.location.pathname,
+                                non_interaction: true,
+                            });
+
+                            el.dataset.ctaImpressionSent = 'true';
+                            obs.unobserve(el);
+                        }
+                    }
+                });
+            },
+            { threshold: 0.1 }
         );
 
         ctaElements.forEach((el) => observer.observe(el));
