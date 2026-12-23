@@ -22,7 +22,7 @@ const updatedDate = null;
 
 // ▼ 画像ベースURL（アイキャッチをCanvaで作成したら imageUrl だけ差し替えてください）
 const imgBase = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/konan_gr/gallery";
-const imageUrl = `${imgBase}/konan-gr-33.webp`; // 仮アイキャッチ（IMG_4508：レンジ全体）
+const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/image-archive-04.webp";
 const rangeId = "konan_gr";
 
 // --- [4] シェアボタン用の変数を定義 ---
@@ -156,7 +156,7 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
                         src={imageUrl}
                         alt="滋賀県甲賀市の甲南ゴルフ練習場のレンジ風景"
                         class="w-full h-auto object-contain rounded-lg bg-slate-100"
-                        width={1200}
+                        width={1600}
                         height={900}
                         format="webp"
                         quality={80}
@@ -375,42 +375,69 @@ const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.me
                     />
                 </figure>
 
-                <div class="not-prose my-6 overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-sm text-left border-collapse">
-                        <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                            <tr>
-                                <th class="py-3 px-4 font-bold whitespace-nowrap">項目</th>
-                                <th class="py-3 px-4 font-bold">料金・内容</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">入場料</th>
-                                <td class="py-3 px-4 font-bold">300円（平日・土日祝共通）</td>
-                            </tr>
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">貸ボール（平日）</th>
-                                <td class="py-3 px-4"><strong class="text-green-700">350円 ／ 50球</strong>（1球あたり7円）</td>
-                            </tr>
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">貸ボール（土日祝）</th>
-                                <td class="py-3 px-4"><strong class="text-slate-900">400円 ／ 50球</strong>（1球あたり8円）</td>
-                            </tr>
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">貸クラブ</th>
-                                <td class="py-3 px-4">300円 ／ 1セット（子供用もあり）</td>
-                            </tr>
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">割引</th>
-                                <td class="py-3 px-4"><strong>SDカード提示で50円引き</strong></td>
-                            </tr>
-                            <tr>
-                                <th class="py-3 px-4 bg-slate-50 font-semibold whitespace-nowrap">支払い方法</th>
-                                <td class="py-3 px-4">現金のみ（プリカ不要・後払い精算）</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+               <div class="not-prose my-6 overflow-hidden border border-slate-200 rounded-xl shadow-sm">
+    <table class="w-full text-sm text-left border-collapse">
+        <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+            <tr>
+                <th class="py-3 px-3.5 font-bold w-1/3">項目</th>
+                <th class="py-3 px-3.5 font-bold">料金・内容</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle">入場料</th>
+                <td class="py-3.5 px-3.5">
+                    <span class="text-base font-bold text-slate-900">300円</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">平日・土日祝共通</span>
+                </td>
+            </tr>
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle leading-snug">
+                    貸ボール
+                    <span class="block text-xs font-normal text-slate-500">平日</span>
+                </th>
+                <td class="py-3.5 px-3.5">
+                    <span class="text-base font-bold text-green-700">350円</span>
+                    <span class="text-xs font-medium text-slate-600 ml-1">/ 50球</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">1球あたり 7円</span>
+                </td>
+            </tr>
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle leading-snug">
+                    貸ボール
+                    <span class="block text-xs font-normal text-slate-500">土日祝</span>
+                </th>
+                <td class="py-3.5 px-3.5">
+                    <span class="text-base font-bold text-slate-900">400円</span>
+                    <span class="text-xs font-medium text-slate-600 ml-1">/ 50球</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">1球あたり 8円</span>
+                </td>
+            </tr>
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle">貸クラブ</th>
+                <td class="py-3.5 px-3.5">
+                    <span class="font-bold text-slate-900">300円</span>
+                    <span class="text-xs text-slate-600 ml-1">/ 1セット</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">子供用もあり</span>
+                </td>
+            </tr>
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle">割引</th>
+                <td class="py-3.5 px-3.5">
+                    <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-2 py-0.5 rounded mb-1">SDカード提示</span>
+                    <span class="block font-bold text-slate-900">50円引き</span>
+                </td>
+            </tr>
+            <tr>
+                <th class="py-3.5 px-3.5 bg-slate-50/80 font-semibold align-middle">支払い方法</th>
+                <td class="py-3.5 px-3.5">
+                    <span class="font-bold text-slate-900">現金のみ</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">プリカ不要・後払い精算</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 
                 <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">
                     初めてでも迷わない！受付〜精算までの流れ
