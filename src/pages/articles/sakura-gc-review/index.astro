@@ -3,34 +3,29 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { db } from "../../../lib/firebase.js";
 import { doc, getDoc } from "firebase/firestore";
 import { Image } from "astro:assets";
-
 import MySlider from '../../../components/MySlider.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import AuthorProfile from '../../../components/AuthorProfile.astro';
+import NextStepCta from '../../../components/NextStepCta.astro';
 import Sidebar from '../../../components/Sidebar.astro'; 
 
-// --- [3] この記事固有の情報（SEO特化に大幅リライト） ---
-const title = "【料金】さくらゴルフ倶楽部（滋賀・東近江の打ちっぱなし）正直レビュー！激安＆初心者に優しい練習場 | シガゴル";
-const description = "【料金シミュレーター付】滋賀県東近江市（近江八幡からも好アクセス）の打ちっぱなし練習場「さくらゴルフ倶楽部」の口コミ・体験レビュー。入場料無料や女性・ジュニアの激安打ち放題、初心者が安心して通えるアットホームな魅力を地元ゴルファーが徹底解説！";
+// --- [3] この記事固有の情報 ---
+const title = "さくらゴルフ倶楽部（東近江）の料金・口コミ｜打ち放題515円〜＆アプローチ無料の練習場 | シガゴル";
+const description = "【料金計算機付】滋賀県東近江市（近江八幡すぐ）の打ちっぱなし練習場「さくらゴルフ倶楽部」を体験レビュー！女性・ジュニアの1時間515円打ち放題や無料アプローチ練習場、初心者優先打席、毎月第3火曜の3円デーまで地元ゴルファーが本音で解説します。";
 const category = "体験談";
 const pubDate = "2025-05-23";
 const pubDateISO = "2025-05-23T10:00:00+09:00"; 
-const modifiedDateISO = new Date().toISOString();
-const updatedDate = "2026-04-20";
+const updatedDate = "2026-12-23";
+const modifiedDateISO = `${updatedDate}T17:00:00+09:00`;
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/00000ai.png";
 const rangeId = "sakura_gc";
 const parentHub = {
-
     name: "近江八幡・東近江完全ガイド", 
+href: "/articles/omi-higashiomi-hub/"};
 
-    href: "/articles/omi-higashiomi-comparison/" 
-
-};
-// --- End of specific information ---
-
-const baseUrl = "https://shigolf.com";
+const baseUrl = "https://shigagolf.com";
 const articleUrl = `${baseUrl}/articles/sakura-gc-review/`;
-const headline = "【正直レビュー】滋賀・東近江の打ちっぱなし「さくらゴルフ倶楽部」！激安料金と初心者に優しい魅力";
+const headline = "さくらゴルフ倶楽部（東近江）正直レビュー！激安料金と初心者に優しい魅力【料金計算機付】";
 
 const appId = import.meta.env.PUBLIC_FIREBASE_APP_ID;
 const docPath = `artifacts/${appId}/public/data/practice_ranges/${rangeId}`;
@@ -90,23 +85,22 @@ const priceData = {
 // --- [6] 関連記事リスト ---
 const experienceReports = [
     { url: '/articles/azuchi-review/', title: '安土ゴルフクラブ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/azuchi_gc/gallery/0000image0000.png' },
-    { url: '/articles/sakura-gc-review/', title: 'さくらゴルフ倶楽部 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/00000ai.png' },
     { url: '/articles/garege-park-review/', title: 'がれーじぱーく東近江 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/garage_park/gallery/00000ai.jpg' },
-　　 { url: '/articles/review/greenpia-oh/', title: 'グリーンピア近江八幡ゴルフ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/greenpia_oh/gallery/シガゴル (14).jpg' },
+    { url: '/articles/review/greenpia-oh/', title: 'グリーンピア近江八幡ゴルフ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/greenpia_oh/gallery/シガゴル (14).jpg' },
     { url: '/articles/review/riverside-jumbo/', title: 'リバーサイドジャンボゴルフ 体験レポート', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/riverside_jumbo/gallery/シガゴル (15).jpg' },
 ];
 const comparisonArticles = [
+    { url: '/articles/omi-higashiomi-hub/', title: '【ゴルフ練習場】近江八幡・東近江完全ガイド', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/omi-higasi-hub.jpg' },
     { url: '/articles/comparison/omi-pricerank/', title: '【料金で徹底比較】近江八幡・東近江の安い練習場5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (2).jpg' },
     { url: '/articles/omi-higashiomi-approach/', title: '【アプローチ＆バンカー練習場】近江八幡・東近江5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/approach.jpg' },
     { url: '/articles/comparison/omi-putting/', title: '【パター練習場が充実】近江八幡・東近江エリア5選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル.jpg' },
     { url: '/articles/comparison/omi-lesson/', title: '【レッスン比較】近江八幡・東近江の初心者向け4選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (12).jpg' },
     { url: '/articles/comparison/higashiomi-guide/', title: '【2025年最新】東近江市のゴルフ練習場まとめ｜全3施設を料金・設備で徹底比較', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/シガゴル (14).jpg' },
     { url: '/articles/comparison/o-mihachiman-guide/', title: '【近江八幡 打ちっぱなし】グリーンピア vs 安土 結局どっち？料金・質・アクセスを現地ライターが本音で徹底比較 ', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/hachiman-guide.jpg' },
-    { url: '/articles/comparison/omi-higashiomi-comparison/', title: '【総合比較】近江八幡・東近江エリアのゴルフ練習場4選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/ナイスミス (9).png' },
 ];
 ---
 
-<BaseLayout title={title} description={description} pubDate={pubDate} ogImage={imageUrl} parentHub={parentHub}>
+<BaseLayout title={title} description={description} pubDate={pubDate} updatedDate={updatedDate} ogImage={imageUrl} parentHub={parentHub}>
 
     <script slot="head" type="application/ld+json" set:html={JSON.stringify([
     {
@@ -157,27 +151,27 @@ const comparisonArticles = [
         "datePublished": pubDateISO,
         "dateModified": modifiedDateISO
     },
-    {
+   {
         "@context": "https://schema.org",
         "@type": "Review",
         "itemReviewed": {
-            "@type": "LocalBusiness",
-            "name": rangeData?.name,
-            "image": rangeData?.imageUrl,
-            "telephone": rangeData?.phone,
-            "priceRange": rangeData?.priceRange,
+            "@type": "SportsActivityLocation",
+            "name": rangeData?.name || "さくらゴルフ倶楽部",
+            "image": imageUrl,
+            "telephone": rangeData?.phone || "",
+            "priceRange": rangeData?.priceRange || "¥500 - ¥2,000",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": rangeData?.address,
-              "addressLocality": rangeData?.city,
+              "streetAddress": rangeData?.address || "",
+              "addressLocality": rangeData?.city || "東近江市",
               "addressRegion": "滋賀県",
-              "postalCode": rangeData?.postalCode,
+              "postalCode": rangeData?.postalCode || "",
               "addressCountry": "JP"
             }
         },
         "reviewRating": {
             "@type": "Rating",
-            "ratingValue": Number(rangeData?.avgRating) || 3,
+            "ratingValue": Number(rangeData?.avgRating) || 4.0,
             "bestRating": "5",
             "worstRating": "1"
         },
@@ -196,10 +190,11 @@ const comparisonArticles = [
             
 
             <a href="/articles/" class="nav-link back-button mb-6 inline-block text-green-700 font-semibold hover:underline">
-
                 ‹ お役立ち記事一覧に戻る
-
             </a>
+
+            <article class="prose lg:prose-xl max-w-none">
+
             <header>
                 <h1 class="text-3xl md:text-4xl font-bold text-slate-800">{headline}</h1>
                 <div class="text-sm text-slate-500 mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -215,6 +210,9 @@ const comparisonArticles = [
                         </span>
                     )}
                 </div>
+                <p class="text-xs text-slate-400 mt-2 mb-0">
+                    ※本記事にはアフィリエイト広告が含まれます。
+                </p>
             </header>
 
             <p>
@@ -222,7 +220,10 @@ const comparisonArticles = [
                 「どのゴルフ練習場がコスパいいの？」
             </p>
             <p>
-                そんな悩みを抱えるゴルファーさんへ。滋賀県東近江市（近江八幡市からも好アクセス）にある、とっておきの<strong>打ちっぱなし（ゴルフ練習場）</strong>を紹介します！
+                そんな悩みを抱えるゴルファーさんへ。
+            </p>
+            <p>
+                    滋賀県東近江市（近江八幡市からも好アクセス）にある、とっておきの<strong>打ちっぱなし（ゴルフ練習場）</strong>を紹介します！
             </p>
 
             <figure class="my-6">
@@ -276,18 +277,131 @@ const comparisonArticles = [
               </p>
             </div>
 
-            <div class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
+
+            {/* ▼ 追加：先に結論！おすすめできる人・しない人 ▼ */}
+            <div class="not-prose my-8 p-5 md:p-6 border-2 border-slate-300 rounded-lg bg-slate-50">
+                <h2 class="text-xl md:text-2xl font-bold text-center mt-0 mb-5 text-slate-800">先に結論！さくらゴルフ倶楽部はどんな人におすすめ？</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="border-t-4 border-green-500 bg-white p-4 rounded shadow-sm">
+                        <h3 class="font-bold text-green-700 text-base md:text-lg mt-0 mb-3 flex items-center">
+                            <span class="text-xl mr-2">🎯</span>おすすめできる人
+                        </h3>
+                        <ul class="list-none m-0 p-0 space-y-2 text-slate-700">
+                            <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✔︎</span><strong>激安で練習したい女性・ジュニア（1時間515円〜）</strong></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✔︎</span><strong>周りの目を気にせず打ちたい初心者（2F優先打席あり）</strong></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✔︎</span>無料・実戦的な環境でアプローチとバンカーを磨きたい人</li>
+                            <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✔︎</span>第3火曜の「3円デー」を狙ってガッツリ打ち込みたい人</li>
+                            <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✔︎</span>アットホームな雰囲気で店員さんに相談しながら練習したい人</li>
+                        </ul>
+                    </div>
+                    <div class="border-t-4 border-red-500 bg-white p-4 rounded shadow-sm">
+                        <h3 class="font-bold text-red-700 text-base md:text-lg mt-0 mb-3 flex items-center">
+                            <span class="text-xl mr-2">❌</span>正直、おすすめしない人
+                        </h3>
+                        <ul class="list-none m-0 p-0 space-y-2 text-slate-700">
+                            <li class="flex items-start"><span class="text-red-400 mr-2 font-bold">✖︎</span>トップトレーサー等の最新弾道測定器を使って分析したい人</li>
+                            <li class="flex items-start"><span class="text-red-400 mr-2 font-bold">✖︎</span>新築ピカピカの綺麗な施設や新品マットを求めている人</li>
+                            <li class="flex items-start"><span class="text-red-400 mr-2 font-bold">✖︎</span>250ヤード以上の超ロングレンジでドライバーを飛ばしたい人</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {/* ▲ ここまで ▲ */}
+
+           <div class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
                 <h2 class="text-xl font-bold mb-4 text-slate-800">この記事の目次</h2>
                 <ul class="space-y-2 list-disc list-inside">
                     <li><a href="#benefits" class="text-green-700 hover:underline">さくらゴルフ倶楽部（滋賀・東近江）の料金体系！女性・ジュニアが激安</a></li>
                     <li><a href="#simulator" class="text-green-700 hover:underline">【すぐわかる】さくらゴルフ倶楽部の料金シミュレーター</a></li> 
                     <li><a href="#reasons" class="text-green-700 hover:underline">【口コミ】男性ゴルファーにも大人気！さくらゴルフ倶楽部に通い詰める3つの理由</a></li>
                     <li><a href="#environment" class="text-green-700 hover:underline">打ちっぱなしの練習環境を徹底レビュー（打席・距離・アプローチ）</a></li>
+                    <li><a href="#demerit" class="text-green-700 hover:underline">忖度なし！行く前に知っておきたい3つの注意点（デメリット）</a></li>
                     <li><a href="#beginner-story" class="text-green-700 hover:underline">ゴルフ初心者が安心できる「神対応」！アットホームな接客が最大の魅力</a></li>
-                    <li><a href="#info-summary" class="text-green-700 hover:underline">「さくらゴルフ倶楽部」の基本情報・アクセス</a></li>
                     <li><a href="#conclusion" class="text-green-700 hover:underline">【結論】さくらゴルフ倶楽部はこんな人におすすめの練習場！</a></li>
+                    <li><a href="#info-summary" class="text-green-700 hover:underline">「さくらゴルフ倶楽部」の基本情報・アクセス</a></li>
                 </ul>
             </div>
+
+            {/* ▼ 追加：スマホユーザー向け 1秒でわかる料金カード ▼ */}
+            <div class="not-prose my-10 p-5 md:p-8 bg-green-50 border-2 border-green-300 rounded-2xl shadow-sm">
+                <h3 class="text-lg md:text-xl font-bold text-green-900 mt-0 mb-3 flex items-center gap-2">
+                    💰 【1秒でわかる】結局、100球打ったらいくら？
+                </h3>
+                <p class="text-sm text-slate-700 mb-4">
+                    細かい料金表を見る前に！<strong>平日の昼間（9:00〜17:00）に1階打席で100球打った場合</strong>の目安料金はこちらです。
+                </p>
+                
+                <div class="space-y-4">
+                    {/* 女性・ジュニアの場合 */}
+                    <div class="bg-white p-4 md:p-5 rounded-xl border-2 border-pink-400 shadow-sm relative mt-4">
+                        <span class="absolute -top-3 left-4 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full">女性・ジュニア（最強）</span>
+                        <ul class="space-y-2 text-sm text-slate-700 mt-2 mb-3 pl-0">
+                            <li class="flex justify-between border-b border-slate-100 pb-2">
+                                <span>入場料（打席料）</span>
+                                <span class="font-bold text-pink-600">無料（0円）</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-100 pb-2">
+                                <span>1時間打ち放題プラン</span>
+                                <span class="font-bold">515円</span>
+                            </li>
+                        </ul>
+                        <div class="flex justify-between items-center bg-pink-50 p-3 rounded-lg border border-pink-200">
+                            <span class="font-bold text-pink-900 text-sm md:text-base">1時間打ち放題 合計</span>
+                            <div class="text-right">
+                                <span class="font-black text-pink-600 text-2xl leading-none">515円</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* メンバー会員の場合 */}
+                    <div class="bg-white p-4 md:p-5 rounded-xl border-2 border-green-400 shadow-sm relative mt-5">
+                        <span class="absolute -top-3 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">メンバー会員（男性）</span>
+                        <ul class="space-y-2 text-sm text-slate-700 mt-2 mb-3 pl-0">
+                            <li class="flex justify-between border-b border-slate-100 pb-2">
+                                <span>入場料（打席料）</span>
+                                <span class="font-bold text-green-700">無料（0円）</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-100 pb-2">
+                                <span>ボール代（100球×8円）</span>
+                                <span class="font-bold">800円</span>
+                            </li>
+                        </ul>
+                        <div class="flex justify-between items-center bg-green-100 p-3 rounded-lg border border-green-200">
+                            <span class="font-bold text-green-900 text-sm md:text-base">100球合計</span>
+                            <div class="text-right">
+                                <span class="font-black text-red-600 text-2xl leading-none">800円</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* ビジターの場合 */}
+                    <div class="bg-slate-100 p-4 md:p-5 rounded-xl border border-slate-300 shadow-sm relative mt-5">
+                        <span class="absolute -top-3 left-4 bg-slate-500 text-white text-xs font-bold px-3 py-1 rounded-full">ビジター（非会員）</span>
+                        <ul class="space-y-2 text-sm text-slate-600 mt-2 mb-3 pl-0">
+                            <li class="flex justify-between border-b border-slate-200 pb-2">
+                                <span>入場料（打席料）</span>
+                                <span class="font-bold">280円</span>
+                            </li>
+                            <li class="flex justify-between border-b border-slate-200 pb-2">
+                                <span>ボール代（100球×8円）</span>
+                                <span class="font-bold">800円</span>
+                            </li>
+                        </ul>
+                        <div class="flex justify-between items-center bg-slate-200 p-3 rounded-lg border border-slate-300">
+                            <span class="font-bold text-slate-700 text-sm md:text-base">100球合計</span>
+                            <div class="text-right">
+                                <span class="font-black text-slate-800 text-xl md:text-2xl leading-none">1,080円</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 mt-5 mb-0 leading-relaxed">
+                    ※2階打席は平日昼間<strong>1球7円（-1円）</strong>になります。<br>
+                    ※毎月第3火曜の「3円デー」なら<strong>100球たったの300円（＋入場料）</strong>です！詳しくは下のシミュレーター＆料金表をご覧ください。
+                </p>
+            </div>
+            {/* ▲ ここまで ▲ */}
 
             <h2 id="benefits" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
                 さくらゴルフ倶楽部（滋賀・東近江）の料金体系！女性・ジュニアが激安
@@ -418,20 +532,197 @@ const comparisonArticles = [
                 </p>
             </div>
 
-            <h2 id="reasons" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
+            {/* ▼ 追加：SEO用HTML料金表（基本料金・打ち放題・3円デー） ▼ */}
+            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-10 mb-4 border-l-4 border-green-600 pl-3">
+                さくらゴルフ倶楽部の料金一覧表（単価打ち・打ち放題）
+            </h3>
+            <p>
+                シミュレーターとあわせて、全体の料金表も一覧でまとめました。<strong>2階打席は日中・夜間が1球1円お得</strong>になります。
+            </p>
+
+            {/* 1. 単価打ち（1球あたり）の料金表 */}
+            <div class="not-prose my-6 overflow-hidden border border-slate-200 rounded-xl shadow-sm">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-3 font-bold w-1/3">時間帯</th>
+                            <th class="py-3 px-3 font-bold">平日<span class="block text-xs font-normal text-slate-500">1F ／ 2F</span></th>
+                            <th class="py-3 px-3 font-bold">土日祝<span class="block text-xs font-normal text-slate-500">1F ／ 2F</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-semibold leading-snug">
+                                早朝
+                                <span class="block text-xs font-normal text-slate-500">6:00〜9:00</span>
+                            </th>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">7円</span>
+                                <span class="block text-xs text-slate-500">1F・2F共通</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">7円</span>
+                                <span class="block text-xs text-slate-500">1F・2F共通</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-semibold leading-snug">
+                                日中
+                                <span class="block text-xs font-normal text-slate-500">9:00〜17:00</span>
+                            </th>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-green-700">8円 ／ 7円</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">10円 ／ 9円</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-semibold leading-snug">
+                                夜間
+                                <span class="block text-xs font-normal text-slate-500">17:00〜22:00</span>
+                            </th>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">9円 ／ 8円</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">10円 ／ 9円</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-semibold leading-snug">
+                                深夜
+                                <span class="block text-xs font-normal text-slate-500">22:00〜24:00</span>
+                            </th>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">8円</span>
+                                <span class="block text-xs text-slate-500">1F・2F共通</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-900">9円</span>
+                                <span class="block text-xs text-slate-500">1F・2F共通</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-amber-50/60">
+                            <th class="py-3 px-3 bg-amber-100/70 font-bold text-amber-900 leading-snug">
+                                3円デー
+                                <span class="block text-xs font-normal text-amber-800">毎月第3火曜</span>
+                            </th>
+                            <td class="py-3 px-3" colspan="2">
+                                <span class="text-base font-black text-red-600">全時間帯 3円 ／ 球</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">1F・2F共通（打ち放題は対象外）</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            {/* 2. 入場料・打ち放題プランの料金表（スマホ最適化版） */}
+            <div class="not-prose my-6 overflow-hidden border border-slate-200 rounded-xl shadow-sm">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-3 font-bold w-[32%]">項目</th>
+                            <th class="py-3 px-3 font-bold">料金・内容</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-semibold align-middle">
+                                入場料
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">ビジター</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <div class="space-y-1 font-bold text-slate-900">
+                                    <div>平日：<span class="text-base">280円</span></div>
+                                    <div>土日祝：<span class="text-base">320円</span></div>
+                                </div>
+                                <span class="block text-xs text-slate-500 mt-1.5 leading-relaxed">
+                                    ※早朝・深夜は無料<br>※会員・女性・ジュニアはいつでも無料
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-semibold align-middle leading-snug">
+                                打ち放題
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">一般・会員</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <div class="space-y-1 font-bold text-slate-900">
+                                    <div>平日：<span class="text-base">1,854円</span></div>
+                                    <div>土日祝：<span class="text-base">2,060円</span></div>
+                                </div>
+                                <span class="block text-xs text-slate-500 mt-1.5">3時間打ち放題（9:00〜22:00）</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-semibold align-middle leading-snug">
+                                打ち放題
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5 whitespace-nowrap">プレミアム</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <div class="space-y-1 font-bold text-green-700">
+                                    <div>2時間：<span class="text-base">1,030円</span></div>
+                                    <div>3時間：<span class="text-base">1,545円</span></div>
+                                </div>
+                                <span class="block text-xs text-slate-500 mt-1.5">※単価打ちも日中・夜間は1球-1円</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-semibold align-middle leading-snug">
+                                打ち放題
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">女性・Jr.</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <div class="space-y-1">
+                                    <div class="font-bold text-pink-600">1時間：<span class="text-base">515円</span></div>
+                                    <div class="text-xs font-medium text-slate-700">2時間：1,030円</div>
+                                    <div class="text-xs font-medium text-slate-700">3時間：1,545円</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            {/* ▲ ここまで ▲ */}
+
+           <h2 id="reasons" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
                 【口コミ】男性ゴルファーにも大人気！さくらゴルフ倶楽部に通い詰める3つの理由
             </h2>
-            <p>「女性がお得なのは分かったけど、じゃあ男性のあなたは何でそんなに通ってるの？」 そう思われたかもしれません。実はお得さだけじゃない、私がこの練習場を愛してやまない理由があるんです。</p>
-            
+
+            <p>
+                「女性がお得なのは分かったけど、じゃあ男性のあなたは何でそんなに通ってるの？」
+            </p>
+            <p>
+                そう思われたかもしれません。実はお得さだけじゃない、私がこの練習場を愛してやまない<strong>3つの理由</strong>があるんです。
+            </p>
+
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">① ゴルフ仲間との最高の集合場所</h3>
-            <p>一緒に行くゴルフ仲間の多くが、この「さくらゴルフ倶楽部」がお気に入りなんです。 女性会員の友人は破格の安さで練習できますし、男性の友人は1回の練習で500球以上打つ猛者もいて、プレミアム会員を利用して割安に練習しています。 性別やレベルを問わず、みんながハッピーになれる貴重な場所なんです。</p>
+            <p>
+                一緒に行くゴルフ仲間の多くが、この「さくらゴルフ倶楽部」をお気に入りにしています。
+            </p>
+            <p>
+                女性会員の友人は破格の安さで練習できますし、1回で500球以上打つ男性の猛者も<strong>プレミアム会員で割安に打ち込んでいます</strong>。
+            </p>
+            <p>
+                性別やレベルを問わず、みんながハッピーになれる貴重な集合場所なんです。
+            </p>
 
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">② リアルな情報交換の場になる</h3>
-            <p>練習場でたまたま顔見知りになった方々と、今ではゴルフ情報を交換する仲に。 これが本当に有益で、「あのコースどうだった？」とか「新しいクラブ試した？」なんて会話が日常茶飯事。 打ちっぱなしに通うことでゴルフの輪が自然と広がっていくんです。</p>
-            
-            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">③ アットホームな店員さんと空気感</h3>
-            <p>ここの店員さん、本当に親切でゴルフ愛に溢れている方ばかり。 ゴルフの相談に乗ってくれたり、時にはお客さんと一緒にラウンド（もちろん店員さんのお休みの日に！）することもあるくらい、フレンドリーなんです。 このアットホームな雰囲気が、通うたびに心地いいんですよね。</p>
+            <p>
+                練習場でたまたま顔見知りになった方々と、今ではゴルフ情報を交換する仲になりました。
+            </p>
+            <p>
+                これが本当に有益で、「あのコースどうだった？」「新しいクラブ試した？」といった会話が日常茶飯事。<strong>通うだけで自然とゴルフの輪が広がっていく</strong>のが大きな魅力です。
+            </p>
 
+            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">③ アットホームな店員さんと空気感</h3>
+            <p>
+                ここの店員さんは、本当に親切でゴルフ愛に溢れている方ばかりです。
+            </p>
+            <p>
+                練習の相談に乗ってくれたり、時にはお休みの日にお客さんと一緒にラウンドしたりするほどフレンドリー。この<strong>アットホームな空気感</strong>が、通うたびに心地いいんですよね。
+            </p>
             <h2 id="environment" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
                 打ちっぱなしの練習環境を徹底レビュー（打席・距離・アプローチ）
             </h2>
@@ -460,22 +751,46 @@ const comparisonArticles = [
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/hfDU3SE.jpeg" alt="無料貸し出し品一覧の写真（店内貼り出し用ポスター）" class="w-full md:w-2/3 mx-auto h-auto object-cover rounded-lg border border-slate-200" loading="lazy" width={960} height={1280} format="webp" quality={80} />
             </figure>
 
-            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">【初心者ゴルファーさん注目！2階の「初心者優先スペース」】</h3>
+            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">初心者ゴルファーさん注目！2階の「初心者優先スペース」</h3>
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/7.png" alt="2階打席に設置されている身長より高いパーテーション" class="w-full md:w-2/3 mx-auto h-auto object-cover rounded-lg border border-slate-200" loading="lazy" width={960} height={1280} format="webp" quality={80} />
             </figure>
             
-            <p>2階打席の一番奥には、6打席の「初心者優先スペース」があります。 ここが本当に素晴らしい！ 高さ約2mのしっかりしたパーテーションで区切られているので、隣の打席や周りの視線を気にせず、自分のペースで練習に集中できます。「空振りしたら恥ずかしいな…」なんて心配、もう必要ありません！</p>
+            <p>2階打席の一番奥には、6打席の「初心者優先スペース」があります。 </p>
+            <p>ここが本当に素晴らしい！</p>
+            <p> 高さ約2mのしっかりしたパーテーションで区切られているので、隣の打席や周りの視線を気にせず、自分のペースで練習に集中できます。</p>
+            <p>「空振りしたら恥ずかしいな…」なんて心配、もう必要ありません！</p>
             
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/5.png" alt="横から見た初心者優先スペース。光差し込む昼間の打席" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
             </figure>
 
-            <p>一番奥は左利き用の打席になっています。2階なので打ち下ろしで気持ちよく練習できるのも◎。 受付で空き状況を確認してみてくださいね。</p>
+            <p>一番奥は左利き用の打席になっています。</p>
+            <p>2階なので打ち下ろしで気持ちよく練習できるのも◎。</p>
+            <p> 受付で空き状況を確認してみてくださいね。</p>
 
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/8.png" alt="フロントに設置されている打席の空き状況確認掲示板" class="w-full md:w-2/3 mx-auto h-auto object-cover rounded-lg border border-slate-200" loading="lazy" width={960} height={1280} format="webp" quality={80} />
             </figure>
+
+            {/* ▼ 追加：初心者向け回遊＆物販CTA ▼ */}
+            <div class="not-prose my-8 p-5 bg-slate-50 border border-slate-200 border-l-4 border-l-green-600 rounded-r-xl shadow-sm">
+                <p class="font-bold text-slate-800 text-base mt-0 mb-2">
+                    🔰 打ちっぱなしデビュー・コースデビューを控えている方へ
+                </p>
+                <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                    さくらゴルフ倶楽部は初心者に最高ですが、「そもそも打ちっぱなしに何を持っていけばいい？」「服装は？」と不安な方は、まずこちらのガイドをチェックしてみてください。
+                </p>
+                <div class="space-y-2.5">
+                    <a href="/articles/beginner-complete-guide/" class="block bg-white border border-green-300 hover:bg-green-50 text-green-800 font-bold text-sm p-3 rounded-lg transition-colors">
+                        👉 【完全版】滋賀で打ちっぱなしデビュー！初心者の持ち物・服装ガイド ＞
+                    </a>
+                    <a href="https://a.r10.to/h5xqfY" target="_blank" rel="noopener sponsored" class="block bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 font-bold text-sm p-3 rounded-lg transition-colors">
+                        👉 【楽天】コースデビュー前にまとめ買い！安くて綺麗な「ロストボール」を見る ＞
+                    </a>
+                </div>
+            </div>
+            {/* ▲ ここまで ▲ */}
 
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">【スコアメイクの鍵！実戦力が身につく「アプローチ練習場」】</h3>
             <figure class="my-6">
@@ -484,7 +799,9 @@ const comparisonArticles = [
 
             <p>ゴルフのスコアを左右するショートゲーム。「さくらゴルフ倶楽部」には、約60ヤードのアプローチ練習場があり、これがまた素晴らしいんです！</p>
             
-            <p>正直にお伝えすると、芝やバンカーの状態が常に完璧！というわけではありません。 でも、それが逆にイイ！ コースで遭遇するような、ちょっと難しいライやアゴの高いバンカーからのショットなど、より実践的な練習ができるんです。 旗も2本立っているので、目標設定もしやすいですよ。</p>
+            <p>正直にお伝えすると、芝やバンカーの状態が常に完璧！というわけではありません。</p>
+            <p>でも、それが逆にイイ！ コースで遭遇するような、ちょっと難しいライやアゴの高いバンカーからのショットなど、より実践的な練習ができるんです。</p>
+            <p>旗も2本立っているので、目標設定もしやすいですよ。</p>
             
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/10.png" alt="アプローチ練習場のバンカー" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
@@ -496,15 +813,67 @@ const comparisonArticles = [
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/IMG_6025.jpg" alt="目土小屋。袋の中にスコップが入っているのでそのまま使えます" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
             </figure>
             
-            <p>ゴルフシューズはもちろん、スニーカーでの利用もOK。 練習後にはコンプレッサーで汚れを落とせるのも嬉しいポイント。休憩用のベンチも設置されています。</p>
+            <p>ゴルフシューズはもちろん、スニーカーでの利用もOK。</p>
+            <p> 練習後にはコンプレッサーで汚れを落とせるのも嬉しいポイント。休憩用のベンチも設置されています。</p>
             
             <h3 class="text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3">【気分転換にも最適「パター練習コーナー」】</h3>
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/13.png" alt="2Fオープンスペースにあるパター練習用のミニグリーン" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
             </figure>
 
-            <p>2階ホールには、パターマット2種類とフラットなミニグリーン（約2m×1m）も。 本格的なパター練習には少し物足りないかもしれませんが、打席練習の合間の気分転換や、初心者の方がパットの感覚を掴むには最適です。</p>
+            <p>2階ホールには、パターマット2種類とフラットなミニグリーン（約2m×1m）も。</p>
+            <p>本格的なパター練習には少し物足りないかもしれませんが、打席練習の合間の気分転換や、初心者の方がパットの感覚を掴むには最適です。</p>
             
+
+           {/* ▼ 改善版：忖度なし！3つの注意点（カード型スッキリ版） ▼ */}
+            <h2 id="demerit" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
+                忖度なし！行く前に知っておきたい3つの注意点（デメリット）
+            </h2>
+            <p>
+                コスパも接客も最高なさくらゴルフ倶楽部ですが、初めて行く方が戸惑わないよう、通い詰めている私だからこそ感じる正直な注意点も3つお伝えしておきます。
+            </p>
+
+            <div class="not-prose space-y-4 my-6">
+                {/* 注意点1 */}
+                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 md:p-5">
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                        注意点 1
+                    </span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 mt-0 mb-2 leading-snug">
+                        通りから曲がるポイントが分かりにくい
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed m-0">
+                        施設自体は分かりやすいのですが、手前の通りから曲がる場所が少し見落としやすいです。看板は出ているものの、<strong>特に夜間はうっかり通り過ぎてしまうことも多い</strong>ので、初めて行く時はGoogleマップのナビを頼りにするのが安心です。
+                    </p>
+                </div>
+
+                {/* 注意点2 */}
+                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 md:p-5">
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                        注意点 2
+                    </span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 mt-0 mb-2 leading-snug">
+                        設備やマットは「最新ピカピカ」ではない
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed m-0">
+                        トップトレーサーなどの最新弾道測定器はなく、打席マットも場所によっては少し使用感があります。最新機器で細かく分析したい人よりは、<strong>コスパ良く実戦的な練習量をこなしたい人向け</strong>の練習場です。
+                    </p>
+                </div>
+
+                {/* 注意点3 */}
+                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 md:p-5">
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                        注意点 3
+                    </span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 mt-0 mb-2 leading-snug">
+                        9時・22時にプリカが一度出てくる
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed m-0">
+                        早朝・深夜の料金切り替えタイミングになるため、<strong>9時ちょうど・22時ちょうどに打席からプリペイドカードが自動で排出されます。</strong>初めてだと「故障！？」と焦りますが、正常な仕様なので安心してくださいね（次の体験談で詳しく書きます！）。
+                    </p>
+                </div>
+            </div>
+            {/* ▲ ここまで ▲ */}
 
             <h2 id="beginner-story" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
                 ゴルフ初心者が安心できる「神対応」！アットホームな接客が最大の魅力
@@ -512,10 +881,89 @@ const comparisonArticles = [
             <figure class="my-6">
                  <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/IMG_6639.jpg" alt="さくらゴルフ倶楽部のメンバーズカード" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
             </figure>
-            <p>私がまだゴルフを始めたばかりの頃。 ある日、夜9時頃から練習を始めたのですが、夜10時になった瞬間、突然プリペイドカードが打席から排出されたんです！</p>
-            <p>「え？何？故障！？」とパニックになっていると、たまたま近くを通りかかった店員さんが優しく声をかけてくれました。 「22時からは料金が安くなるので、一度カードが出てくるんですよ。早朝も同じシステムで、朝9時までは入場料不要で単価も安いので、9時になると一度排出されて受付が必要になるんです」と。</p>
-            <p>もう、本当にホッとしました…。 初めて打ちっぱなしに行く時って、専門用語やルールが分からなくて色々不安ですよね。 でも、「さくらゴルフ倶楽部」の店員さんは、こちらから「初めて来ました」と伝えれば、本当に丁寧に（ある意味、お節介なくらい(笑)）教えてくれるので、安心して練習を始められますよ。</p>
+            <p>
+                私がまだゴルフを始めたばかりの頃。ある日、夜9時頃から練習を始めたのですが、<strong>夜10時になった瞬間、突然プリペイドカードが打席から排出された</strong>んです！
+            </p>
+            <p>
+                「え？何？故障！？」とパニックになっていると、たまたま近くを通りかかった店員さんが優しく声をかけてくれました。
+            </p>
+
+            {/* 店員さんのセリフを枠で独立（スマホ最適化） */}
+            <div class="not-prose my-6 bg-green-50/70 border border-green-200 border-l-4 border-l-green-600 rounded-xl p-4 md:p-5">
+                <p class="text-xs font-bold text-green-700 mt-0 mb-2">
+                    💬 店員さんの説明
+                </p>
+                <p class="text-sm text-slate-800 leading-relaxed mt-0 mb-2">
+                    「22時からは料金が安くなるので、一度カードが出てくるんですよ。」
+                </p>
+                <p class="text-sm text-slate-800 leading-relaxed m-0">
+                    「早朝も同じシステムで、朝9時までは入場料不要で単価も安いので、9時になると一度排出されて受付が必要になるんです」
+                </p>
+            </div>
+
+            <p>
+                もう、本当にホッとしました…。
+            </p>
+            <p>
+                初めて打ちっぱなしに行く時って、専門用語やルールが分からなくて色々不安ですよね。
+            </p>
+            <p>
+                でも、「さくらゴルフ倶楽部」の店員さんは、こちらから<strong>「初めて来ました」と伝えれば本当に丁寧に（ある意味、お節介なくらい(笑)）教えてくれる</strong>ので、安心して練習を始められますよ。
+            </p>
             
+
+            <h2 id="conclusion" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
+                【結論】さくらゴルフ倶楽部（東近江）はこんなゴルファーにおすすめ！
+            </h2>
+            <p>東近江市の「さくらゴルフ倶楽部」。 特筆すべきは、やはり女性とジュニアへの圧倒的なホスピタリティ！ そして、実践的なアプローチ練習環境と、何より温かい人の繋がりが感じられる場所だということ。</p>
+            <p>設備は最新鋭ピカピカ！というわけではないかもしれませんが、それを補って余りあるほどの練習のしやすさと居心地の良さがここにはあります。</p>
+
+            <figure class="my-6">
+                 <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/IMG_6081.jpg" alt="1Fエントランス横休憩スペースに設置されているマッサージチェア" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
+                <figcaption class="text-center text-sm text-slate-500 mt-2">マッサージチェアも置いてます笑 自由に使用可能（筆者撮影）</figcaption>
+            </figure>
+
+            {/* ▼ 改善版：おすすめリスト＆締めくくり（スマホ最適化） ▼ */}
+            <div class="not-prose my-6 bg-green-50/70 border border-green-200 rounded-xl p-5 md:p-6">
+                <p class="text-base font-bold text-green-900 mt-0 mb-3">
+                    🎯 特にこんな方には、自信を持っておすすめ！
+                </p>
+                <ul class="list-none p-0 m-0 space-y-2.5 text-sm text-slate-700">
+                    <li class="flex items-start leading-relaxed">
+                        <span class="text-green-600 font-bold mr-2 shrink-0">✔︎</span>
+                        <span>とにかくお得にたくさん練習したい女性・ジュニア</span>
+                    </li>
+                    <li class="flex items-start leading-relaxed">
+                        <span class="text-green-600 font-bold mr-2 shrink-0">✔︎</span>
+                        <span>ゴルフを始めたい、始めたばかりの初心者</span>
+                    </li>
+                    <li class="flex items-start leading-relaxed">
+                        <span class="text-green-600 font-bold mr-2 shrink-0">✔︎</span>
+                        <span>アプローチを徹底的に磨きたい人</span>
+                    </li>
+                    <li class="flex items-start leading-relaxed">
+                        <span class="text-green-600 font-bold mr-2 shrink-0">✔︎</span>
+                        <span>お財布を気にせず、心ゆくまで打ち込みたい人</span>
+                    </li>
+                    <li class="flex items-start leading-relaxed">
+                        <span class="text-green-600 font-bold mr-2 shrink-0">✔︎</span>
+                        <span>フレンドリーな雰囲気でゴルフ仲間を見つけたい人</span>
+                    </li>
+                </ul>
+            </div>
+
+            <p>
+                店員さんとお客さんが和気あいあいとゴルフ談義に花を咲かせている、そんな光景が日常の練習場です。
+            </p>
+            <p>
+                初心者の方も、がっつり練習したい経験者も、「ちょっと気になる…」くらいの人も。<strong>さくらゴルフ倶楽部は、すべてのゴルファーにやさしい練習場</strong>です。
+            </p>
+            <p>
+                気になったあなたは、ぜひ一度その魅力を体験しに足を運んでみてくださいね！
+            </p>
+
+            <NextStepCta rangeName="さくらゴルフ倶楽部" />
+
             <div class="not-prose my-12 space-y-12">
             {
                 category === '体験談' ? (
@@ -533,6 +981,7 @@ const comparisonArticles = [
                 : null
             }
             </div>
+
             <ShareButtons articleUrl={articleUrl} headline={headline} />
             <AuthorProfile />
 
@@ -556,7 +1005,7 @@ const comparisonArticles = [
                                                 <span class="font-bold text-amber-500 mr-2">{parseFloat(rangeData.avgRating).toFixed(1)}</span>
                                                 {Array.from({ length: 5 }).map((_, i) => (
                                                     <svg class={`w-5 h-5 ${i < Math.round(parseFloat(rangeData.avgRating)) ? 'text-amber-400' : 'text-slate-300'}`} fill="currentColor" viewBox="0 0 20 20">
-                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8-2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                                     </svg>
                                                 ))}
                                             </div>
@@ -566,7 +1015,7 @@ const comparisonArticles = [
                                 <tr class="border-b border-slate-200">
                                     <th class="py-3 px-4 bg-slate-50 font-semibold">住所</th>
                                     <td class="py-3 px-4">
-                                        <a href={`http://googleusercontent.com/maps/google.com/0{encodeURIComponent(rangeData.name + " " + rangeData.address)}`} target="_blank" rel="noopener noreferrer" class="text-green-700 hover:underline">
+                                        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rangeData.name + " " + rangeData.address)}`} target="_blank" rel="noopener noreferrer" class="text-green-700 hover:underline">
                                             {rangeData.address}
                                         </a>
                                     </td>
@@ -612,7 +1061,7 @@ const comparisonArticles = [
                 rangeData && (
                     <div class="map-container not-prose my-8 rounded-lg overflow-hidden border">
                         <iframe
-                            src={`http://googleusercontent.com/maps/google.com/1{import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(rangeData.name + " " + rangeData.address)}`}
+                            src={`https://www.google.com/maps/embed/v1/place?key=${import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(rangeData.name + " " + rangeData.address)}`}
                             width="100%"
                             height="450"
                             style="border:0;"
@@ -633,28 +1082,6 @@ const comparisonArticles = [
                     「さくらゴルフ倶楽部」のシガゴル公式レビューページへ
                 </a>
             </p>
-
-            <h2 id="conclusion" class="scroll-mt-24 text-2xl md:text-3xl font-bold text-slate-800 mt-12 mb-4">
-                【結論】さくらゴルフ倶楽部（東近江）はこんなゴルファーにおすすめ！
-            </h2>
-            <p>東近江市の「さくらゴルフ倶楽部」。 特筆すべきは、やはり女性とジュニアへの圧倒的なホスピタリティ！ そして、実践的なアプローチ練習環境と、何より温かい人の繋がりが感じられる場所だということ。</p>
-            <p>設備は最新鋭ピカピカ！というわけではないかもしれませんが、それを補って余りあるほどの練習のしやすさと居心地の良さがここにはあります。</p>
-
-            <figure class="my-6">
-                 <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/sakura_gc/gallery/IMG_6081.jpg" alt="1Fエントランス横休憩スペースに設置されているマッサージチェア" class="w-full h-auto object-cover rounded-lg" loading="lazy" width={1280} height={960} format="webp" quality={80} />
-                <figcaption class="text-center text-sm text-slate-500 mt-2">マッサージチェアも置いてます笑 自由に使用可能（筆者撮影）</figcaption>
-            </figure>
-
-            <p>特にこんな方には、自信を持っておすすめします！</p>
-            <ul class="list-disc list-inside space-y-2 my-4">
-                <li>とにかくお得にたくさん練習したい女性ゴルファーの方！</li>
-                <li>ゴルフを始めたい、または始めたばかりの初心者の方！</li>
-                <li>アプローチショットを徹底的に磨きたい方！</li>
-                <li>財布の中身を気にせず、心ゆくまで打ち込みたい方！</li>
-                <li>フレンドリーな雰囲気で、ゴルフ仲間を見つけたい方！</li>
-            </ul>
-            <p>店員さんとお客さんが和気あいあいとゴルフ談義に花を咲かせている、そんな光景が日常の練習場です。ゴルフ初心者の方も、がっつり練習したい経験者も、そして「ちょっと気になる…」くらいの人にも。 さくらゴルフ倶楽部は、すべてのゴルファーにやさしい練習場です！</p>
-            <p>気になったあなたは、ぜひ一度、その魅力を体験しに足を運んでみてくださいね！</p>
             
         </article>
         </main> {/* ← メイン記事エリアを閉じる */}
@@ -662,7 +1089,6 @@ const comparisonArticles = [
         {/* ▼ 右側のサイドバーを呼び出す ▼ */}
         <Sidebar />
         
-    </div>
     </div>
 </BaseLayout>
 
@@ -705,6 +1131,16 @@ const comparisonArticles = [
             pointer-events: none;
         }
     }
+
+    #article-view article > p {
+        line-height: 1.9;
+        margin-top: 0;
+        margin-bottom: 1.4rem;
+    }
+    #article-view article > ul > li {
+        line-height: 1.85;
+    }
+
 </style>
 
 <script define:vars={{ priceData }}>
