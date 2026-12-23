@@ -8,28 +8,29 @@ import MySlider from '../../../components/MySlider.astro';
 import AuthorProfile from '../../../components/AuthorProfile.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import Sidebar from '../../../components/Sidebar.astro'; 
+import NextStepCta from '../../../components/NextStepCta.astro';
 
 // --- [3] この記事固有の情報 ---
-const title = "「空振りしたら恥ずかしい…」初めての打ちっぱなし完全ガイド｜服装・料金・流れを初心者向けに解説";
-const description = "ゴルフ練習場（打ちっぱなし）初心者の不安をすべて解消！「1人で浮かない？」「服装は？」「何球打つべき？」「最初に借りるクラブは？」といった疑問から、受付の流れ、専門用語、やりがちな失敗談まで、全国の初心者ゴルファーに向けて徹底解説します。";
+const title = "【滋賀】初めての打ちっぱなし完全ガイド｜服装・料金2,000円〜・1人デビューの流れ | シガゴル";
+const description = "「1人で浮かない？」「服装や持ち物は？」「いくら必要？」初めてのゴルフ打ちっぱなし（練習場）の不安をゼロにする完全ガイド！受付の流れ、最初に借りるクラブ（7番アイアン）、やりがちな失敗談まで、滋賀の地元ゴルファーが写真付きで解説します。";
 const category = "お役立ちガイド";
 const pubDate = "2026-05-25"; 
 const pubDateISO = "2026-05-25T10:00:00+09:00"; 
-const updatedDate = null;
-const updatedDateISO = updatedDate ? `${updatedDate}T10:00:00+09:00` : pubDateISO;
+const updatedDate = "2026-12-23";
+const updatedDateISO = updatedDate ? `${updatedDate}T19:00:00+09:00` : pubDateISO;
 
-// ※アイキャッチ画像URL（後で初心者が安心するような画像に差し替えてください）
 const imageUrl = "https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/aikyattiiieieiosakojda.png"; 
 
-const baseUrl = "https://shigolf.com";
+const baseUrl = "https://shigagolf.com";
 const articleUrl = `${baseUrl}/articles/beginner-complete-guide/`; 
-const headline = "「空振りしたら恥ずかしい…」初めての打ちっぱなし完全ガイド";
+const headline = "「空振りしたら恥ずかしい…」滋賀で初めての打ちっぱなし完全ガイド【服装・料金・流れ】";
 
-// --- [4] 関連記事リストの定義 ---
+// --- [4] 関連記事リストの定義（初心者ロードマップで統一） ---
 const comparisonArticles = [
-    { url: '/articles/hikone-beginner-guide/', title: '【彦根・多賀】初心者や女性が行きやすい打ちっぱなし3選', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/hikone-biginner.png' },
-    { url: '/articles/hikone-pricerank/', title: '【彦根・多賀】打ちっぱなし料金比較シミュレーター', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/hikone-price.png' },
-    { url: '/articles/beginner-complete-guide/', title: '初めての打ちっぱなし完全ガイド', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/aikyattiiieieiosakojda.png' },
+    { url: '/articles/uniqlo-golf-wear/', title: 'ユニクロで揃える！初心者におすすめのゴルフウェア選び', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/000198318491348r13.jpg' },
+    { url: '/articles/shiga-short-courses/', title: '【滋賀】初心者におすすめのショートコース完全まとめ', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/01010010002.jpg' },
+    { url: '/articles/short-course-guide/', title: '初めてのショートコース攻略ガイド｜回り方・マナーを解説', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-guide-ogp.jpeg' },
+    { url: '/articles/short-course-belongings/', title: 'ショートコースの持ち物リスト｜手ぶらや最低限の装備は？', img: 'https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/image_archive/gallery/short-course-list.jpeg' },
 ];
 
 // --- [5] JSON-LD構造化データ ---
@@ -68,14 +69,27 @@ const jsonLd = {
             </a>        
         <article class="prose lg:prose-xl max-w-none">
             
-            <header>
+           <header>
                 <h1 class="text-3xl md:text-4xl font-bold text-slate-800 leading-tight">{headline}</h1>
-                <p class="text-sm text-slate-500 mt-2 mb-6">公開日：{pubDate}</p>
+                <div class="text-sm text-slate-500 mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <span>公開日：{pubDate}</span>
+                    {updatedDate && (
+                        <span class="flex items-center gap-1 text-slate-600 font-semibold bg-slate-100 px-2 py-1 rounded">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            更新日：{updatedDate}
+                        </span>
+                    )}
+                </div>
+                <p class="text-xs text-slate-400 mt-2 mb-6">
+                    ※本記事にはアフィリエイト広告が含まれます。
+                </p>
                 
                 <figure class="m-0 mb-8 flex justify-center bg-slate-50 rounded-lg overflow-hidden">
                     <Image 
                         src={imageUrl} 
-                        alt="初めての打ちっぱなし完全ガイド" 
+                        alt="滋賀で初めての打ちっぱなし完全ガイド" 
                         class="max-w-full w-auto h-auto max-h-[500px] object-contain" 
                         inferSize={true}
                         format="webp" 
@@ -91,11 +105,16 @@ const jsonLd = {
                 「受付で何て言えばいいか分からないし、ゴルフ用語も意味不明…」
             </p>
             <p>
-                初めてゴルフの打ちっぱなし（練習場）に行く前って、めちゃくちゃ怖いですよね。私も最初は、謎のプレッシャーに押しつぶされそうになりながら、駐車場の車の中でしばらくフリーズしていました（笑）。
+                初めてゴルフの打ちっぱなし（練習場）に行く前って、めちゃくちゃ怖いですよね。
             </p>
             <p>
-                でも安心してください！この記事は、そんな<strong>「ゴルフ練習場初心者の恐怖心」を完全に消し去るためのガイド</strong>です。<br>
-                服装マナーが厳しいのはゴルフ場（コース）であって、練習場はかなり自由です。何円必要なのか、何を持っていけばいいのか。初心者が絶対につまずくポイントや、私が実際にやらかした失敗談も交えながら、全国どこでも通用する当日の流れをゼロから解説します！
+                私も最初は謎のプレッシャーに押しつぶされそうになりながら、駐車場の車の中でしばらくフリーズしていました（笑）。
+            </p>
+            <p>
+                でも安心してください！服装マナーが厳しいのはゴルフ場（コース）であって、<strong>練習場はかなり自由</strong>です。
+            </p>
+            <p>
+                この記事では、何円必要か・何を持っていけばいいか・最初に借りるクラブは何かまで、私が実際にやらかした失敗談も交えてゼロから解説します！（※写真は滋賀県の練習場ですが、基本の流れは全国どこでも同じです）
             </p>
 
             <div class="toc-container bg-slate-50 p-6 rounded-lg border border-slate-200 my-8 not-prose">
@@ -115,27 +134,51 @@ const jsonLd = {
             
             <p>まずは、皆さんが抱えている不安をすべてぶっ壊す「結論」からお伝えします。</p>
 
-            <div class="bg-blue-50 p-6 rounded-xl border border-blue-200 my-6 not-prose">
-                <ul class="space-y-3 font-bold text-slate-700 text-lg">
-                    <li class="flex items-start"><span class="text-blue-600 mr-2">✅</span> 服装マナーが厳しいのはコースだけ！ジャージで全然OK！</li>
-                    <li class="flex items-start"><span class="text-blue-600 mr-2">✅</span> 空振りしても、ダフっても誰も気にしない！</li>
-                    <li class="flex items-start"><span class="text-blue-600 mr-2">✅</span> お客さんの大半は「1人客」！</li>
-                    <li class="flex items-start"><span class="text-blue-600 mr-2">✅</span> プリカに2,000円分チャージすれば十分遊べる！</li>
-                    <li class="flex items-start"><span class="text-blue-600 mr-2">✅</span> 50球打てば腕がパンパン。しんどくなったら帰ってOK！</li>
+           {/* ▼ 改善版：結論ボックス（スマホ最適化・メリハリ重視） ▼ */}
+            <div class="not-prose bg-blue-50/70 border-2 border-blue-200 rounded-xl p-4 md:p-6 my-6 shadow-sm">
+                <p class="text-sm md:text-base font-bold text-blue-900 mt-0 mb-3.5 pb-2 border-b border-blue-200 flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>初めての打ちっぱなし「5つの結論」</span>
+                </p>
+                <ul class="list-none p-0 m-0 space-y-3 text-sm md:text-base text-slate-700">
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold shrink-0">✓</span>
+                        <span><strong class="text-slate-900">服装は自由：</strong>ジャージやスニーカーでOK（厳しいのはコースだけ）</span>
+                    </li>
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold shrink-0">✓</span>
+                        <span><strong class="text-slate-900">ミスは気にしない：</strong>空振りもダフりも、誰も見ていません</span>
+                    </li>
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold shrink-0">✓</span>
+                        <span><strong class="text-slate-900">1人客が普通：</strong>練習場のお客さんの大半は「おひとり様」</span>
+                    </li>
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold shrink-0">✓</span>
+                        <span><strong class="text-slate-900">予算は2,000円〜：</strong>プリカに2,000円チャージすれば十分遊べる</span>
+                    </li>
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold shrink-0">✓</span>
+                        <span><strong class="text-slate-900">50球で十分：</strong>腕がパンパンになるので、しんどくなったら帰ってOK</span>
+                    </li>
                 </ul>
             </div>
+            {/* ▲ ここまで ▲ */}
             
-            <p>ゴルフ練習場はあくまで「練習する場所」です。バッティングセンターやボウリング場に行くのと同じくらい、気軽な気持ちで行って全く問題ありません。</p>
+            <p>ゴルフ練習場はあくまで「練習する場所」です。</p>
+            <p>バッティングセンターやボウリング場に行くのと同じくらい、気軽な気持ちで行って全く問題ありません。</p>
 
             <h2 id="solo" class="text-2xl md:text-3xl font-bold text-slate-800 mt-16 mb-6 border-b-2 border-green-500 pb-2">② 「1人で行って変じゃない？」空振りは恥ずかしい？</h2>
             
             <p>
-                「打ちっぱなし 一人」で検索する方が非常に多いのですが、<strong>全く変じゃありません。むしろ打ちっぱなしは1人客がデフォルトです。</strong>女性1人で来ている方もたくさんいます。
+                「打ちっぱなし 一人」で検索する方が非常に多いのですが、<strong>全く変じゃありません。</strong>
+                <p><strong>むしろ打ちっぱなしは1人客がデフォルトです。</strong>女性1人で来ている方もたくさんいます。
             </p>
 
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">空振りは気にしなくてOK！ただし「危ない球」には注意</h3>
             <p>
-                「空振りしたら隣の人に笑われるんじゃないか…」と自意識過剰になってしまいますよね。でも安心してください。<strong>ゴルフをしている人は、自分のスイングのことで頭がいっぱいで、他人のことなんて1ミリも見ていません。</strong>
+                「空振りしたら隣の人に笑われるんじゃないか…」と自意識過剰になってしまいますよね。</p>
+                <p></p>でも安心してください。<strong>ゴルフをしている人は、自分のスイングのことで頭がいっぱいで、他人のことなんて1ミリも見ていません。</strong>
             </p>
             <p>
                 あなたが10回連続で空振りしようが、地面を叩いてしまおうが、ボールじゃなくてティーだけが飛んでいこうが、誰も気にしません。堂々と空振りしてください！
@@ -143,7 +186,9 @@ const jsonLd = {
             <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500 my-6 not-prose">
                 <p class="font-bold text-red-800 mb-2 mt-0">⚠️ ただし「すごい音」が出た時だけは注意</p>
                 <p class="text-sm text-slate-700 m-0 leading-relaxed">
-                    「何をしても誰も見ていない」というのは少し嘘になります。打ち損じて<strong>ボールが真上の屋根にカーン！とぶつかったり、真後ろの通路に飛んでいったりすると、危険なのですごい音と共に全員が振り向きます（笑）。</strong>もしやってしまったら、恥ずかしがらずに「すみません！」と周りに軽く会釈して謝るのがリアルなマナーです。
+                    「何をしても誰も見ていない」というのは少し嘘になります。打ち損じて<strong>ボールが真上の屋根にカーン！とぶつかったり、真後ろの通路に飛んでいったりすると、危険なのですごい音と共に全員が振り向きます（笑）。</strong></p>
+                                    <p class="text-sm text-slate-700 m-0 leading-relaxed">
+もしやってしまったら、恥ずかしがらずに「すみません！」と周りに軽く会釈して謝るのがリアルなマナーです。
                 </p>
             </div>
 
@@ -160,8 +205,8 @@ const jsonLd = {
                 また、長いネイルはグリップ（持ち手）を握りにくく、折れてしまう危険があるので注意してください。
             </p>
 
-            <div class="bg-slate-800 text-white p-6 rounded-xl border border-slate-700 my-8 shadow-lg">
-    <h3 class="text-xl font-bold text-amber-400 mt-0 mb-4 flex items-center">
+<div class="not-prose bg-slate-800 text-white p-5 md:p-6 rounded-xl border border-slate-700 my-8 shadow-lg">
+        <h3 class="text-xl font-bold text-amber-400 mt-0 mb-4 flex items-center">
         📝 コラム：コーチに聞いた「あえてサンダル」の意外な練習法
     </h3>
     <p class="text-sm text-slate-200 mb-4 leading-relaxed">
@@ -179,41 +224,77 @@ const jsonLd = {
 
             <h2 id="time" class="text-2xl md:text-3xl font-bold text-slate-800 mt-16 mb-6 border-b-2 border-green-500 pb-2">④ 狙い目！初心者におすすめの時間帯</h2>
             
-            <p>「上手い人に見られたくない」「女性1人だから不安」という方にとって、行く時間帯は超重要です。以下の表を参考に、空いている時間を狙いましょう！</p>
-
+            <p>「上手い人に見られたくない」</p>
+            <p>「女性1人だから不安」</p>
+            <p>という方にとって、行く時間帯は超重要です。</p>
+            <p>以下の表を参考に、空いている時間を狙いましょう！</p>
+</p>
             <figure class="my-6">
                 <Image src="https://storage.googleapis.com/shigagolf-e31e6.firebasestorage.app/practice_ranges/365_hikone/gallery/IMG_7723.png" alt="平日午後の空いている打席風景" class="rounded-lg shadow-md w-full h-auto object-cover" width={800} height={450} format="webp" loading="lazy" />
                 <figcaption class="text-center text-xs text-slate-500 mt-2">平日午後の練習場。人が少なく、女性1人でも周りを気にせずのびのび打てます。</figcaption>
             </figure>
 
-            <div class="not-prose overflow-x-auto border border-slate-300 rounded-lg shadow-sm bg-white mb-8">
-                <table class="w-full text-sm text-left border-collapse min-w-[500px]">
-                    <thead class="bg-slate-100 border-b-2 border-slate-300">
+            {/* ▼ ステップ3改善：時間帯テーブル（スマホ横スクロールなし） ▼ */}
+            <div class="not-prose my-6 overflow-hidden border border-slate-200 rounded-xl shadow-sm bg-white">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
                         <tr>
-                            <th class="py-3 px-4 font-bold text-slate-800">時間帯</th>
-                            <th class="py-3 px-4 font-bold text-slate-800">混雑度・特徴</th>
+                            <th class="py-3 px-3 font-bold w-[34%]">時間帯</th>
+                            <th class="py-3 px-3 font-bold">混雑度・特徴</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200">
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-4 px-4 font-bold text-green-700">平日 午後（13:00〜16:00）</td>
-                            <td class="py-4 px-4 text-slate-700"><span class="font-bold text-blue-600">◎ 超おすすめ。</span>かなり空いており、自分のペースで練習できます。女性1人ならここが一番安心！</td>
+                    <tbody class="divide-y divide-slate-200 text-slate-700">
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-bold text-green-700 align-top leading-snug">
+                                平日 午後
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">13:00〜16:00</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded mb-1.5">◎ 超おすすめ</span>
+                                <p class="m-0 text-xs md:text-sm leading-relaxed">
+                                    かなり空いており、自分のペースで練習できます。女性1人ならここが一番安心！
+                                </p>
+                            </td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-4 px-4 font-bold text-slate-800">平日 午前（10:00〜12:00）</td>
-                            <td class="py-4 px-4 text-slate-700"><span class="font-bold text-amber-600">△ レッスンに注意。</span>空いていますが、スクールやレッスンが行われていることが多く、「自分も勧誘されるかも？」と気負ってしまう人は避けた方が無難です。</td>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-bold text-slate-800 align-top leading-snug">
+                                平日 午前
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">10:00〜12:00</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded mb-1.5">△ レッスンに注意</span>
+                                <p class="m-0 text-xs md:text-sm leading-relaxed">
+                                    空いていますがスクール開催が多く、「勧誘されるかも？」と気負う人は避けた方が無難です。
+                                </p>
+                            </td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-4 px-4 font-bold text-slate-800">平日 夜（18:00〜21:00）</td>
-                            <td class="py-4 px-4 text-slate-700"><span class="font-bold text-amber-600">△ 注意。</span>仕事終わりのゴルファーで混雑します。上級者も多め。</td>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-bold text-slate-800 align-top leading-snug">
+                                平日 夜
+                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">18:00〜21:00</span>
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded mb-1.5">△ やや混雑</span>
+                                <p class="m-0 text-xs md:text-sm leading-relaxed">
+                                    仕事終わりのゴルファーで混雑します。上級者も多め。
+                                </p>
+                            </td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-4 px-4 font-bold text-slate-800">土日 昼間</td>
-                            <td class="py-4 px-4 text-slate-700"><span class="font-bold text-red-600">× 避けるべき。</span>激混みで、打席が空くのを待つ必要があります。</td>
+                        <tr>
+                            <th class="py-3.5 px-3 bg-slate-50/80 font-bold text-slate-800 align-top leading-snug">
+                                土日 昼間
+                            </th>
+                            <td class="py-3.5 px-3">
+                                <span class="inline-block bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded mb-1.5">× 避けるべき</span>
+                                <p class="m-0 text-xs md:text-sm leading-relaxed">
+                                    激混みで、打席が空くのを待つ必要があります。
+                                </p>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            {/* ▲ ここまで ▲ */}
 
             <h2 id="money" class="text-2xl md:text-3xl font-bold text-slate-800 mt-16 mb-6 border-b-2 border-green-500 pb-2">⑤ 最初はいくら必要？何を持っていくべき？</h2>
 
@@ -225,16 +306,49 @@ const jsonLd = {
                 ボール代は1球あたり5円〜10円程度、入場料が200円〜300円。<strong>最初に2,000円分のカードを買えば、初心者には十分すぎるほど遊べます。</strong>
             </p>
 
-            <div class="bg-blue-50 p-5 rounded-lg border-2 border-blue-200 my-6 not-prose">
-    <p class="font-bold text-blue-900 text-lg mb-2 mt-0 flex items-center">
-        <span class="mr-2">🔎</span> 行く場所が決まったら「初回最低料金」をチェック！
-    </p>
-    <p class="text-sm text-slate-700 mb-0 leading-relaxed">
-        「ICカード発行料（200円〜300円）」や「最低チャージ額（1,000円〜）」など、実は施設によって最初にかかる費用は細かく異なります。<br>
-        <strong>シガゴルの各施設の「詳細ページ」には、すべて『初回にかかる最低料金』を明記しています！</strong><br>
-        自宅や職場から通いやすい練習場を見つけたら、ぜひ行く前に詳細ページでお財布の準備を確認してみてくださいね。
-    </p>
-</div>
+           {/* ▼ ステップ2改造：練習場マップ＆初心者向け施設への送客ハブ ▼ */}
+            <div class="bg-blue-50/80 p-5 md:p-6 rounded-xl border-2 border-blue-200 my-8 not-prose shadow-sm">
+                <p class="font-bold text-blue-900 text-base md:text-lg mb-2 mt-0">
+                    🔎 行く場所が決まったら「初回最低料金」をチェック！
+                </p>
+                <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+                    「ICカード発行料（200〜300円）」や「最低チャージ額（1,000円〜）」など、最初にかかる費用は施設によって細かく異なります。<br>
+                    <strong>シガゴルの各施設ページには『初回にかかる最低料金』を明記している</strong>ので、まずは近くの練習場を探して確認してみてください。
+                </p>
+
+                {/* メインボタン：滋賀全域の読者向け */}
+                <a href="/map/" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base py-3.5 px-4 rounded-lg shadow transition-colors mb-5">
+                    🗺️ 地図から近くの滋賀のゴルフ練習場を探す ＞
+                </a>
+
+                {/* サブ導線：どこに行けばいいか迷う初心者向け */}
+                <div class="bg-white rounded-lg border border-blue-200 p-4">
+                    <p class="text-xs font-bold text-slate-500 mt-0 mb-2.5">
+                        「どこがいいか分からない…」という初心者におすすめの記事
+                    </p>
+                    <ul class="list-none p-0 m-0 space-y-2.5 text-sm">
+                        <li>
+                            <a href="/articles/sakura-gc-review/" class="text-green-700 font-bold hover:underline flex items-start leading-snug">
+                                <span class="mr-1.5 shrink-0">👉</span>
+                                <span>【東近江】仕切り付きの初心者優先打席あり！さくらゴルフ倶楽部</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/articles/hikone-biginner-guide/" class="text-green-700 font-bold hover:underline flex items-start leading-snug">
+                                <span class="mr-1.5 shrink-0">👉</span>
+                                <span>【彦根・多賀】初心者や女性が行きやすい打ちっぱなし3選</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/articles/comparison/omi-lesson/" class="text-green-700 font-bold hover:underline flex items-start leading-snug">
+                                <span class="mr-1.5 shrink-0">👉</span>
+                                <span>【近江八幡・東近江】独学が不安なら！初心者向けレッスン比較4選</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {/* ▲ ここまで ▲ */}
 
             <div class="bg-red-50 p-5 rounded-lg border-l-4 border-red-500 my-6 not-prose">
                 <h3 class="font-bold text-red-800 text-lg mb-2 mt-0">⚠️ 超重要な注意点：練習場は「現金必須」が多い！</h3>
@@ -249,23 +363,28 @@ const jsonLd = {
                 衛生面の問題からレンタル不可（販売のみ）の場所がほとんどで、現地で買うと割高です。
             </p>
 
-            <div class="not-prose bg-white p-5 rounded-lg border-2 border-slate-200 my-6 shadow-sm">
-                <p class="font-bold text-slate-800 text-lg mb-2 mt-0 flex items-center">
-                    <span class="text-2xl mr-2">🧤</span> 私がずっと愛用している最強グローブ
-                </p>
-                <p class="text-sm text-slate-700 mb-4 leading-relaxed">
-                    私がゴルフを始めた時に勧められて買ったのが、<strong>フットジョイ（FJ）の「ナノロックツアー」</strong>です。30度以下のぬるま湯で手洗いしても全然破れず、圧倒的に長持ちします。長期的に見れば一番コスパが良かったです。
-                </p>
-                <div class="text-center">
-                    <a href="https://a.r10.to/hgADIP" target="_blank" rel="noopener sponsored" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-sm md:text-base py-3 px-6 rounded-full shadow transition-transform transform hover:scale-105">
-                        👉 【コスパ最強】初心者におすすめ！楽天で「フットジョイ グローブ（送料無料）」の最安値をチェックする ＞
-                    </a>
-                </div>
-            </div>
+           <div class="not-prose bg-white p-5 rounded-xl border-2 border-slate-200 my-6 shadow-sm">
+    <p class="font-bold text-slate-800 text-base md:text-lg mb-2 mt-0 flex items-center">
+        <span class="text-xl mr-2 shrink-0">🧤</span>
+        <span>私が愛用している最強グローブ</span>
+    </p>
+    <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+        私がゴルフを始めた時に勧められて買ったのが、<strong>フットジョイ（FJ）の「ナノロックツアー」</strong>です。30度以下のぬるま湯で手洗いしても全然破れず、圧倒的に長持ちします。長期的に見れば一番コスパが良かったです。
+    </p>
+    <div class="text-center">
+        <p class="text-xs font-bold text-red-600 mb-1.5 mt-0">
+            ＼ コスパ最強・送料無料 ／
+        </p>
+        <a href="https://a.r10.to/hgADIP" target="_blank" rel="noopener sponsored" class="inline-block w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-bold text-sm md:text-base py-3.5 px-6 rounded-xl shadow transition-colors">
+            楽天で「フットジョイ グローブ」の最安値を見る
+        </a>
+    </div>
+</div>
 
             <h2 id="flow" class="text-2xl md:text-3xl font-bold text-slate-800 mt-16 mb-6 border-b-2 border-green-500 pb-2">⑥ 写真でわかる！当日の流れと「最初に借りるクラブ」</h2>
             
-            <p>初心者が一番怖いのは「次に何をすればいいか分からない」ことですよね。実際の写真と一緒に、到着から帰るまでの流れを完全シミュレーションします。</p>
+            <p>初心者が一番怖いのは「次に何をすればいいか分からない」ことですよね。</p>
+            <p>実際の写真と一緒に、到着から帰るまでの流れを完全シミュレーションします。</p>
             <p class="text-sm text-slate-500 mb-8 font-bold border-l-4 border-slate-400 pl-3">
     ※使用している写真は筆者がよく行く滋賀県の施設ですが、基本的なシステムや流れは「全国どこの練習場でも同じ」です！安心してシミュレーションしてくださいね。
 </p>
@@ -373,93 +492,102 @@ const jsonLd = {
             
             <p>最後に、練習場で必ず経験する「あるある」と、よく聞く専門用語をご紹介します。これを知っておけば恥ずかしくありません！</p>
 
+            {/* ▼ ステップ3改善：初心者あるある5選＆用語集 ▼ */}
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">初心者あるある5選</h3>
-            <ul class="space-y-3 mb-8">
-                <li><strong>① 何度も激しく空振りする：</strong> 大丈夫です。風を切る音を楽しみましょう。</li>
-                <li><strong>② ボールに当たらず、ゴムティーだけがパコン！と鳴る：</strong> これもゴルフの通過儀礼です。誰も気にしません。</li>
-                <li><strong>③ いきなりドライバーを振って腰を痛める：</strong> 一番長いクラブは体に負担がかかります。短いクラブから！</li>
-                <li><strong>④ 手にマメができて破れる：</strong> 強く握りすぎ（力みすぎ）の証拠です。絆創膏を持っておくと安心です。</li>
-                <li><strong>⑤ 隣の人が上手すぎて萎える：</strong> 練習場にはプロ級の常連が必ず1人はいます。気にせず自分のスイングに集中しましょう。</li>
-            </ul>
+            <div class="not-prose bg-slate-50 border border-slate-200 rounded-xl divide-y divide-slate-200 my-6">
+                <div class="p-4">
+                    <p class="font-bold text-slate-800 text-sm md:text-base m-0 mb-1">① 何度も激しく空振りする</p>
+                    <p class="text-xs md:text-sm text-slate-600 m-0 leading-relaxed">大丈夫です。まずは風を切る音を楽しみましょう。</p>
+                </div>
+                <div class="p-4">
+                    <p class="font-bold text-slate-800 text-sm md:text-base m-0 mb-1">② ボールに当たらず、ゴムティーだけが「パコン！」と鳴る</p>
+                    <p class="text-xs md:text-sm text-slate-600 m-0 leading-relaxed">これもゴルフの通過儀礼です。誰も気にしません。</p>
+                </div>
+                <div class="p-4">
+                    <p class="font-bold text-slate-800 text-sm md:text-base m-0 mb-1">③ いきなりドライバーを振って腰を痛める</p>
+                    <p class="text-xs md:text-sm text-slate-600 m-0 leading-relaxed">一番長いクラブは体に負担がかかります。最初は短いクラブから！</p>
+                </div>
+                <div class="p-4">
+                    <p class="font-bold text-slate-800 text-sm md:text-base m-0 mb-1">④ 手にマメができて破れる</p>
+                    <p class="text-xs md:text-sm text-slate-600 m-0 leading-relaxed">強く握りすぎ（力みすぎ）の証拠です。絆創膏を持っておくと安心です。</p>
+                </div>
+                <div class="p-4">
+                    <p class="font-bold text-slate-800 text-sm md:text-base m-0 mb-1">⑤ 隣の人が上手すぎて萎える</p>
+                    <p class="text-xs md:text-sm text-slate-600 m-0 leading-relaxed">練習場にはプロ級の常連が必ず1人はいます。気にせず自分のスイングに集中しましょう。</p>
+                </div>
+            </div>
 
-            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">これだけ覚えればOK！初心者用語集</h3>
-            <div class="not-prose overflow-x-auto border border-slate-300 rounded-lg shadow-sm bg-white mb-8">
-                <table class="w-full text-sm text-left border-collapse min-w-[400px]">
-                    <thead class="bg-slate-100 border-b-2 border-slate-300">
+<h3 class="text-lg md:text-xl font-bold text-slate-800 mt-10 mb-4">これだけ覚えればOK！初心者用語集</h3>
+            <div class="not-prose my-6 overflow-hidden border border-slate-200 rounded-xl shadow-sm bg-white">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
                         <tr>
-                            <th class="py-3 px-4 font-bold text-slate-800 w-1/3">用語</th>
-                            <th class="py-3 px-4 font-bold text-slate-800 w-2/3">意味</th>
+                            <th class="py-3 px-3 font-bold w-[34%]">用語</th>
+                            <th class="py-3 px-3 font-bold">意味</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200">
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-3 px-4 font-bold text-green-700">ダフる</td>
-                            <td class="py-3 px-4 text-slate-700">ボールより手前の地面を叩いてしまうこと。（ドンッ！と重い音がします）</td>
+                    <tbody class="divide-y divide-slate-200 text-slate-700">
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-bold text-green-700 text-xs md:text-sm whitespace-nowrap align-top">ダフる</th>
+                            <td class="py-3 px-3 text-xs md:text-sm leading-relaxed">ボールより手前の地面を叩いてしまうこと（ドンッ！と重い音がします）。</td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-3 px-4 font-bold text-green-700">トップする</td>
-                            <td class="py-3 px-4 text-slate-700">ボールの上半分を叩いてしまい、ゴロになること。</td>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-bold text-green-700 text-xs md:text-sm whitespace-nowrap align-top">トップする</th>
+                            <td class="py-3 px-3 text-xs md:text-sm leading-relaxed">ボールの上半分を叩いてしまい、ゴロになること。</td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-3 px-4 font-bold text-green-700">シャンク</td>
-                            <td class="py-3 px-4 text-slate-700">クラブの根元に当たり、ボールが急激に右（真横）に飛んでいくこと。</td>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-bold text-green-700 text-xs md:text-sm whitespace-nowrap align-top">シャンク</th>
+                            <td class="py-3 px-3 text-xs md:text-sm leading-relaxed">クラブの根元に当たり、ボールが急激に右（真横）へ飛んでいくこと。</td>
                         </tr>
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-3 px-4 font-bold text-green-700">ナイスショット</td>
-                            <td class="py-3 px-4 text-slate-700">芯を捉えた最高の一打！</td>
+                        <tr>
+                            <th class="py-3 px-3 bg-slate-50/80 font-bold text-green-700 text-xs md:text-sm whitespace-nowrap align-top">ナイスショット</th>
+                            <td class="py-3 px-3 text-xs md:text-sm leading-relaxed">芯を捉えた最高の一打！</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            {/* ▲ ここまで ▲ */}
 
             <hr class="my-12 border-slate-200" />
 
-            <h3 class="text-2xl font-bold text-slate-800 text-center mb-6">さあ、まずは1球打ちに行きましょう！</h3>
+<h3 class="text-xl md:text-2xl font-bold text-slate-800 text-center mb-5 leading-snug">
+    さあ、まずは<br class="md:hidden" />1球打ちに行きましょう！
+</h3>
             <p>
-                行く前は色々と考えて不安になりますが、いざ打席に立って思い切りクラブを振ってみると、ボールに当たらなくても意外とスカッとするものです。この記事を読んだあなたが、少しでも肩の力を抜いて「打ちっぱなしデビュー」を果たせることを応援しています！
+                行く前は色々と考えて不安になりますが、いざ打席に立って思い切りクラブを振ってみると、ボールに当たらなくても意外とスカッとするものです。
+            </p>
+            <p>
+                この記事を読んだあなたが、少しでも肩の力を抜いて「打ちっぱなしデビュー」を果たせることを応援しています！
             </p>
 
-            <div class="not-prose bg-slate-50 p-6 rounded-xl border border-slate-200 my-8">
-                <p class="font-bold text-slate-800 mb-2 mt-0">⛳️ 練習にハマったら、自分のクラブを安く手に入れよう</p>
-                <p class="text-sm text-slate-700 mb-4 leading-relaxed">
-                    いきなり新品のフルセットを買う必要はありません。初心者のうちは、ネットで買える数万円の「中古のハーフセット（キャディバッグ付き）」で全く問題なく上達できます！
+            {/* 1. 中古ゴルフセットCTA（実体験ベース） */}
+            <div class="not-prose bg-slate-50 p-5 md:p-6 rounded-xl border border-slate-200 border-l-4 border-l-blue-600 my-8 shadow-sm">
+                <p class="font-bold text-slate-800 text-base mb-2 mt-0">
+                    ⛳️ 練習にハマったら、自分のクラブを安く手に入れよう
                 </p>
-                <div class="text-center">
-                    <a href="https://a.r10.to/hPJI4J" target="_blank" rel="noopener sponsored" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base py-3 px-6 rounded-lg shadow transition-colors">
-                        楽天で「初心者向けの中古ゴルフセット」を探す ▶︎
+                <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+                    いきなり新品のフルセットを買う必要はありません。私も最初は頂き物や中古クラブからスタートしました。<br>
+                    初心者のうちは、ネットで買える<strong>数万円の「中古ハーフセット（キャディバッグ付き）」</strong>で全く問題なく上達できますよ！
+                </p>
+                <div class="text-center md:text-left">
+                    <a href="https://a.r10.to/hPJI4J" target="_blank" rel="noopener sponsored" class="inline-block w-full md:w-auto text-center bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base py-3.5 px-6 rounded-xl shadow transition-colors">
+                        👉 楽天で「初心者向け中古ゴルフセット」を探す ＞
                     </a>
                 </div>
             </div>
 
-            <div class="not-prose my-16 p-8 bg-gradient-to-br from-amber-50 to-orange-100 border-2 border-amber-300 rounded-2xl shadow-lg text-center">
-    <div class="inline-block bg-amber-600 text-white font-bold px-4 py-1 rounded-full text-sm mb-4">
-        知らなきゃ大損！ゴルフデビュー応援
-    </div>
-    <h3 class="text-2xl font-black text-amber-900 mt-0 mb-4">【最大6,000円還元】一番お得にゴルフを始める裏ワザ</h3>
-    <p class="text-slate-700 mb-6 leading-relaxed">
-        打ちっぱなしで少し打てるようになったら、やっぱりいつかはコースに出てみたいですよね！<br>
-        実は今、<strong>楽天モバイルユーザーなら楽天GORA（ゴルフ場予約サイト）経由で驚くほど大還元（最大6,000円分）が受けられる神キャンペーン</strong>が実施されています。知らずに始めると数千円の損になってしまう、最も賢いデビュー手順を徹底解説します！
-    </p>
-    <a href="/articles/rakuten-gora-point-guide/" class="inline-flex items-center justify-center w-full md:w-auto px-8 py-4 bg-amber-600 text-white font-bold rounded-xl hover:bg-amber-700 hover:shadow-xl transition-all duration-300 no-underline text-lg">
-        最大6,000円得するゴルフの始め方をチェックする<br/>
-    </a>
-</div>
+           {/* 2. NEXT STEP CTA（GA4計測付き・楽天GORA/コースデビュー/ポイント術を一括集約） */}
+            <NextStepCta
+                articleType="初心者ガイド"
+                actionText="打ちっぱなしで感覚を掴んだら"
+                ctaPosition="記事末"
+                headingText="打ちっぱなしに慣れたら<br>「滋賀のコース」へ！"
+            />
 
-<div class="not-prose my-16 p-8 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-2xl shadow-lg text-center">
-    <div class="inline-block bg-green-600 text-white font-bold px-4 py-1 rounded-full text-sm mb-4">
-        次のステップへ進もう！
-    </div>
-    <h3 class="text-2xl font-black text-green-900 mt-0 mb-4">【失敗談あり】初コースで焦らないための「3つのバッグ」仕分け術</h3>
-    <p class="text-slate-700 mb-6 leading-relaxed">
-        打ちっぱなしで少し打てるようになったら、いよいよ待ちに待ったコースデビューです！<br>
-        でも、ゴルフ場には「持って行くバッグが3つもある」「ロッカールームとカートで荷物を分ける」という独特のルールがあるのを知っていますか？<br>
-        管理人が実際にやってしまった<strong>「ロッカールームで冷や汗をかいた大失敗」</strong>をベースに、恥をかかないジャケットマナーや当日の持ち物リストを徹底解説します！（※写真は滋賀の施設ですが、仕分けルールは全国共通です！）
-    </p>
-    <a href="/articles/beginner-guide/" class="inline-flex items-center justify-center w-full md:w-auto px-8 py-4 bg-green-700 text-white font-bold rounded-xl hover:bg-green-800 hover:shadow-xl transition-all duration-300 no-underline text-lg">
-        コースデビュー完全準備ガイドを読む ＞
-    </a>
-</div>
-
+            {/* 4. 関連記事スライダー（初心者ロードマップ） */}
+            <div class="not-prose my-12">
+                <MySlider articles={comparisonArticles} title="あわせて読みたい「初心者ステップアップ記事」" />
+            </div>
             <AuthorProfile />
             <ShareButtons articleUrl={articleUrl} headline={headline} />
             
@@ -470,3 +598,10 @@ const jsonLd = {
         <Sidebar />
     </div>
 </BaseLayout>
+
+<style>
+  article.prose > p {
+    margin-bottom: 1.5rem;
+    line-height: 1.85;
+  }
+</style>

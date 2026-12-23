@@ -52,8 +52,8 @@ const baseLabel = [
             NEXT STEP
         </span>
         <h3 class="text-lg sm:text-xl font-bold text-slate-800 m-0 leading-snug whitespace-normal">
-            {headingText ? (
-                <span>⛳ {headingText}</span>
+         {headingText ? (
+                <span>⛳ <Fragment set:html={headingText} /></span>
             ) : (
                 <>⛳ <span class="inline-block">練習の成果を</span><span class="inline-block">「滋賀のコース」で試そう！</span></>
             )}
@@ -73,7 +73,7 @@ const baseLabel = [
             data-ga-event="click_gora"
             data-ga-label={`${baseLabel}_楽天GORA`}
         >
-            楽天GORAで滋賀のコースを探す →
+            楽天GORAで滋賀のコースを探す
         </a>
         <a
             href="/courses/"
