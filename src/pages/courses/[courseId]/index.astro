@@ -50,6 +50,17 @@ function getPublicUrl(originalUrl) {
   }
   return `${path}?alt=media`;
 }
+// 英語スラッグや「コース写真 01」だけのdescriptionを、日本語コース名入りのaltへ自動変換
+function buildCourseImageAlt(rawDesc, courseName, index) {
+  const fallback = `${courseName}のコース写真 ${index + 1}`;
+  if (!rawDesc || typeof rawDesc !== "string") return fallback;
+  const trimmed = rawDesc.trim();
+  if (!trimmed) return fallback;
+  const isSlugBulk = /^[a-z0-9_-]+の(コース|ギャラリー)?写真/i.test(trimmed);
+  const isAsciiOnly = /^[a-z0-9_\-\s.]+$/i.test(trimmed);
+  const isGenericOnly = /^(コース|ギャラリー)?写真\s*\d*$/i.test(trimmed);
+  return isSlugBulk || isAsciiOnly || isGenericOnly ? fallback : trimmed;
+}
 
 const mainImageUrl = course.goraImageUrl || (galleryImages[0]?.url ? getPublicUrl(galleryImages[0].url) : "");
 const nearestRange = nearbyRanges[0] || null;
@@ -250,7 +261,7 @@ const ldJson = {
                 {img?.url && (
                   <img
                     src={getPublicUrl(img.url)}
-                    alt={img.description || `${course.name}のコース写真 ${index + 1}`}
+                    alt={buildCourseImageAlt(img.description, course.name, index)}
                     loading="lazy"
                     class="w-full h-full object-contain"
                   />
