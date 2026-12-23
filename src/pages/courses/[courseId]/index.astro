@@ -53,15 +53,58 @@ function getPublicUrl(originalUrl) {
 
 const mainImageUrl = course.goraImageUrl || (galleryImages[0]?.url ? getPublicUrl(galleryImages[0].url) : "");
 const nearestRange = nearbyRanges[0] || null;
+const hasRating = Number(course.rating) > 0;
+const formattedRating = hasRating ? Number(course.rating).toFixed(1) : "";
+const photoCount = galleryImages.length;
 
 const managerReviewUrl = course.managerReviewUrl || course.reviewArticleUrl;
 const medleyUrl = course.medleyUrl;
 
-const pageTitle = `${course.name}のコース写真・周辺練習場・予約情報 | シガゴル`;
-const pageDescription = `${course.name}（${course.address}）のフォトギャラリー、ラウンド前の朝練や反省練習に使える周辺のゴルフ練習場、アクセスマップ、楽天GORA予約情報をまとめました。`;
+// --- CTR重視のタイトル＆ディスクリプション自動生成 ---
+const photoWord = photoCount > 0 ? "写真・" : "";
+
+const pageTitle = managerReviewUrl
+  ? `${course.name}の口コミ・体験レビュー｜${photoWord}アクセス・周辺練習場 | シガゴル`
+  : `${course.name}の口コミ・${photoWord}アクセス｜近くの練習場＆予約情報 | シガゴル`;
+
+const descParts = [];
+if (hasRating) descParts.push(`楽天GORA★${formattedRating}`);
+if (nearestRange) descParts.push(`最寄りの朝練は「${nearestRange.name}」（車約${nearestRange.driveMinutes}分）`);
+if (photoCount > 0) descParts.push(`コース写真${photoCount}枚掲載`);
+const dataSnippet = descParts.length > 0 ? `${descParts.join("／")}。` : "";
+
+const leadLabel = photoCount > 0 ? "口コミ・写真・アクセスまとめ" : "口コミ・アクセス・予約情報まとめ";
+const pageDescription = `${course.name}の${leadLabel}。${dataSnippet}周辺練習場トップ5や近隣コース比較も網羅。所在地：${course.address}`;
+
+// --- JSON-LD構造化データ（GolfCourse） ---
+const pageUrl = `https://shigagolf.com/courses/${course.id}/`;
+const ldJson = {
+  "@context": "https://schema.org",
+  "@type": "GolfCourse",
+  "@id": pageUrl,
+  name: course.name,
+  url: pageUrl,
+  ...(mainImageUrl && { image: mainImageUrl }),
+  ...(course.website && { sameAs: course.website }),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: course.address,
+    addressRegion: "滋賀県",
+    addressCountry: "JP",
+  },
+  ...(course.latitude && course.longitude && {
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: course.latitude,
+      longitude: course.longitude,
+    },
+  }),
+};
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout title={pageTitle} description={pageDescription} ogImage={mainImageUrl}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ldJson)} />
+
   <main class="container mx-auto p-4 md:p-6">
     {/* 一覧へ戻るリンク */}
     <div class="mb-4">
@@ -70,96 +113,130 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
       </a>
     </div>
 
-    <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+    <div class="bg-white p-5 sm:p-6 md:p-8 rounded-lg shadow-lg">
       {/* ヘッダーセクション */}
       <header>
         {mainImageUrl && (
           <img
             src={mainImageUrl}
-            alt={course.name}
-            class="w-full h-64 md:h-80 object-cover rounded-lg mb-6"
+            alt={`${course.name}のコース風景`}
+            class="w-full h-56 sm:h-64 md:h-80 object-cover rounded-lg mb-5"
+            loading="eager"
+            fetchpriority="high"
           />
         )}
         <div>
-          <p class="text-lg text-green-700 font-semibold">滋賀県のゴルフ場</p>
-          <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mt-1 mb-3">
+          <p class="text-sm sm:text-base text-green-700 font-semibold">滋賀県のゴルフ場</p>
+          <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-1 mb-2 leading-snug">
             {course.name}
           </h1>
-          <p class="text-base text-slate-600 mb-4">📍 {course.address}</p>
+          <p class="text-sm sm:text-base text-slate-600 mb-4">📍 {course.address}</p>
 
-          {/* クイックサマリー（練習場ページのスペック枠と統一） */}
-          <div class="my-6 grid grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden text-center">
-            <div class="bg-white p-4">
-              <p class="text-sm text-slate-500">楽天GORA評価</p>
-              <p class="text-2xl font-bold text-amber-600">
-                {course.rating > 0 ? `★ ${Number(course.rating).toFixed(1)}` : "-"}
+          {/* クイックサマリー */}
+          <div class="my-5 grid grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden text-center">
+            <div class="bg-white p-3.5 sm:p-4">
+              <p class="text-xs sm:text-sm text-slate-500">楽天GORA評価</p>
+              <p class="text-xl sm:text-2xl font-bold text-amber-600 mt-0.5">
+                {hasRating ? `★ ${formattedRating}` : "-"}
               </p>
             </div>
-            <div class="bg-white p-4">
-              <p class="text-sm text-slate-500">最寄りの練習場まで</p>
-              <p class="text-2xl font-bold text-green-700">
+            <div class="bg-white p-3.5 sm:p-4">
+              <p class="text-xs sm:text-sm text-slate-500">最寄りの練習場まで</p>
+              <p class="text-xl sm:text-2xl font-bold text-green-700 mt-0.5">
                 {nearestRange ? `車で約${nearestRange.driveMinutes}分` : "-"}
               </p>
             </div>
           </div>
 
-         <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+          {/* メインアクションボタン */}
+          <div class="flex flex-col sm:flex-row gap-3">
             {course.reserveUrl && (
               <a
                 href={course.reserveUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                class="flex-1 text-center bg-green-700 hover:bg-green-800 text-white font-bold px-8 py-4 rounded-lg shadow-md transition text-base"
+                class="flex-1 flex items-center justify-center bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base"
+                data-ga-event="click_gora"
+                data-ga-label={`ゴルフ場DB_${course.name}_上部ボタン`}
               >
-                楽天GORAで空き枠・料金を見る
+                楽天GORAで空き枠・料金を見る ↗
               </a>
             )}
             {managerReviewUrl && (
               <a
                 href={managerReviewUrl}
-                class="flex-1 flex items-center justify-center gap-x-2 bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-4 rounded-lg shadow-md transition text-base"
+                class="flex-1 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white py-3.5 px-4 sm:px-5 rounded-xl shadow-md hover:shadow-lg transition-all group"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-                管理人のガチ体験レビューを読む！
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0 text-lg">
+                    ✍️
+                  </span>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[11px] font-bold text-amber-100 mb-0.5">
+                      実際に行ってきました！
+                    </span>
+                    <span class="block text-sm sm:text-base font-bold">
+                      管理人の本音レビューを読む
+                    </span>
+                  </div>
+                </div>
+                <span class="text-lg font-bold shrink-0 group-hover:translate-x-1 transition-transform">
+                  →
+                </span>
               </a>
             )}
           </div>
 
-         {medleyUrl && (
-  <div class="mt-3">
-    <a
-      href={medleyUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 hover:text-green-800 hover:underline"
-    >
-      <span>📝 ゴルフメドレー掲載の体験レビュー記事を見る</span>
-    </a>
-  </div>
-)}
-          </div>
+          {medleyUrl && (
+            <div class="mt-3">
+              <a
+                href={medleyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 hover:text-green-800 hover:underline"
+              >
+                <span>📝 ゴルフメドレー掲載の体験レビュー記事を見る ↗</span>
+              </a>
+            </div>
+          )}
+
+          {/* クイックジャンプバー */}
+          <nav aria-label="ページ内メニュー" class="mt-6 flex flex-wrap gap-2">
+            {photoCount > 0 && (
+              <a href="#gallery-section" class="flex-1 min-w-[45%] sm:flex-none text-center text-xs sm:text-sm font-bold bg-slate-100 hover:bg-green-50 text-slate-700 hover:text-green-800 border border-slate-200 px-3 py-2.5 rounded-lg transition">
+                📸 写真({photoCount}枚)
+              </a>
+            )}
+            <a href="#nearby-ranges-section" class="flex-1 min-w-[45%] sm:flex-none text-center text-xs sm:text-sm font-bold bg-slate-100 hover:bg-green-50 text-slate-700 hover:text-green-800 border border-slate-200 px-3 py-2.5 rounded-lg transition">
+              🏌️ 近い練習場
+            </a>
+            <a href="#info-section" class="flex-1 min-w-[45%] sm:flex-none text-center text-xs sm:text-sm font-bold bg-slate-100 hover:bg-green-50 text-slate-700 hover:text-green-800 border border-slate-200 px-3 py-2.5 rounded-lg transition">
+              📋 基本情報
+            </a>
+            <a href="#map-section" class="flex-1 min-w-[45%] sm:flex-none text-center text-xs sm:text-sm font-bold bg-slate-100 hover:bg-green-50 text-slate-700 hover:text-green-800 border border-slate-200 px-3 py-2.5 rounded-lg transition">
+              📍 アクセス地図
+            </a>
+          </nav>
         </div>
       </header>
 
       {/* 管理人のポイントまとめ（Firestoreに feature_summary がある時だけ表示） */}
       {course.feature_summary && (
-        <div class="bg-green-50 border border-green-200 p-6 rounded-lg my-8 shadow-sm">
-          <h2 class="text-xl font-bold text-green-800 mb-3 flex items-center">
+        <div class="bg-green-50 border border-green-200 p-5 sm:p-6 rounded-xl my-8 shadow-sm">
+          <h2 class="text-lg sm:text-xl font-bold text-green-800 mb-3 flex items-center">
             <span class="mr-2">💡</span>{course.name}のポイントまとめ
           </h2>
-          <div class="text-slate-700 leading-relaxed" set:html={course.feature_summary} />
+          <div class="text-sm sm:text-base text-slate-700 leading-relaxed" set:html={course.feature_summary} />
         </div>
       )}
 
       {/* フォトギャラリー */}
-      {galleryImages.length > 0 && (
-        <section id="gallery" class="mt-10 pt-8 border-t border-slate-200">
-          <h2 class="text-2xl font-bold text-slate-900 mb-4">
-            フォトギャラリー（{galleryImages.length}枚）
+      {photoCount > 0 && (
+        <section id="gallery-section" class="mt-10 pt-8 border-t border-slate-200 scroll-mt-20">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+            フォトギャラリー（{photoCount}枚）
           </h2>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {galleryImages.map((img, index) => (
               <a
                 href={getPublicUrl(img?.url)}
@@ -182,14 +259,14 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
             ))}
           </div>
 
-          {galleryImages.length > 8 && (
+          {photoCount > 8 && (
             <div class="mt-6 text-center">
               <button
                 type="button"
                 id="toggle-gallery-btn"
-                class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-8 rounded-lg transition text-base"
+                class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-8 rounded-lg transition text-sm sm:text-base"
               >
-                もっと見る（残り{galleryImages.length - 8}枚）
+                もっと見る（残り{photoCount - 8}枚）
               </button>
             </div>
           )}
@@ -197,8 +274,8 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
       )}
 
       {/* 周辺のゴルフ練習場（朝練・反省練習用） */}
-      <section class="mt-10 pt-8 border-t border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-2">
+      <section id="nearby-ranges-section" class="mt-10 pt-8 border-t border-slate-200 scroll-mt-20">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">
           {course.name}から近いゴルフ練習場（朝練・反省練習におすすめ）
         </h2>
         <p class="text-sm md:text-base text-slate-600 mb-5">
@@ -212,18 +289,25 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
               class="block bg-slate-50 rounded-lg border border-slate-200 p-4 hover:border-green-600 hover:bg-white hover:shadow-sm transition"
             >
               <div class="flex justify-between items-center gap-4">
-                <div>
-                  <span class="inline-block text-xs font-bold bg-green-100 text-green-800 px-2.5 py-0.5 rounded mr-2">
-                    近い順 {index + 1}位
-                  </span>
-                  <span class="text-base font-bold text-slate-900">{range.name}</span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="inline-block text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded">
+                      近い順 {index + 1}位
+                    </span>
+                    {range.hasUchihodai && (
+                      <span class="inline-block text-[11px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
+                        打ち放題あり
+                      </span>
+                    )}
+                  </div>
+                  <span class="text-sm sm:text-base font-bold text-slate-900 block">{range.name}</span>
                   {range.address && (
-                    <p class="text-sm text-slate-500 mt-1">{range.address}</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5 truncate">{range.address}</p>
                   )}
                 </div>
-                <div class="text-right flex-shrink-0">
-                  <p class="text-base font-bold text-green-700">約 {range.distance} km</p>
-                  <p class="text-xs text-slate-500">車で約 {range.driveMinutes} 分目安</p>
+                <div class="text-right shrink-0">
+                  <p class="text-sm sm:text-base font-bold text-green-700">約 {range.distance} km</p>
+                  <p class="text-xs text-slate-500">車で約 {range.driveMinutes} 分</p>
                 </div>
               </div>
             </a>
@@ -232,8 +316,8 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
       </section>
 
       {/* 基本情報テーブル */}
-      <section class="mt-10 pt-8 border-t border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">基本情報</h2>
+      <section id="info-section" class="mt-10 pt-8 border-t border-slate-200 scroll-mt-20">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">基本情報</h2>
         <div class="overflow-x-auto border border-slate-200 rounded-lg">
           <table class="min-w-full text-sm">
             <tbody class="text-slate-600">
@@ -257,7 +341,7 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
               <tr class="border-b border-slate-200">
                 <th class="py-3 px-4 text-left font-semibold bg-slate-50 whitespace-nowrap">楽天GORA評価</th>
                 <td class="py-3 px-4">
-                  {course.rating > 0 ? `★ ${Number(course.rating).toFixed(1)}（楽天GORA基準）` : "情報なし"}
+                  {hasRating ? `★ ${formattedRating}（楽天GORA基準）` : "情報なし"}
                 </td>
               </tr>
               <tr class="border-b border-slate-200">
@@ -279,6 +363,8 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       class="text-green-700 font-bold hover:underline"
+                      data-ga-event="click_gora"
+                      data-ga-label={`ゴルフ場DB_${course.name}_基本情報表`}
                     >
                       楽天GORAで最新プラン・空き枠を確認する ↗
                     </a>
@@ -291,8 +377,8 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
       </section>
 
       {/* アクセスマップ（遅延読み込み） */}
-      <section id="map-section" class="mt-10 pt-8 border-t border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">アクセスマップ</h2>
+      <section id="map-section" class="mt-10 pt-8 border-t border-slate-200 scroll-mt-20">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">アクセスマップ</h2>
         <div class="aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
           <iframe
             id="map-iframe"
@@ -307,63 +393,74 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
           ></iframe>
         </div>
       </section>
-      {/* 関連リンク（練習場ページとデザイン統一） */}
+
+      {/* 関連リンク・お役立ちガイド */}
       <section class="mt-10 pt-8 border-t border-slate-200">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">関連リンク</h2>
-        <div class="space-y-3">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">関連リンク・ラウンド準備ガイド</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {managerReviewUrl && (
             <a
               href={managerReviewUrl}
-              class="flex items-center gap-x-3 p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
+              class="sm:col-span-2 flex items-center justify-between p-3.5 bg-amber-50 rounded-lg hover:bg-amber-100/70 transition group border border-amber-200"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span class="font-semibold text-slate-800 group-hover:underline">
-                このゴルフ場の管理人の体験談を見る
+              <span class="text-sm sm:text-base font-bold text-amber-900 group-hover:underline">
+                ✍️ {course.name}の管理人体験レビューを読む
               </span>
+              <span class="text-amber-600 font-bold">→</span>
             </a>
           )}
-         {medleyUrl && (
-  <a
-    href={medleyUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="flex items-center gap-x-3 p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-    </svg>
-    <span class="font-semibold text-slate-800 group-hover:underline">
-      ゴルフメドレー掲載の体験レビュー記事を見る
-    </span>
-  </a>
-)}
+          {medleyUrl && (
+            <a
+              href={medleyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sm:col-span-2 flex items-center justify-between p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
+            >
+              <span class="text-sm font-semibold text-slate-800 group-hover:underline">
+                📝 ゴルフメドレー掲載の体験レビュー記事を見る
+              </span>
+              <span class="text-slate-400">↗</span>
+            </a>
+          )}
+          <a
+            href="/articles/beginner-guide/"
+            class="flex items-center justify-between p-3.5 bg-slate-50 rounded-lg hover:bg-green-50 transition group border border-slate-200"
+          >
+            <span class="text-sm font-semibold text-slate-800 group-hover:underline">
+              🎒 ゴルフ場のカバン・持ち物マナー
+            </span>
+            <span class="text-slate-400">→</span>
+          </a>
+          <a
+            href="/articles/rakuten-gora-point-guide/"
+            class="flex items-center justify-between p-3.5 bg-amber-50/50 rounded-lg hover:bg-amber-100/60 transition group border border-amber-200"
+          >
+            <span class="text-sm font-semibold text-amber-900 group-hover:underline">
+              🎁 楽天GORA初回ポイント獲得術
+            </span>
+            <span class="text-amber-600">→</span>
+          </a>
           {course.website && (
             <a
               href={course.website}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-x-3 p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
+              class="flex items-center justify-between p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-              </svg>
-              <span class="font-semibold text-slate-800 group-hover:underline">
-                ゴルフ場公式サイト
+              <span class="text-sm font-semibold text-slate-800 group-hover:underline">
+                🌐 {course.name} 公式サイト
               </span>
+              <span class="text-slate-400">↗</span>
             </a>
           )}
           <a
             href="/articles/"
-            class="flex items-center gap-x-3 p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
+            class="flex items-center justify-between p-3.5 bg-slate-50 rounded-lg hover:bg-slate-100 transition group border border-slate-200"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3h2m0 0h2m-2 0V5m0 2v2m0 0h2" />
-            </svg>
-            <span class="font-semibold text-slate-800 group-hover:underline">
-              お役立ち情報一覧
+            <span class="text-sm font-semibold text-slate-800 group-hover:underline">
+              📚 お役立ち記事一覧を見る
             </span>
+            <span class="text-slate-400">→</span>
           </a>
         </div>
       </section>
@@ -371,7 +468,7 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
       {/* 近くの他のゴルフ場（比較用） */}
       {nearbyCourses.length > 0 && (
         <section class="mt-10 pt-8 border-t border-slate-200">
-          <h2 class="text-2xl font-bold text-slate-900 mb-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
             {course.name}の近くにある他のゴルフ場
           </h2>
           <p class="text-sm text-slate-600 mb-4">
@@ -383,7 +480,7 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-bold text-green-700">約 {other.distance} km</span>
-                    {other.rating > 0 && (
+                    {Number(other.rating) > 0 && (
                       <span class="font-semibold text-amber-600">★ {Number(other.rating).toFixed(1)}</span>
                     )}
                   </div>
@@ -407,6 +504,8 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       class="flex-1 text-center text-xs font-bold bg-green-700 hover:bg-green-800 text-white py-2 rounded transition"
+                      data-ga-event="click_gora"
+                      data-ga-label={`ゴルフ場DB_${course.name}_近隣コース_${other.name}`}
                     >
                       GORA予約
                     </a>
@@ -418,22 +517,24 @@ const pageDescription = `${course.name}（${course.address}）のフォトギャ
         </section>
       )}
 
-     {/* 下部CTA */}
+      {/* 下部CTA */}
       {course.reserveUrl && (
-        <div class="mt-10 bg-green-50 border border-green-200 rounded-xl p-6 text-center">
-          <p class="text-base md:text-lg font-bold text-green-900 mb-3">
+        <div class="mt-10 bg-green-50 border border-green-200 rounded-xl p-5 sm:p-6 text-center">
+          <p class="text-base md:text-lg font-bold text-green-900 mb-3 leading-snug">
             {course.name}の最新プラン・空き枠をチェック
           </p>
           <a
             href={course.reserveUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            class="inline-block bg-green-700 hover:bg-green-800 text-white font-bold px-10 py-4 rounded-full shadow-lg transition text-base sm:text-lg"
+            class="block w-full sm:inline-block sm:w-auto bg-green-700 hover:bg-green-800 text-white font-bold px-8 py-4 rounded-full shadow-lg transition text-sm sm:text-lg"
+            data-ga-event="click_gora"
+            data-ga-label={`ゴルフ場DB_${course.name}_下部CTA`}
           >
             楽天GORAで予約状況を見る ↗
           </a>
-          <p class="text-xs sm:text-sm text-slate-600 mt-4">
-            💡 楽天GORAを初めて使う方は、予約前に<a href="/articles/rakuten-gora-point-guide/" class="text-amber-700 font-bold underline hover:text-amber-800">最大19,000pt還元の裏ワザ</a>もチェック！
+          <p class="text-xs sm:text-sm text-slate-600 mt-4 leading-relaxed">
+            💡 楽天GORAを初めて使う方は、予約前に<a href="/articles/rakuten-gora-point-guide/" class="text-amber-700 font-bold underline hover:text-amber-800">初回ポイント還元の裏ワザ</a>もチェック！
           </p>
         </div>
       )}
